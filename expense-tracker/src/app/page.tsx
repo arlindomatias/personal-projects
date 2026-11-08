@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useExpenses } from "@/context/ExpenseContext";
 import { sortExpenses } from "@/lib/analytics";
 import { monthKey, todayISO } from "@/lib/format";
@@ -9,19 +9,33 @@ import SummaryCards from "@/components/SummaryCards";
 import CategoryChart from "@/components/CategoryChart";
 import MonthlyChart from "@/components/MonthlyChart";
 import ExpenseList from "@/components/ExpenseList";
+import ExportDialog from "@/components/export/ExportDialog";
 import { EmptyState, LoadError, Skeleton } from "@/components/States";
 
 export default function DashboardPage() {
   const { status, expenses } = useExpenses();
+  const [exportOpen, setExportOpen] = useState(false);
   const recent = useMemo(() => sortExpenses(expenses, "date-desc").slice(0, 5), [expenses]);
   const thisMonth = useMemo(() => expenses.filter((e) => monthKey(e.date) === monthKey(todayISO())), [expenses]);
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Dashboard</h1>
-        <p className="mt-1 text-sm text-slate-500">An overview of where your money goes.</p>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Dashboard</h1>
+          <p className="mt-1 text-sm text-slate-500">An overview of where your money goes.</p>
+        </div>
+        {status === "ready" && expenses.length > 0 && (
+          <button onClick={() => setExportOpen(true)} className="btn-secondary" aria-haspopup="dialog">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+              <path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            Export data…
+          </button>
+        )}
       </div>
+
+      {exportOpen && <ExportDialog expenses={expenses} onClose={() => setExportOpen(false)} />}
 
       {status === "loading" && <DashboardSkeleton />}
       {status === "error" && <LoadError />}
