@@ -18,9 +18,20 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Dashboard</h1>
-        <p className="mt-1 text-sm text-slate-500">An overview of where your money goes.</p>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Dashboard</h1>
+          <p className="mt-1 text-sm text-slate-500">An overview of where your money goes.</p>
+        </div>
+        {status === "ready" && expenses.length > 0 && (
+          <Link href="/exports" className="btn-secondary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+              <path d="M7 18a4.5 4.5 0 0 1-.5-8.97A6 6 0 0 1 18 8a4 4 0 0 1 0 8h-1" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M12 12v9m0-9-3 3m3-3 3 3" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            Share & export
+          </Link>
+        )}
       </div>
 
       {status === "loading" && <DashboardSkeleton />}
