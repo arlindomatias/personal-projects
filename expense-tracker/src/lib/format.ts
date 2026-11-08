@@ -25,12 +25,11 @@ export function toISODate(d: Date): string {
 
 export const todayISO = () => toISODate(new Date());
 
+// Constructing a formatter per call (toLocaleDateString) costs ~0.1 ms; reuse one instance.
+const dateFormat = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" });
+
 export function formatDate(iso: string): string {
-  return parseISODate(iso).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  });
+  return dateFormat.format(parseISODate(iso));
 }
 
 export function monthKey(iso: string) {

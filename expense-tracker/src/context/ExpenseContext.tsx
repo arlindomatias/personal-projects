@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef, useState, type ReactNode } from "react";
 import type { Expense, ExpenseInput } from "@/lib/types";
 import { loadExpenses, saveExpenses } from "@/lib/storage";
 import { generateSampleExpenses } from "@/lib/sampleData";
@@ -57,7 +57,19 @@ function build(input: ExpenseInput): Expense {
   return { ...input, id: newId(), createdAt: now, updatedAt: now };
 }
 
+/** Records when the data last changed, including deletions (which leave no updatedAt behind). */
+const LAST_CHANGE_KEY = "spendwise:last-change";
+const readLastChange = () => {
+  try {
+    return localStorage.getItem(LAST_CHANGE_KEY);
+  } catch {
+    return null;
+  }
+};
+
 interface ExpenseApi extends State {
+  /** ISO time of the most recent add/edit/delete/clear, or null if unknown. */
+  lastChangeAt: string | null;
   addExpense: (input: ExpenseInput) => Expense;
   updateExpense: (id: string, input: ExpenseInput) => void;
   deleteExpense: (id: string) => void;
@@ -71,11 +83,13 @@ export function ExpenseProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(reducer, { status: "loading", error: null, expenses: [] });
   const { toast } = useToast();
   const hydrated = useRef(false);
+  const [lastChangeAt, setLastChangeAt] = useState<string | null>(null);
 
   // Load once on the client.
   useEffect(() => {
     try {
       dispatch({ type: "loaded", expenses: loadExpenses() });
+      setLastChangeAt(readLastChange());
     } catch (err) {
       dispatch({ type: "load-failed", error: err instanceof Error ? err.message : "Unknown error" });
     }
@@ -90,6 +104,9 @@ export function ExpenseProvider({ children }: { children: ReactNode }) {
     }
     try {
       saveExpenses(state.expenses);
+      const now = new Date().toISOString();
+      localStorage.setItem(LAST_CHANGE_KEY, now);
+      setLastChangeAt(now);
     } catch {
       toast("Couldn't save to browser storage — it may be full or disabled.", { kind: "error" });
     }
@@ -102,6 +119,7 @@ export function ExpenseProvider({ children }: { children: ReactNode }) {
         try {
           hydrated.current = false;
           dispatch({ type: "loaded", expenses: loadExpenses() });
+          setLastChangeAt(readLastChange());
         } catch {
           /* ignore */
         }
@@ -146,6 +164,9 @@ export function ExpenseProvider({ children }: { children: ReactNode }) {
     hydrated.current = true;
     try {
       saveExpenses([]);
+      const now = new Date().toISOString();
+      localStorage.setItem(LAST_CHANGE_KEY, now);
+      setLastChangeAt(now);
     } catch {
       /* surfaced by persist effect */
     }
@@ -153,8 +174,8 @@ export function ExpenseProvider({ children }: { children: ReactNode }) {
   }, [toast]);
 
   const value = useMemo(
-    () => ({ ...state, addExpense, updateExpense, deleteExpense, loadSampleData, clearAll }),
-    [state, addExpense, updateExpense, deleteExpense, loadSampleData, clearAll],
+    () => ({ ...state, lastChangeAt, addExpense, updateExpense, deleteExpense, loadSampleData, clearAll }),
+    [state, lastChangeAt, addExpense, updateExpense, deleteExpense, loadSampleData, clearAll],
   );
 
   return <ExpenseCtx.Provider value={value}>{children}</ExpenseCtx.Provider>;
