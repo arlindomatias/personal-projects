@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMemo } from "react";
 import { useExpenses } from "@/context/ExpenseContext";
 import { sortExpenses } from "@/lib/analytics";
+import { downloadCSV } from "@/lib/csv";
 import { monthKey, todayISO } from "@/lib/format";
 import SummaryCards from "@/components/SummaryCards";
 import CategoryChart from "@/components/CategoryChart";
@@ -18,9 +19,18 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Dashboard</h1>
-        <p className="mt-1 text-sm text-slate-500">An overview of where your money goes.</p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Dashboard</h1>
+          <p className="mt-1 text-sm text-slate-500">An overview of where your money goes.</p>
+        </div>
+        <button
+          onClick={() => downloadCSV(sortExpenses(expenses, "date-desc"))}
+          disabled={status !== "ready" || expenses.length === 0}
+          className="btn-secondary disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          Export Data
+        </button>
       </div>
 
       {status === "loading" && <DashboardSkeleton />}
