@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import QuickExportButton from "@/components/export/QuickExportButton";
 import { useMemo } from "react";
 import { useExpenses } from "@/context/ExpenseContext";
 import { sortExpenses } from "@/lib/analytics";
@@ -18,9 +19,19 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Dashboard</h1>
-        <p className="mt-1 text-sm text-slate-500">An overview of where your money goes.</p>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Dashboard</h1>
+          <p className="mt-1 text-sm text-slate-500">An overview of where your money goes.</p>
+        </div>
+        {status === "ready" && expenses.length > 0 && (
+          <div className="flex gap-2">
+            <QuickExportButton expenses={expenses}>Export Data</QuickExportButton>
+            <Link href="/exports" className="btn-primary">
+              Share &amp; export…
+            </Link>
+          </div>
+        )}
       </div>
 
       {status === "loading" && <DashboardSkeleton />}

@@ -2,12 +2,12 @@
 
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { useExpenses } from "@/context/ExpenseContext";
-import { useToast } from "@/context/ToastContext";
 import { filterExpenses, sortExpenses, sum } from "@/lib/analytics";
-import { downloadCSV } from "@/lib/csv";
 import { formatCurrency } from "@/lib/format";
 import { EMPTY_FILTERS, type ExpenseFilters as Filters, type SortKey } from "@/lib/types";
 import ExpenseFilters from "@/components/ExpenseFilters";
+import QuickExportButton from "@/components/export/QuickExportButton";
+import Link from "next/link";
 import ExpenseList from "@/components/ExpenseList";
 import ConfirmDialog from "@/components/ConfirmDialog";
 import { EmptyState, LoadError, Skeleton } from "@/components/States";
@@ -16,7 +16,6 @@ const PAGE = 25;
 
 export default function ExpensesPage() {
   const { status, expenses, clearAll } = useExpenses();
-  const { toast } = useToast();
   const [filters, setFilters] = useState<Filters>(EMPTY_FILTERS);
   const [sort, setSort] = useState<SortKey>("date-desc");
   const [visible, setVisible] = useState(PAGE);
@@ -33,16 +32,6 @@ export default function ExpensesPage() {
 
   const isFiltered = results.length !== expenses.length;
 
-  const exportCSV = () => {
-    if (!results.length) return toast("Nothing to export", { kind: "error" });
-    try {
-      downloadCSV(results);
-      toast(`Exported ${results.length} expense${results.length === 1 ? "" : "s"} to CSV`);
-    } catch {
-      toast("Export failed — please try again.", { kind: "error" });
-    }
-  };
-
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -55,12 +44,12 @@ export default function ExpensesPage() {
             <button onClick={() => setConfirmClear(true)} className="btn-secondary text-red-600 hover:bg-red-50">
               Clear all
             </button>
-            <button onClick={exportCSV} className="btn-secondary">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-                <path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
+            <QuickExportButton expenses={results} sort={sort} label={isFiltered ? "Filtered" : "All time"}>
               Export CSV{isFiltered ? " (filtered)" : ""}
-            </button>
+            </QuickExportButton>
+            <Link href="/exports" className="btn-secondary">
+              More export options
+            </Link>
           </div>
         )}
       </div>
