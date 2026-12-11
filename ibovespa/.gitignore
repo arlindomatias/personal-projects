@@ -1,0 +1,5 @@
+# Planilhas geradas pelo fundamentus.py
+fundamentus_*.xlsx
+~$*.xlsx
+
+__pycache__/
