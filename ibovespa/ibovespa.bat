@@ -1,6 +1,6 @@
 @echo off
 cd /d "%~dp0"
-echo Abrindo o painel do Ibovespa no navegador...
-echo Para fechar o painel, feche esta janela.
+echo Opening the quotes dashboard in your browser...
+echo To close the dashboard, close this window.
 py ibovespa.py
 pause

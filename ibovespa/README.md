@@ -1,52 +1,50 @@
 # ibovespa
 
-Dois scripts em Python para acompanhar a bolsa brasileira.
+Two Python scripts for following the Brazilian stock market.
 
-## fundamentus.py — ranking da Fórmula Mágica
+## fundamentus.py: Magic Formula ranking
 
-Baixa os indicadores de todas as ações do [Fundamentus](https://fundamentus.com.br) e monta um ranking
-inspirado na Fórmula Mágica do livro *The Little Book That Beats the Market*, de Joel Greenblatt:
+Downloads the indicators of every stock listed on [Fundamentus](https://fundamentus.com.br) and builds a
+ranking inspired by the Magic Formula from *The Little Book That Beats the Market*, by Joel Greenblatt:
 
-- **Preço:** classifica pelo EV/EBIT (quanto menor, melhor).
-- **Qualidade:** classifica pelo ROIC (quanto maior, melhor).
-- **Ranking combinado:** soma das duas classificações.
+- **Price:** ranks by EV/EBIT (lower is better).
+- **Quality:** ranks by ROIC (higher is better).
+- **Combined rank:** the sum of the two ranks.
 
-Ficam de fora:
+Left out of the ranking:
 
-- empresas com EBIT negativo;
-- papéis com liquidez média abaixo de R$ 1 milhão por dia (variável `LIQUIDEZ_MINIMA`);
-- bancos, seguradoras e outras financeiras, e empresas de energia, gás e saneamento
-  (setores definidos em `SETORES_EXCLUIDOS`).
+- companies with negative EBIT;
+- stocks with average daily volume below R$ 1 million (`MIN_LIQUIDITY`);
+- banks, insurers and other financials, plus electric power, gas and water utilities
+  (sectors listed in `EXCLUDED_SECTORS`).
 
-O resultado é salvo em `fundamentus_AAAAMMDD_HHMMSS.xlsx`, na pasta do script.
+The result is saved to `fundamentus_YYYYMMDD_HHMMSS.xlsx`, in the folder you run the script from.
 
-## ibovespa.py — painel interativo de cotações
+## ibovespa.py: interactive quotes dashboard
 
-Painel feito com [Shiny para Python](https://shiny.posit.co/py/) que abre no navegador:
+A [Shiny for Python](https://shiny.posit.co/py/) dashboard that opens in your browser:
 
-- Ibovespa ou qualquer papel da B3 (digite o código, como `PETR4`, e aperte Enter);
-- gráfico de linha do fechamento ou de candles;
-- duas médias móveis com número de dias ajustável;
-- escolha do período, com atalhos para 1 ano, 5 anos e todo o histórico (desde 2000);
-- escala logarítmica opcional.
+- the Ibovespa index or any B3 stock (type the ticker, such as `PETR4`, and press Enter);
+- line chart of the close or candlestick chart;
+- two moving averages with an adjustable number of days;
+- period selection, with shortcuts for 1 year, 5 years and the full history (since 2000);
+- optional log scale.
 
-Os dados vêm da API de gráficos do Yahoo Finanças. Os preços são ajustados por desdobramentos,
-mas não por dividendos.
+Data comes from the Yahoo Finance chart API. Prices are adjusted for splits, but not for dividends.
 
-## Como usar
+## How to use
 
-É preciso ter o Python 3 instalado. Os pacotes que faltarem são instalados automaticamente
-na primeira execução.
+You need Python 3. Any missing packages are installed automatically the first time you run a script.
 
-No Windows, dê dois cliques em `fundamentus.bat` ou `ibovespa.bat`. Ou, no terminal:
+On Windows, double-click `fundamentus.bat` or `ibovespa.bat`. Or, in a terminal:
 
 ```
 py fundamentus.py
 py ibovespa.py
 ```
 
-No painel, a janela do terminal precisa ficar aberta enquanto você o usa; feche-a para encerrar.
+Keep the terminal window open while you use the dashboard; close it to stop the dashboard.
 
-## Aviso
+## Disclaimer
 
-Estes scripts são uma ferramenta de estudo e não constituem recomendação de investimento.
+These scripts are a study tool and are not investment advice.
