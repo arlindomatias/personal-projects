@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Data Science.md",
+                "file": "Leituras.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Data Science"
+              "title": "Leituras"
             }
           }
         ]
@@ -190,13 +190,13 @@
   },
   "active": "3a7094ed42ac1b5d",
   "lastOpenFiles": [
+    "Data Science.md",
     "Cursos e certificações.md",
     "Bioinformática.md",
     "Work.md",
     "Pesquisa Geral.md",
     "Leituras.md",
     "Ideias para publicações solo.md",
-    "Data Science.md",
     "CLAUDE.md",
     "Bem-vindo.md"
   ]
