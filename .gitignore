@@ -3,3 +3,6 @@ CLAUDE*
 __pycache__/
 .idea/
 .vscode/
+
+# Obsidian UI state (open tabs, layout), changes on every use
+**/.obsidian/workspace*.json
