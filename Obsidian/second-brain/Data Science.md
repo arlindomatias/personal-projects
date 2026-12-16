@@ -6,6 +6,7 @@ tags:
 ---
 [[Bioinformática]]
 [[Work]]
+[[Leituras]]
 
 ---
 # 1. Ferramentas

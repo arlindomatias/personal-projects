@@ -8,6 +8,8 @@ tags:
 [[Data Science]]
 [[Work]]
 [[Pesquisa Geral]]
+[[Leituras]]
+[[Ideias para publicações solo]]
 
 ---
 # 1. Ferramentas 

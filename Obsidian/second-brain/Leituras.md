@@ -1,3 +1,12 @@
+---
+tags:
+  - study
+---
+[[Cursos e certificações]]
+[[Data Science]]
+[[Bioinformática]]
+
+---
 # Finalizadas
 
 ### Bioinformatics Data Skills

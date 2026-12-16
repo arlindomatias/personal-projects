@@ -5,6 +5,7 @@ tags:
 [[Work]]
 [[Data Science]]
 [[Bioinformática]]
+[[Leituras]]
 
 ---
 # Data Science

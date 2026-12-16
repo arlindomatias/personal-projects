@@ -1,4 +1,12 @@
+---
+tags:
+  - work
+---
+[[Pesquisa Geral]]
+[[Work]]
+[[Bioinformática]]
 
+---
 # Meta análise chemobrain
 
 

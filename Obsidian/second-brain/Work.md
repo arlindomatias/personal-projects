@@ -6,6 +6,7 @@ tags:
 [[Data Science]]
 [[Bioinformática]]
 [[Pesquisa Geral]]
+[[Ideias para publicações solo]]
 
 ---
 # 1. Concursos
