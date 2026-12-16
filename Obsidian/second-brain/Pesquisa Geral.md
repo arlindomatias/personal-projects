@@ -7,6 +7,7 @@ tags:
 [[Bioinformática]]
 [[Work]]
 [[Ideias para publicações solo]]
+[[Papers]]
 
 ---
 # 1. Ferramentas

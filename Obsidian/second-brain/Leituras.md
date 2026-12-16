@@ -5,6 +5,7 @@ tags:
 [[Cursos e certificações]]
 [[Data Science]]
 [[Bioinformática]]
+[[Papers]]
 
 ---
 # Finalizadas
