@@ -4,10 +4,12 @@ Conventions for AI agents (Claude Code, OpenClaw, Codex, Gemini, etc.) working i
 
 ## 1. `Obsidian/agents-memories/` (map of AI agent memories)
 
-An Obsidian vault that indexes the memories AI agents keep about the user. It is git-ignored: these rules are versioned
-here so any agent can follow them. Memories are grouped by subject: one **theme note** holds every memory on that
-subject, whichever agent wrote it, one section per memory. Each section **summarizes** a memory and points to its
-source, which stays the authoritative version.
+An Obsidian vault that works as the user's **unified memory bank**: every AI agent reads it for context about the
+user and writes its new durable memories to it, and the user adds information directly. It is git-ignored here (it is
+versioned in a separate private repository); these rules are versioned here so any agent can follow them. Memories are
+grouped by subject: one **theme note** holds every memory on that subject, whoever wrote it, one section per memory.
+A section written by an agent **summarizes** a memory and points to its source; a section written by the user is
+itself the source.
 
 ### 1.1 Folders
 
@@ -15,10 +17,13 @@ source, which stays the authoritative version.
 agents-memories/
 ├── 00-Index/Mapa de Memórias.md          # MOC (generated)
 ├── 00-Index/Divergências entre Agentes.md # conflicts, deleted and skipped memories (maintained by hand)
+├── 00-Index/Caixa de Entrada.md          # inbox: free-form notes by the user, turned into sections by an agent
 ├── 01-Categorias/                         # one note per category (generated)
 ├── 02-Memorias/                           # theme notes, several memories each
 ├── .import/                               # original exports from other agents (hidden from Obsidian)
-├── .backup-2026-12-16/                    # the vault before the theme restructure (one note per memory)
+├── .backup-2026-12-16/                    # the vault before the theme restructure (local only)
+├── .export/memoria-unificada.md           # generated single-file export for apps without file access
+├── .agents/                               # instructions to paste into agents that cannot read the vault
 └── build_map.py                           # indexer: regenerates derived fields, categories, MOC, graph colours
 ```
 
@@ -75,6 +80,7 @@ agents-memories/
      it. `<Agent>` is the tool (`Claude Code`, `OpenClaw`, `ChatGPT`, `Claude` for the claude.ai app, `Muse`);
      `<Model>` is the AI model that wrote the section (`Claude Opus 5.5`, `GPT-6`, `Muse Spark 1.3`); `<type>` is
      one of the `tipo/` values. Memory titles are unique within the note; subheadings inside a section start at `###`.
+     A section written by the user has no model: `**Usuário** · <YYYY-MM-DD> · tipo: <type>`.
   5. `## Relacionadas`: generated links to the linked themes, the category and `[[Mapa de Memórias]]`.
 
 ### 1.3 Tags
@@ -84,7 +90,7 @@ agents-memories/
 | `memoria` | every theme note | — |
 | `categoria/` | category (drives the graph colour); one per note, matching `categoria` | `convencoes`, `ambiente`, `pesquisa`, `carreira`, `ferramentas`, `perfil` |
 | `tipo/` | kinds of memory in the note (generated) | `usuario`, `feedback`, `projeto`, `referencia`, `ferramenta`, `registro`, `perfil`, `impressao`, `ambiente` |
-| `agente/` | tools the memories came from (generated) | `claude-code`, `openclaw`, `chatgpt`, `claude` (claude.ai app), `muse` |
+| `agente/` | who wrote the memories (generated) | `claude-code`, `openclaw`, `chatgpt`, `claude` (claude.ai app), `muse`, `usuario` |
 | `projeto/` | repository or project | e.g. `bulk-rna-seq`, `brazil-exposome`, `job-hunter` |
 | `tema/` | topic | e.g. `layout`, `relatorios`, `concursos` |
 
@@ -118,8 +124,11 @@ agents-memories/
 - **Sections by other models:** do not rewrite their text. Format fixes (links, placeholders) are recorded in a
   `**Integração:**` line at the end of the section; a correction confirmed by the user goes in a callout at the top
   of the section saying who added it and when.
-- **Conflicts between agents** are not resolved by rewriting the other agent's section: record them in
-  `00-Index/Divergências entre Agentes.md` (what each agent says and what was verified) and link the sections there.
+- **Conflicts** (between agents, or between an agent and the user) are never resolved automatically, and no one's
+  version wins by default: record them in `00-Index/Divergências entre Agentes.md` (what each side says and what was
+  verified), link the sections there and **ask the user** which version holds. Then fix the wrong section (callout
+  for another model's section, see above) and mark the row as resolved with the date.
+- **Sections by the user** (`**Usuário**`) are edited only at the user's request.
 
 ### 1.6 Adding, updating and deleting
 
@@ -137,7 +146,31 @@ agents-memories/
 6. **Do not import** memories about abandoned or renamed projects or tools, or memories superseded by a newer one from
    another agent: leave them in `.import/` and list them, with the reason, in `Divergências entre Agentes`.
 
-### 1.7 Sources indexed so far
+### 1.7 Information from the user (Caixa de Entrada)
+
+- The user writes free-form items in `00-Index/Caixa de Entrada.md`, under `## Itens`. Agents that cannot write to the
+  vault (Muse, ChatGPT, Claude app) hand the user lines of the form
+  `Caixa de Entrada (<Agent> · <Model> · <YYYY-MM-DD>): <fact>`, which the user pastes there.
+- When the user asks to process the inbox, an agent with file access:
+  1. turns each item into a section of the theme that fits (or a new theme), keeping the user's wording as far as
+     possible; a plain item becomes `**Usuário** · <date> · tipo: <type>`, an item with an agent prefix keeps that
+     agent and model; `**Origem:**` says "Caixa de Entrada, transcrito por <model> em <date>";
+  2. checks the item against the existing sections; on a conflict, follows the conflict rule in 1.5 and leaves the item
+     in the inbox until the user answers;
+  3. deletes the processed items from the inbox, runs `build_map.py` and commits.
+
+### 1.8 Using the map as unified memory
+
+- **Reading.** Before work that depends on who the user is (career, CVs, applications, preferences, conventions,
+  personal context), read the MOC and the relevant theme notes. Agents without access to the vault get the export
+  `.export/memoria-unificada.md`, regenerated by `build_map.py`; the paste-in instructions for them are in `.agents/`.
+- **Writing.** When an agent saves a durable memory about the user in its own memory system, it also adds or updates
+  the matching section in the map (1.6), runs `build_map.py` and commits in the vault's repository. Agents without
+  access to the vault hand the user an inbox line instead (1.7).
+- **Own memory first.** Each agent keeps its own memory files as before; the map mirrors them (`fonte`) and adds what
+  only the user or other agents know. Do not copy the whole map into an agent's own memory.
+
+### 1.9 Sources indexed so far
 
 | Agent | Where its memories live |
 |---|---|
@@ -145,4 +178,5 @@ agents-memories/
 | OpenClaw (job-hunter) | `~/.openclaw/workspace-job-hunter/MEMORY.md`, `USER.md` and `memory/` (`dreaming/` and `.dreams/` are not indexed) |
 | ChatGPT | ChatGPT context memory (no local file); sections written by GPT-6, original export in `.import/chatgpt-2026-12-16/` |
 | Muse (Mewtwo) | Muse agent files (`~/MEMORY.md`, `~/USER.md`, `~/IDENTITY.md` in its own environment); sections written by Muse Spark 1.3, original export in `.import/muse-2026-12-16/` |
+| User | `00-Index/Caixa de Entrada.md` and sections marked `**Usuário**` (the vault itself is the source) |
 | Claude (claude.ai app) | Claude app memory (no local file; `/areas/…` paths are inside the app's memory); sections written by Claude Opus 5.5, original export in `.import/claude-app-2026-12-16/` |
