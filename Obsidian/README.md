@@ -5,7 +5,7 @@ Obsidian vaults with personal notes.
 | Path | Contents |
 |---|---|
 | [`second-brain/`](second-brain) | Study, research and career references (bioinformatics, data science, jobs, readings, paper ideas) |
-| [`agents-memories/`](agents-memories) | Memories written by AI agents (empty for now) |
+| `agents-memories/` | Map of memories written by AI agents (Claude Code, OpenClaw, ChatGPT, claude.ai, Muse). Local only: git-ignored; conventions in [`AGENTS.md`](AGENTS.md) |
 | [`scripts/bib_to_md.py`](scripts/bib_to_md.py) | Builds `second-brain/Papers.md` (one table row per reference) from the Mendeley export `second-brain/mendeley.bib` |
 
 ## Updating the paper database
