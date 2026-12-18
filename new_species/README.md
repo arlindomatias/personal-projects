@@ -9,6 +9,9 @@ To add a species from this folder:
 3. Update the `Species` list in `src/aquarium/core/species.py`.
 
 ## Current Species
+All four are in the shop since 2026-12-18. `aquarium/src/aquarium/core/species.py` is the source of
+truth: sizes, proportions and colours there were corrected to the real animals and differ from these files.
+
 - Amano Shrimp (Shrimp, Large, Bottom Dweller, Grazer)
 - Java loach (Fish, Bottom Dweller, Elongated)
 - Glass Catfish (Fish, Transparent, Large)
