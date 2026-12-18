@@ -6,6 +6,7 @@ __pycache__/
 
 # Obsidian UI state (open tabs, layout), changes on every use
 **/.obsidian/workspace*.json
+**/.obsidian/graph.json
 
 # AI agent memories (personal, local only)
 Obsidian/agents-memories/
