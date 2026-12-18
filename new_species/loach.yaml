@@ -1,0 +1,24 @@
+id: loach
+common_name: Java loach
+scientific_name: Pangio oblonga
+kind: fish
+count: 4
+length_cm: 6.0
+body_ratio: 0.45
+cruise_speed: 0.4
+burst_speed: 4.0
+depth_band: [0.9, 1.0]
+schooling: 0.2
+bottom_dweller: true
+grazer: false
+colors:
+  body: [160, 130, 80]
+  back: [120, 90, 50]
+  belly: [200, 180, 140]
+  fin: [140, 110, 70]
+  eye: [40, 40, 40]
+notes: "Elongated bottom-dweller with a serpent-like movement pattern."
+art_profile:
+  body_width_profile: [0.2, 0.4, 0.6, 0.7, 0.75, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2]
+  swim_wave_amplitude: 0.15
+  tail_flick_strength: 0.3
