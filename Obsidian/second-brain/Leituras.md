@@ -26,6 +26,7 @@ Leitura dinâmica
 
 ### Automate the Boring Stuff With Python
 
+### Fundamentals of Data Engineering
 ---
 
 # Em andamento
@@ -36,7 +37,4 @@ Leitura dinâmica
 
 pg 129/452
 
-### Fundamentals of Data Engineering
-
-pg 369/445
 
