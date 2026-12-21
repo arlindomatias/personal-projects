@@ -1,0 +1,12 @@
+name: memory-retrieval
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  - pip
+  - postgresql=16
+  - pgvector=0.7.4
+  - pip:
+      - -r requirements.lock
+      - -e .[dev]
