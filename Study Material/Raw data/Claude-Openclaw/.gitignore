@@ -1,0 +1,13 @@
+# OS / editors
+.DS_Store
+*.swp
+.vscode/
+.idea/
+
+# Secrets
+.env
+.env.*
+
+# Build output
+build/
+dist/

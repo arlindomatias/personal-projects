@@ -1,0 +1,120 @@
+# Builds the machine learning metrics cheat sheet:
+#   values -> texts and figures -> pdf -> checksum, with the tests as a gate.
+import yaml
+
+
+configfile: "config/config.yaml"
+
+
+with open("content/metrics.yaml", encoding="utf-8") as handle:
+    PAGES = yaml.safe_load(handle)["pages"]
+
+# One figure per card, plus one per panel.
+FIGURES = [card["id"] for page in PAGES for card in page["cards"]]
+FIGURES += [page["panel"]["figure"] for page in PAGES if "panel" in page]
+
+TEXTS = ["content/metrics.yaml", "content/metrics.en.yaml"]
+FONTS = expand("fonts/Inter-{style}.otf", style=["Regular", "SemiBold", "Bold"])
+NAME = config["name"]
+
+
+wildcard_constraints:
+    lang="en|pt",
+
+
+localrules:
+    all,
+    checksum,
+
+
+rule all:
+    input:
+        expand("dist/{name}-{lang}.pdf.sha256", name=NAME, lang=config["languages"]),
+
+
+rule test:
+    input:
+        TEXTS,
+        "data/examples.yaml",
+        "tests/expected.yaml",
+        "tests/test_content.py",
+        "tests/test_values.py",
+        expand("src/{module}.py", module=["common", "reference", "values", "texts", "figures"]),
+    output:
+        touch("build/tests.ok"),
+    log:
+        "logs/test.log",
+    shell:
+        "pytest -q > {log} 2>&1"
+
+
+rule values:
+    input:
+        "data/examples.yaml",
+        "src/common.py",
+        "src/reference.py",
+        script="src/values.py",
+    output:
+        "build/{lang}/values.json",
+    log:
+        "logs/{lang}/values.log",
+    shell:
+        "python {input.script} {wildcards.lang} {output} 2> {log}"
+
+
+rule texts:
+    input:
+        TEXTS,
+        "src/common.py",
+        script="src/texts.py",
+        values="build/{lang}/values.json",
+    output:
+        "build/{lang}/content.json",
+    log:
+        "logs/{lang}/texts.log",
+    shell:
+        "python {input.script} {wildcards.lang} {input.values} {output} 2> {log}"
+
+
+rule figure:
+    input:
+        FONTS,
+        "content/metrics.en.yaml",
+        "src/common.py",
+        "src/texts.py",
+        script="src/figures.py",
+        values="build/{lang}/values.json",
+    output:
+        "build/{lang}/figures/{figure}.svg",
+    log:
+        "logs/{lang}/figures/{figure}.log",
+    shell:
+        "python {input.script} {wildcards.lang} {wildcards.figure} {input.values} {output} 2> {log}"
+
+
+rule pdf:
+    input:
+        FONTS,
+        "build/tests.ok",
+        "template/cheatsheet.typ",
+        "src/common.py",
+        "build/{lang}/content.json",
+        expand("build/{{lang}}/figures/{figure}.svg", figure=FIGURES),
+        script="src/render.py",
+    output:
+        f"dist/{NAME}-{{lang}}.pdf",
+    log:
+        "logs/{lang}/pdf.log",
+    shell:
+        "python {input.script} {wildcards.lang} {output} 2> {log}"
+
+
+rule checksum:
+    input:
+        f"dist/{NAME}-{{lang}}.pdf",
+    output:
+        f"dist/{NAME}-{{lang}}.pdf.sha256",
+    log:
+        "logs/{lang}/checksum.log",
+    shell:
+        "sha256sum {input} > {output} 2> {log}"

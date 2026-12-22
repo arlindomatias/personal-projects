@@ -1,0 +1,5 @@
+# Editions to build: en (English), pt (Brazilian Portuguese).
+languages: [en]
+
+# Name of the PDFs in dist/; the language is added at the end.
+name: ml-metrics-cheatsheet

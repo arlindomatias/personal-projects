@@ -1,0 +1,452 @@
+# English edition: only what differs from metrics.yaml (Portuguese).
+# Formulas, code and links that are not listed here are inherited.
+ui:
+  lang: en
+  region: US
+  document: Machine learning metrics
+  use: "Use:"
+  caution: "Watch out:"
+  figure: "Figure: "
+  numerator: numerator
+  denominator: rest of the denominator
+  unused: not counted
+  formula: formula
+  sources: Sources
+  table: [Metric, Range, scikit-learn]
+  short: {averaging_panel: "macro, micro, weighted", npv: NPV}
+  npv_row: Negative pred. value
+
+ranges:
+  "0 a 1 ↑": "0 to 1 ↑"
+  "0 a 1 ↓": "0 to 1 ↓"
+  "0 a ∞ ↑": "0 to ∞ ↑"
+  "0 a ∞ ↓": "0 to ∞ ↓"
+  "−1 a 1 ↑": "−1 to 1 ↑"
+  "−0,5 a 1 ↑": "−0.5 to 1 ↑"
+  "até 1 ↑": "up to 1 ↑"
+
+guide:
+  title: Which metric should I use?
+  tab: Choose
+  subtitle: Start from what the model outputs. Click a name to open its card.
+  footer: "Small, hand-written examples, so you can redo every calculation"
+  boxes:
+    - title: A yes-or-no answer
+      where: pages 2 and 3
+      when: [Balanced classes, Imbalanced classes, False alarms are costly, Missing a positive is costly, Precision and recall in one number, Diagnostic test, Agreement between raters]
+    - title: A probability
+      where: page 4
+      when: [Compare without a fixed threshold, Rare positives, The probability itself matters, "“80%” should happen 80% of the time", Three or more classes]
+    - title: A number
+      where: page 5
+      when: [Typical error in the data's unit, Large errors are much worse, Compare different scales, Gain over predicting the mean, More or fewer variables in the model]
+    - title: Clusters
+      where: page 6
+      when: ["No labels, to choose k", "No labels, compact and far apart", "No labels, many values of k", "With labels, corrected for chance", "With labels, shared information"]
+    - title: A ranked list
+      where: page 7
+      when: [Only the top will be seen, One right answer per query, Several right answers, Graded relevance]
+    - title: An area in an image
+      where: page 7
+      when: [Object detection, Biomedical segmentation]
+      note: "In every case: evaluate on data the model has not seen, compare with a trivial model and report more than one metric."
+
+summary:
+  title: Common mistakes and summary
+  tab: Mistakes and summary
+  subtitle: Click a metric name to go back to its card
+  footer: "↑ higher is better   ↓ lower is better   “formula”: no dedicated function in scikit-learn 1.10"
+  mistakes:
+    - {bad: Evaluating on training data, good: Set a test set aside and look at it only at the end.}
+    - {bad: Looking only at accuracy, good: "With a rare class, always saying “no” already scores {never_accuracy}. Add MCC. [3]"}
+    - {bad: Choosing the threshold on test data, good: Choose it on validation data. The test only confirms.}
+    - {bad: Only ROC AUC with rare positives, good: "Show the precision-recall curve too. [2]"}
+    - {bad: "Saying “F1” and nothing else", good: "State the positive class or the average: macro, micro, weighted."}
+    - {bad: MAPE with values near zero, good: "Use MAE or RMSE instead, in the data's unit."}
+    - {bad: Comparing R² across datasets, good: "R² depends on each dataset's variance. Compare within one."}
+    - {bad: Reporting no uncertainty, good: Give an interval from the bootstrap or repeated runs.}
+  references: ["[1] scikit-learn 1.10, Metrics and scoring", "[2] Saito and Rehmsmeier, PLoS One, 2015", "[3] Chicco and Jurman, BMC Genomics, 2020", "[4] Guo et al., ICML, 2017", "[5] Manning et al., IR Book, ch. 8"]
+
+pages:
+  2:
+    title: Classification I
+    tab: Classification I
+    subtitle: "Example: screening of {n} people, {ill} of them sick"
+    legend: In the matrices
+    footer: "TP, TN: true positive and negative   FP, FN: false positive and negative   NPV: page 3   N: total"
+    panel:
+      title: Confusion matrix
+      question: Every metric here comes from these four numbers.
+      note: "Row: how the person really is. Column: what the model predicted. Follow the arrow to get the metric."
+  3:
+    title: Classification II
+    tab: Classification II
+    subtitle: "Same screening: {n} people, {ill} sick"
+    legend: In the matrices
+    footer: "P: precision   R: recall   p₀: observed agreement   pₑ: agreement expected by chance"
+    panel:
+      title: Decision threshold
+      question: Where to cut the probability? It changes the metric.
+      note: "Here there are 10 people. A lower cutoff finds more sick people but usually adds false alarms. Choose it on validation data."
+  4:
+    title: Probabilities
+    tab: Probabilities
+    subtitle: "Example: 10 people and the probability of illness the model gave each one"
+    footer: "p: predicted probability   y: 1 if sick, 0 if healthy   Rₙ, Pₙ: recall and precision at cutoff n   freq, p̄: observed frequency and mean probability in bin b"
+    panel:
+      title: Three or more classes
+      question: How do you turn each class's F1 into one number?
+      note: "Does the rare class matter? Use macro. The same applies to precision and recall: just change average= in the function."
+  5:
+    title: Regression
+    tab: Regression
+    subtitle: "Example: {reg_n} predictions, the last one with a large error"
+    footer: "y: true value   ŷ: predicted value   ȳ: mean of the true values   n: number of cases   k: number of variables in the model"
+  6:
+    title: Clustering
+    tab: Clustering
+    subtitle: "Example: 12 points in 3 clusters; point P went to the wrong cluster"
+    footer: "k: number of clusters   n: number of points   s: mean distance to the cluster center   d: distance between centers   I: mutual information   H: entropy"
+    panel:
+      title: Do you have labels?
+      question: The answer decides which metrics apply.
+      note: "Without labels, a metric only measures the shape of the clusters. It cannot tell whether they make sense."
+  7:
+    title: Ranking and segmentation
+    tab: Ranking and areas
+    subtitle: "Example: two queries and two areas of {area} pixels"
+    legend: In the figures
+    footer: "✓ relevant   ✗ not relevant   rel: degree of relevance   i: position in the list   A: true area   B: predicted area"
+
+cards:
+  accuracy:
+    name: Accuracy
+    aliases: Share of correct answers
+    question: Of all the people, how many did the model get right?
+    formula: '("TP" + "TN") / N'
+    use: Balanced classes and errors with equal cost.
+    caution: "When few people are sick, always saying “healthy” scores {never_accuracy} and finds no one."
+  balanced_accuracy:
+    name: Balanced accuracy
+    aliases: Mean recall per class
+    question: On average over both classes, how often is it right?
+    formula: '("Recall" + "Specificity") / 2'
+    use: Imbalanced classes that matter equally.
+    caution: "It is not the share of correct answers: that is accuracy, {accuracy} in this example."
+  precision:
+    name: Precision
+    aliases: Positive predictive value
+    question: Of those predicted sick, how many really are?
+    formula: '"TP" / ("TP" + "FP")'
+    use: "When a false alarm is costly: spam filter, referral for biopsy."
+    caution: Drops when the disease is rare, even with the same recall and specificity.
+  recall:
+    name: Recall
+    aliases: Sensitivity, TPR
+    question: Of the sick people, how many did the model find?
+    formula: '"TP" / ("TP" + "FN")'
+    use: "When missing a positive is costly: disease screening, fraud."
+    caution: Saying “sick” to everyone gives recall 1. Report it with precision.
+  specificity:
+    name: Specificity
+    aliases: Selectivity, TNR
+    question: Of the healthy people, how many did it clear?
+    formula: '"TN" / ("TN" + "FP")'
+    use: Paired with recall to describe a diagnostic test.
+    caution: "A high value can still mean many false alarms: here, {fp} people."
+  npv:
+    name: Negative predictive value
+    aliases: NPV
+    question: Of those predicted healthy, how many really are?
+    formula: '"TN" / ("TN" + "FN")'
+    use: Deciding whether a negative result can be trusted.
+    caution: With a rare disease, it is high even for a weak model.
+  f1:
+    name: F1
+    aliases: F1-score
+    question: Are precision and recall both good?
+    use: Summing up precision and recall in one number.
+    caution: Ignores TN, and changes if you swap which class is positive.
+  fbeta:
+    name: Fβ
+    aliases: F-beta
+    question: What if recall and precision are not worth the same?
+    worked: '"{f2}" "with" beta = 2'
+    use: β = 2 gives more weight to recall; β = 0.5, to precision.
+    caution: Set β before seeing the results, and report the value used.
+  mcc:
+    name: MCC
+    aliases: Matthews correlation
+    question: Does the model do well in all four quadrants?
+    formula: '("TP" dot "TN" - "FP" dot "FN") / sqrt(("TP"+"FP")("TP"+"FN")("TN"+"FP")("TN"+"FN"))'
+    use: A single summary for imbalanced classes.
+    caution: "Zero means chance level. It is not on the F1 scale: do not compare the two."
+  kappa:
+    name: Cohen's kappa
+    aliases: κ
+    question: How much of the agreement goes beyond chance?
+    use: Comparing two raters, or a model and a rater.
+    caution: "Depends on prevalence: the same accuracy can give very different kappas."
+  roc_auc:
+    name: ROC AUC
+    aliases: Area under the ROC curve
+    question: Does a sick person score higher than a healthy one?
+    formula: '"pairs in the right order" / "sick–healthy pairs"'
+    use: Comparing how models rank, with no fixed threshold.
+    caution: "Chance = 0.5. With rare positives it can look too good: check average precision."
+  average_precision:
+    name: Average precision
+    aliases: AP
+    question: Do the sick people appear at the top of the list?
+    use: "Rare positives: fraud, rare disease, search."
+    caution: "Chance equals the share of positives, here {prevalence}. Compare with it."
+  log_loss:
+    name: Log loss
+    aliases: Cross-entropy
+    question: Was the model wrong with great confidence?
+    use: Training and comparing models that output probabilities.
+    caution: A single error made with near certainty can dominate the mean.
+  brier:
+    name: Brier
+    aliases: Brier score
+    question: How far was the probability from what happened?
+    use: "Evaluating risk predictions; it is the MSE of the probabilities."
+    caution: "Mixes calibration and separation: lower does not guarantee better calibration."
+  ece:
+    name: ECE
+    aliases: Expected calibration error
+    question: When it says 80%, does it happen 80% of the time?
+    use: Checking whether a probability reads as a risk.
+    caution: Depends on the number of bins; very noisy with little data.
+    code: no dedicated function in scikit-learn
+  mae:
+    name: MAE
+    aliases: Mean absolute error
+    question: On average, how far off is the model?
+    use: Reporting the typical error, in the same unit as the data.
+    caution: A huge error can go unnoticed in the mean.
+  mse:
+    name: MSE
+    aliases: Mean squared error
+    question: What if large errors must weigh more?
+    use: Loss function for training.
+    caution: "Comes in squared units, and a single point made up {worst_share_0}% of the value here."
+  rmse:
+    name: RMSE
+    aliases: Root mean squared error
+    question: What is the typical error, penalizing large ones?
+    use: "Reporting the error, in the data's unit, when large errors are much worse."
+    caution: Never smaller than MAE. If it is well above, look for large errors.
+  mape:
+    name: MAPE
+    aliases: Mean absolute % error
+    question: Is the error large relative to the true value?
+    use: Comparing series on different scales.
+    caution: "Explodes when y is near zero. scikit-learn returns a fraction, not a percentage."
+  r2:
+    name: R²
+    aliases: Coeff. of determination
+    question: How much better is it than always predicting the mean?
+    use: Comparing models on the same dataset.
+    caution: "Can be negative: then the model does worse than the mean."
+  r2_adjusted:
+    name: Adjusted R²
+    aliases: Penalizes extra variables
+    question: Were the extra variables worth it?
+    use: Linear models with different numbers of variables.
+    caution: "Looks only at the fit on training data. For prediction, prefer cross-validation."
+  silhouette:
+    name: Silhouette
+    aliases: Silhouette score
+    question: Is each point closer to its own cluster?
+    worked: '("{sil_b}" - "{sil_a}") / "{sil_b}" = "{sil_odd}" "at P"'
+    use: "Choosing the number of clusters. The mean over the 12 points is {silhouette}."
+    caution: Favors compact, convex clusters; elongated clusters score poorly.
+  davies_bouldin:
+    name: Davies-Bouldin
+    aliases: DB index
+    question: Are the clusters compact and far apart?
+    use: Comparing partitions of the same data.
+    caution: "Here, lower is better. It uses centers, so it assumes Euclidean distance."
+  calinski_harabasz:
+    name: Calinski-Harabasz
+    aliases: CH index
+    question: Are clusters separated more than they are spread?
+    formula: '("SS"_"between" \/ (k - 1)) / ("SS"_"within" \/ (n - k))'
+    use: Testing many values of k quickly.
+    caution: "Has no upper limit: only compare partitions of the same data."
+  ari:
+    name: ARI
+    aliases: Adjusted Rand index
+    question: Are the pairs that ended up together the right ones?
+    formula: '("pairs" - "chance") / ("maximum" - "chance")'
+    use: "Comparing with known labels, corrected for chance."
+    caution: Zero means chance level. It needs labels, which often do not exist.
+  nmi:
+    name: NMI
+    aliases: Normalized mutual info
+    question: Does knowing the cluster help guess the label?
+    use: Measuring the information clusters and labels share.
+    caution: "Not corrected for chance: tends to rise with more clusters. AMI fixes that."
+  precision_at_k:
+    name: Precision@k
+    aliases: P@k
+    question: "Of the first {topk}, how many are relevant?"
+    formula: '"relevant at the top" / k'
+    use: When only the top of the list will be seen.
+    caution: Ignores the order within the top and whatever was left out.
+  mrr:
+    name: MRR
+    aliases: Mean reciprocal rank
+    question: How early does the first right answer come?
+    formula: '"mean of" 1 / "rank of the first hit"'
+    use: "Search with one right answer: question, command, address."
+    caution: Ignores everything after the first hit.
+  map:
+    name: MAP
+    aliases: Mean average precision
+    question: "Do relevant items come early, in every query?"
+    formula: '"mean AP over the queries"'
+    use: Several relevant answers per query.
+    caution: "Yes or no only. Every query weighs the same, with 2 or 200 relevant items."
+    code: mean of average_precision_score(y, s)
+  ndcg:
+    name: NDCG
+    aliases: Discounted cumulative gain
+    question: Are the most relevant items nearer the top?
+    use: "Graded relevance: great, good, poor."
+    caution: "Another version uses gain 2^rel − 1 and gives another value. Say which one you used."
+  iou:
+    name: IoU
+    aliases: Jaccard index
+    question: "Of the total covered, how much do both areas share?"
+    use: Object detection and image segmentation.
+    caution: "Strict with small objects: a few pixels already change the value a lot."
+  dice:
+    name: Dice
+    aliases: "Same as F1, in pixels"
+    question: "Relative to the average area, how much is shared?"
+    use: Biomedical segmentation.
+    caution: "Never smaller than IoU: Dice = 2·IoU / (1 + IoU). Do not mix the two."
+
+# Text inside the figures. "#" stands for a number, kept in the same order.
+figures:
+  "Previsto +": "Predicted +"
+  "Previsto −": "Predicted −"
+  "Doente": "Sick"
+  "Saudável": "Healthy"
+  "VP  #": "TP  #"
+  "FN  #": "FN  #"
+  "FP  #": "FP  #"
+  "VN  #": "TN  #"
+  "Modelo": "Model"
+  "Diz sempre\n“saudável”": "Always says\n“healthy”"
+  "acha #\nde #": "finds #\nof #"
+  "Recall": "Recall"
+  "Especificidade": "Specificity"
+  "média #": "mean #"
+  "O que o modelo previu": "What the model predicted"
+  "✓ doente achado": "✓ illness found"
+  "✗ doente perdido": "✗ illness missed"
+  "✗ alarme falso": "✗ false alarm"
+  "✓ alarme evitado": "✓ alarm avoided"
+  "→ recall\n    #": "→ recall\n    #"
+  "→ especif.\n    #": "→ specif.\n    #"
+  "↓ precisão #": "↓ precision #"
+  "↓ VPN #": "↓ NPV #"
+  "Precisão": "Precision"
+  "F#": "F#"
+  "média: #": "mean: #"
+  "β = #": "β = #"
+  "β = # (F#)": "β = # (F#)"
+  "puxa p/\nprecisão": "favors\nprecision"
+  "puxa p/\nrecall": "favors\nrecall"
+  "−#\ntudo trocado": "−#\nall wrong"
+  "#\nacaso": "#\nchance"
+  "#\nperfeito": "#\nperfect"
+  "diz sempre “saudável”": "always says “healthy”"
+  "modelo #": "model #"
+  "acaso #": "chance #"
+  "ganho real: #": "real gain: #"
+  "o que faltou": "still missing"
+  "o que sobra depois do acaso, ampliado": "what is left after chance, enlarged"
+  "probabilidade": "probability"
+  "corte #": "cutoff #"
+  "precisão #": "precision #"
+  "recall #": "recall #"
+  "recall": "recall"
+  "alarmes falsos": "false alarms"
+  "área #": "area #"
+  "doentes": "sick"
+  "saudáveis": "healthy"
+  "#\npares\ncertos": "#\nright\npairs"
+  "precisão": "precision"
+  "recall: um degrau por doente achado": "recall: one step per sick person found"
+  "# certo de que estava saudável": "# sure they were healthy"
+  "# em dúvida": "# in doubt"
+  "# acertou": "# got it right"
+  "penalidade": "penalty"
+  "p dada a uma pessoa doente": "p given to a sick person"
+  "# saudável": "# healthy"
+  "# doente": "# sick"
+  "previsto": "predicted"
+  "real": "actual"
+  "frequência": "frequency"
+  "# faixas de probabilidade": "# probability bins"
+  "aconteceu": "happened"
+  "diferença": "gap"
+  "Classe (casos)": "Class (cases)"
+  "F# da classe": "F# of the class"
+  "A": "A"
+  "B": "B"
+  "C": "C"
+  "Macro": "Macro"
+  "Micro": "Micro"
+  "Ponderada": "Weighted"
+  "cada classe pesa igual": "every class weighs the same"
+  "cada caso pesa igual": "every case weighs the same"
+  "classe pesa pelo tamanho": "classes weigh by size"
+  "erro": "error"
+  "Área = erro²": "Area = error²"
+  "MAE": "MAE"
+  "RMSE": "RMSE"
+  "sem o erro grande": "without last point"
+  "com ele": "with it"
+  "O mesmo erro de # pesa diferente": "The same error of # weighs differently"
+  "y = #": "y = #"
+  "Prever a média: #": "Predict the mean: #"
+  "Modelo: #": "Model: #"
+  "# variável": "# variable"
+  "# variáveis": "# variables"
+  "R² #": "R² #"
+  "P": "P"
+  "a = # até o próprio grupo": "a = # to its own cluster"
+  "b = # até o vizinho": "b = # to the neighbor"
+  "quase igual: P está na divisa": "nearly equal: P is borderline"
+  "s pequeno: compactos": "small s: compact"
+  "d grande: afastados": "large d: far apart"
+  "entre grupos: #": "between clusters: #"
+  "dentro dos grupos: #": "within clusters: #"
+  "além do acaso": "beyond chance"
+  "obtido\n#": "found\n#"
+  "acaso\n#": "chance\n#"
+  "máximo\n#": "maximum\n#"
+  "Pares de pontos que ficaram no mesmo grupo": "Pairs of points placed in the same cluster"
+  "grupo #": "clust. #"
+  "rótulo #": "label #"
+  "Não: só os pontos": "No: points only"
+  "Sim: grupo × rótulo": "Yes: cluster × label"
+  "Silhueta\nDavies-Bouldin\nCalinski-Harabasz": "Silhouette\nDavies-Bouldin\nCalinski-Harabasz"
+  "ARI\nNMI": "ARI\nNMI"
+  "#º": "#"
+  "corte em k = #": "cutoff at k = #"
+  "Busca #": "Query #"
+  "AP #": "AP #"
+  "Peso": "Weight"
+  "Obtida": "Actual"
+  "Ideal": "Ideal"
+  "DCG #": "DCG #"
+  "em comum: #": "shared: #"
+  "total coberto: #": "total covered: #"
+  "A = #": "A = #"
+  "B = #": "B = #"

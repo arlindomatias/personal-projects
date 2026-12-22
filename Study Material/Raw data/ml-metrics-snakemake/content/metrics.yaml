@@ -1,0 +1,481 @@
+# One entry per card. {name} is replaced by a value from data/ or reference.py,
+# so no result is ever typed by hand. Formulas use Typst math.
+ui:
+  lang: pt
+  region: BR
+  document: Métricas de machine learning
+  use: "Use:"
+  caution: "Cuidado:"
+  figure: "Figura: "
+  numerator: numerador
+  denominator: resto do denominador
+  unused: fora da conta
+  formula: fórmula
+  sources: Fontes
+  table: [Métrica, Faixa, scikit-learn]
+  short: {averaging_panel: "macro, micro, ponderada", npv: VPN}
+  npv_row: Valor preditivo neg.
+
+guide:
+  number: 1
+  title: Qual métrica usar?
+  tab: Como escolher
+  subtitle: Comece pelo que o modelo entrega. Clique no nome para ir ao cartão.
+  footer: "Exemplos pequenos e escritos à mão, para você refazer cada conta"
+  boxes:
+    - title: Uma resposta sim ou não
+      where: páginas 2 e 3
+      rows:
+        - {when: Classes equilibradas, ids: [accuracy]}
+        - {when: Classes desbalanceadas, ids: [mcc, balanced_accuracy]}
+        - {when: Alarme falso custa caro, ids: [precision]}
+        - {when: Perder um positivo custa caro, ids: [recall, fbeta]}
+        - {when: Precisão e recall em um número, ids: [f1]}
+        - {when: Teste diagnóstico, ids: [recall, specificity, npv]}
+        - {when: Concordância entre avaliadores, ids: [kappa]}
+    - title: Uma probabilidade
+      where: página 4
+      rows:
+        - {when: Comparar sem fixar limiar, ids: [roc_auc]}
+        - {when: Positivos raros, ids: [average_precision]}
+        - {when: A probabilidade em si importa, ids: [log_loss, brier]}
+        - {when: "“80%” deve acontecer 80% das vezes", ids: [ece]}
+        - {when: Três ou mais classes, ids: [averaging_panel]}
+    - title: Um número
+      where: página 5
+      rows:
+        - {when: Erro típico na unidade do dado, ids: [mae]}
+        - {when: Erro grande é muito pior, ids: [rmse, mse]}
+        - {when: Comparar escalas diferentes, ids: [mape]}
+        - {when: Ganho sobre prever a média, ids: [r2]}
+        - {when: Mais ou menos variáveis no modelo, ids: [r2_adjusted]}
+    - title: Grupos
+      where: página 6
+      rows:
+        - {when: "Sem rótulos, para escolher k", ids: [silhouette]}
+        - {when: "Sem rótulos, compacto e afastado", ids: [davies_bouldin]}
+        - {when: "Sem rótulos, muitos valores de k", ids: [calinski_harabasz]}
+        - {when: "Com rótulos, sem contar o acaso", ids: [ari]}
+        - {when: "Com rótulos, informação em comum", ids: [nmi]}
+    - title: Uma lista ordenada
+      where: página 7
+      rows:
+        - {when: Só o topo será visto, ids: [precision_at_k]}
+        - {when: Uma resposta certa por busca, ids: [mrr]}
+        - {when: Várias respostas certas, ids: [map]}
+        - {when: Relevância em graus, ids: [ndcg]}
+    - title: Uma área em uma imagem
+      where: página 7
+      rows:
+        - {when: Detecção de objetos, ids: [iou]}
+        - {when: Segmentação biomédica, ids: [dice]}
+      note: "Em qualquer caso: avalie em dados que o modelo não viu, compare com um modelo trivial e relate mais de uma métrica."
+
+summary:
+  number: 8
+  title: Erros comuns e resumo
+  tab: Erros e resumo
+  subtitle: Clique no nome da métrica para voltar ao cartão
+  footer: "↑ maior é melhor   ↓ menor é melhor   “fórmula”: sem função própria no scikit-learn 1.10"
+  mistakes:
+    - {bad: Avaliar no treino, good: Separe um conjunto de teste e só olhe para ele no fim.}
+    - {bad: Olhar só a acurácia, good: "Com classe rara, dizer sempre “não” já dá {never_accuracy}. Some o MCC. [3]"}
+    - {bad: Escolher o limiar no teste, good: Escolha na validação. O teste só confirma.}
+    - {bad: Só ROC AUC com positivos raros, good: "Mostre também a curva precisão-recall. [2]"}
+    - {bad: "Dizer “F1” e mais nada", good: "Informe a classe positiva ou a média: macro, micro, ponderada."}
+    - {bad: MAPE com valores perto de zero, good: "Troque por MAE ou RMSE, na unidade do dado."}
+    - {bad: Comparar R² entre bases diferentes, good: R² depende da variância de cada base. Compare na mesma.}
+    - {bad: Relatar um número sem incerteza, good: Dê o intervalo por bootstrap ou por repetições.}
+  references:
+    - {text: "[1] scikit-learn 1.10, Metrics and scoring", url: "https://scikit-learn.org/stable/modules/model_evaluation.html"}
+    - {text: "[2] Saito e Rehmsmeier, PLoS One, 2015", url: "https://doi.org/10.1371/journal.pone.0118432"}
+    - {text: "[3] Chicco e Jurman, BMC Genomics, 2020", url: "https://doi.org/10.1186/s12864-019-6413-7"}
+    - {text: "[4] Guo et al., ICML, 2017", url: "https://arxiv.org/abs/1706.04599"}
+    - {text: "[5] Manning et al., IR Book, cap. 8", url: "https://nlp.stanford.edu/IR-book/html/htmledition/evaluation-of-ranked-retrieval-results-1.html"}
+
+pages:
+  - number: 2
+    title: Classificação I
+    tab: Classificação I
+    subtitle: "Exemplo: triagem de {n} pessoas, {ill} delas doentes"
+    legend: Nas matrizes
+    footer: "VP, VN: verdadeiro positivo e negativo   FP, FN: falso positivo e negativo   VPN: página 3   N: total"
+    panel:
+      title: Matriz de confusão
+      question: Toda métrica desta página sai destes quatro números.
+      figure: confusion_panel
+      note: "Linha: como a pessoa está. Coluna: o que o modelo previu. Seguindo a seta, sai a métrica."
+    cards:
+      - id: accuracy
+        name: Acurácia
+        aliases: Accuracy
+        range: 0 a 1 ↑
+        question: De todas as pessoas, quantas o modelo acertou?
+        formula: '("VP" + "VN") / N'
+        worked: '("{tp}" + "{tn}") / "{n}" = "{accuracy}"'
+        use: Classes equilibradas e erros de custo igual.
+        caution: "Com poucos doentes, dizer sempre “saudável” dá {never_accuracy} e não acha ninguém."
+        code: accuracy_score(y, y_pred)
+      - id: balanced_accuracy
+        name: Acurácia balanceada
+        aliases: Balanced accuracy
+        range: 0 a 1 ↑
+        question: Na média das duas classes, quanto o modelo acerta?
+        formula: '("Recall" + "Especificidade") / 2'
+        worked: '("{recall}" + "{specificity}") / 2 = "{balanced_accuracy}"'
+        use: Classes desbalanceadas que importam igualmente.
+        caution: "Não é a proporção de acertos: essa é a acurácia, {accuracy} neste exemplo."
+        code: balanced_accuracy_score(y, y_pred)
+      - id: precision
+        name: Precisão
+        aliases: Precision, VPP, PPV
+        range: 0 a 1 ↑
+        question: Dos previstos como doentes, quantos estão mesmo?
+        formula: '"VP" / ("VP" + "FP")'
+        worked: '"{tp}" / ("{tp}" + "{fp}") = "{precision}"'
+        use: "Quando o alarme falso custa caro: filtro de spam, indicação de biópsia."
+        caution: Cai quando a doença é rara, mesmo com recall e especificidade iguais.
+        code: precision_score(y, y_pred)
+      - id: recall
+        name: Recall
+        aliases: Sensibilidade, TPR
+        range: 0 a 1 ↑
+        question: Dos doentes, quantos o modelo achou?
+        formula: '"VP" / ("VP" + "FN")'
+        worked: '"{tp}" / ("{tp}" + "{fn}") = "{recall}"'
+        use: "Quando perder um positivo custa caro: triagem de doença, fraude."
+        caution: Dizer “doente” para todos dá recall 1. Relate junto com a precisão.
+        code: recall_score(y, y_pred)
+      - id: specificity
+        name: Especificidade
+        aliases: Specificity, TNR
+        range: 0 a 1 ↑
+        question: Dos saudáveis, quantos o modelo liberou?
+        formula: '"VN" / ("VN" + "FP")'
+        worked: '"{tn}" / ("{tn}" + "{fp}") = "{specificity}"'
+        use: Par do recall para descrever um teste diagnóstico.
+        caution: "Valor alto ainda pode gerar muito alarme falso: aqui, {fp} pessoas."
+        code: recall_score(y, y_pred, pos_label=0)
+
+  - number: 3
+    title: Classificação II
+    tab: Classificação II
+    subtitle: "Mesma triagem: {n} pessoas, {ill} doentes"
+    legend: Nas matrizes
+    footer: "P: precisão   R: recall   p₀: concordância observada   pₑ: concordância esperada por acaso"
+    panel:
+      title: Limiar de decisão
+      question: Onde cortar a probabilidade? Isso muda a métrica.
+      figure: threshold_panel
+      note: "Aqui são 10 pessoas. Baixar o corte acha mais doentes, mas costuma trazer alarmes falsos. Escolha-o na validação."
+    cards:
+      - id: npv
+        name: Valor preditivo negativo
+        aliases: VPN, NPV
+        range: 0 a 1 ↑
+        question: Dos previstos como saudáveis, quantos estão mesmo?
+        formula: '"VN" / ("VN" + "FN")'
+        worked: '"{tn}" / ("{tn}" + "{fn}") = "{npv}"'
+        use: Decidir se um resultado negativo é confiável.
+        caution: Com doença rara, fica alto até para um modelo fraco.
+        code: precision_score(y, y_pred, pos_label=0)
+      - id: f1
+        name: F1
+        aliases: F1-score
+        range: 0 a 1 ↑
+        question: Precisão e recall estão bons ao mesmo tempo?
+        formula: '(2 dot P dot R) / (P + R)'
+        worked: '(2 dot "{precision}" dot "{recall}") / ("{precision}" + "{recall}") = "{f1}"'
+        use: Resumir precisão e recall em um número.
+        caution: Ignora os VN e muda se você trocar qual classe é a positiva.
+        code: f1_score(y, y_pred)
+      - id: fbeta
+        name: Fβ
+        aliases: F-beta
+        range: 0 a 1 ↑
+        question: E se recall e precisão não valem o mesmo?
+        formula: '((1 + beta^2) dot P dot R) / (beta^2 dot P + R)'
+        worked: '"{f2}" "com" beta = 2'
+        use: β = 2 dá mais peso ao recall; β = 0,5, à precisão.
+        caution: Defina β antes de ver os resultados e informe o valor usado.
+        code: fbeta_score(y, y_pred, beta=2)
+      - id: mcc
+        name: MCC
+        aliases: Correlação de Matthews
+        range: −1 a 1 ↑
+        question: O modelo vai bem nos quatro quadrantes?
+        formula: '("VP" dot "VN" - "FP" dot "FN") / sqrt(("VP"+"FP")("VP"+"FN")("VN"+"FP")("VN"+"FN"))'
+        worked: '"{mcc_num}" / "{mcc_den}" = "{mcc}"'
+        use: Resumo único para classes desbalanceadas.
+        caution: "Zero equivale ao acaso. A escala não é a do F1: não compare um com o outro."
+        code: matthews_corrcoef(y, y_pred)
+      - id: kappa
+        name: Kappa de Cohen
+        aliases: Cohen's kappa
+        range: −1 a 1 ↑
+        question: Quanto da concordância vai além do acaso?
+        formula: '(p_0 - p_e) / (1 - p_e)'
+        worked: '("{accuracy}" - "{chance_agreement_3}") / (1 - "{chance_agreement_3}") = "{kappa}"'
+        use: Comparar dois avaliadores, ou modelo e avaliador.
+        caution: "Depende da prevalência: a mesma acurácia pode dar kappas bem diferentes."
+        code: cohen_kappa_score(y, y_pred)
+
+  - number: 4
+    title: Probabilidades
+    tab: Probabilidades
+    subtitle: "Exemplo: 10 pessoas e a probabilidade de doença que o modelo deu a cada uma"
+    footer: "p: probabilidade prevista   y: 1 se doente, 0 se saudável   Rₙ, Pₙ: recall e precisão no corte n   freq, p̄: frequência real e probabilidade média da faixa b"
+    panel:
+      title: Três ou mais classes
+      question: Como juntar o F1 de cada classe em um número?
+      figure: averaging_panel
+      note: "Classe rara importa? Use macro. Vale também para precisão e recall: basta trocar average= na função."
+    cards:
+      - id: roc_auc
+        name: ROC AUC
+        aliases: Área sob a curva ROC
+        range: 0 a 1 ↑
+        question: Um doente recebe nota maior que um saudável?
+        formula: '"pares na ordem certa" / "pares doente–saudável"'
+        worked: '"{pairs_ok}" / "{pairs_all}" = "{roc_auc}"'
+        use: Comparar a ordenação dos modelos sem fixar limiar.
+        caution: "Acaso = 0,5. Com positivos raros pode parecer boa demais: veja a precisão média."
+        code: roc_auc_score(y, p)
+      - id: average_precision
+        name: Precisão média
+        aliases: Average precision, AP
+        range: 0 a 1 ↑
+        question: Os doentes aparecem no topo da lista?
+        formula: 'sum (R_n - R_(n-1)) dot P_n'
+        worked: '"{average_precision_3}"'
+        use: "Positivos raros: fraude, doença rara, busca."
+        caution: "O acaso vale a proporção de positivos, aqui {prevalence}. Compare com ela."
+        code: average_precision_score(y, p)
+      - id: log_loss
+        name: Log loss
+        aliases: Entropia cruzada
+        range: 0 a ∞ ↓
+        question: O modelo errou com muita certeza?
+        formula: '-1/N sum [y ln p + (1 - y) ln(1 - p)]'
+        worked: '"{log_loss}"'
+        use: Treinar e comparar modelos que dão probabilidades.
+        caution: Um único erro com certeza quase total pode dominar a média.
+        code: log_loss(y, p)
+      - id: brier
+        name: Brier
+        aliases: Brier score
+        range: 0 a 1 ↓
+        question: Quão longe a probabilidade ficou do que aconteceu?
+        formula: '1/N sum (p - y)^2'
+        worked: '"{brier_sum}" / 10 = "{brier}"'
+        use: "Avaliar previsão de risco; é o MSE das probabilidades."
+        caution: "Mistura calibração e separação: valor menor não garante calibração melhor."
+        code: brier_score_loss(y, p)
+      - id: ece
+        name: ECE
+        aliases: Erro de calibração esperado
+        range: 0 a 1 ↓
+        question: Quando o modelo diz 80%, acontece 80% das vezes?
+        formula: 'sum n_b / N abs("freq"_b - macron(p)_b)'
+        worked: '"{ece}"'
+        use: Conferir se a probabilidade pode ser lida como risco.
+        caution: Muda com o número de faixas e oscila muito com poucos dados.
+        code: sem função própria no scikit-learn
+
+  - number: 5
+    title: Regressão
+    tab: Regressão
+    subtitle: "Exemplo: {reg_n} previsões, a última com erro grande"
+    footer: "y: valor real   ŷ: valor previsto   ȳ: média dos valores reais   n: número de casos   k: número de variáveis do modelo"
+    cards:
+      - id: mae
+        name: MAE
+        aliases: Erro absoluto médio
+        range: 0 a ∞ ↓
+        question: Em média, o modelo erra por quanto?
+        formula: '1/n sum abs(y - hat(y))'
+        worked: '"{abs_sum}" / {reg_n} = "{mae}"'
+        use: Relatar o erro típico, na mesma unidade do dado.
+        caution: Um erro enorme pode passar despercebido na média.
+        code: mean_absolute_error(y, y_pred)
+      - id: mse
+        name: MSE
+        aliases: Erro quadrático médio
+        range: 0 a ∞ ↓
+        question: E se o erro grande tiver que pesar mais?
+        formula: '1/n sum (y - hat(y))^2'
+        worked: '"{sq_sum}" / {reg_n} = "{mse}"'
+        use: Função de perda no treino.
+        caution: "Sai em unidade ao quadrado, e um só ponto fez {worst_share_0}% do valor aqui."
+        code: mean_squared_error(y, y_pred)
+      - id: rmse
+        name: RMSE
+        aliases: Raiz do MSE
+        range: 0 a ∞ ↓
+        question: Qual o erro típico, punindo os grandes?
+        formula: 'sqrt("MSE")'
+        worked: 'sqrt("{mse}") = "{rmse}"'
+        use: "Relatar o erro, na unidade do dado, quando errar muito é bem pior."
+        caution: Nunca é menor que o MAE. Se ficar bem acima, procure erros grandes.
+        code: root_mean_squared_error(y, y_pred)
+      - id: mape
+        name: MAPE
+        aliases: Erro percentual médio
+        range: 0 a ∞ ↓
+        question: O erro é grande perto do valor real?
+        formula: '1/n sum abs(y - hat(y)) / abs(y)'
+        worked: '"{mape_3}" = "{mape_pct}%"'
+        use: Comparar séries em escalas diferentes.
+        caution: "Explode com y perto de zero. O scikit-learn devolve fração, não porcentagem."
+        code: mean_absolute_percentage_error(y, y_pred)
+      - id: r2
+        name: R²
+        aliases: Coeficiente de determinação
+        range: até 1 ↑
+        question: Quanto o modelo ganha de prever sempre a média?
+        formula: '1 - (sum (y - hat(y))^2) / (sum (y - macron(y))^2)'
+        worked: '1 - "{sq_sum}" / "{sq_total_1}" = "{r2}"'
+        use: Comparar modelos no mesmo conjunto de dados.
+        caution: "Pode ser negativo: aí o modelo perde para a média."
+        code: r2_score(y, y_pred)
+      - id: r2_adjusted
+        name: R² ajustado
+        aliases: Adjusted R²
+        range: até 1 ↑
+        question: As variáveis a mais valeram a pena?
+        formula: '1 - (1 - R^2) (n - 1) / (n - k - 1)'
+        worked: '1 - (1 - "{r2}") {reg_n1} / {reg_nk} = "{r2_adjusted}"'
+        use: Modelos lineares com número diferente de variáveis.
+        caution: "Olha só o ajuste no treino. Para prever, prefira validação cruzada."
+        code: 1 - (1 - r2) * (n - 1) / (n - k - 1)
+
+  - number: 6
+    title: Agrupamento
+    tab: Agrupamento
+    subtitle: "Exemplo: 12 pontos em 3 grupos; o ponto P foi para o grupo errado"
+    footer: "k: número de grupos   n: número de pontos   s: distância média ao centro do grupo   d: distância entre centros   I: informação mútua   H: entropia"
+    panel:
+      title: Você tem os rótulos?
+      question: A resposta decide quais métricas servem.
+      figure: clustering_panel
+      note: "Sem rótulos, a métrica só mede a forma dos grupos. Ela não diz se eles fazem sentido."
+    cards:
+      - id: silhouette
+        name: Silhueta
+        aliases: Silhouette
+        range: −1 a 1 ↑
+        question: Cada ponto está mais perto do próprio grupo?
+        formula: 's = (b - a) / max(a, b)'
+        worked: '("{sil_b}" - "{sil_a}") / "{sil_b}" = "{sil_odd}" "em P"'
+        use: "Escolher o número de grupos. A média dos 12 pontos é {silhouette}."
+        caution: Favorece grupos compactos e convexos; grupos alongados saem mal.
+        code: silhouette_score(X, labels)
+      - id: davies_bouldin
+        name: Davies-Bouldin
+        aliases: Índice DB
+        range: 0 a ∞ ↓
+        question: Os grupos são compactos e afastados?
+        formula: '1/k sum_i max_(j != i) (s_i + s_j) / d_(i j)'
+        worked: '"{davies_bouldin}"'
+        use: Comparar partições dos mesmos dados.
+        caution: "Aqui, menor é melhor. Usa centros, então supõe distância euclidiana."
+        code: davies_bouldin_score(X, labels)
+      - id: calinski_harabasz
+        name: Calinski-Harabasz
+        aliases: Índice CH
+        range: 0 a ∞ ↑
+        question: Os grupos se separam mais do que se espalham?
+        formula: '("SQ"_"entre" \/ (k - 1)) / ("SQ"_"dentro" \/ (n - k))'
+        worked: '"{between}/{free_between}" / "{within}/{free_within}" = "{calinski_harabasz}"'
+        use: Testar muitos valores de k com rapidez.
+        caution: "Não tem teto: só compare partições dos mesmos dados."
+        code: calinski_harabasz_score(X, labels)
+      - id: ari
+        name: ARI
+        aliases: Índice de Rand ajustado
+        range: −0,5 a 1 ↑
+        question: Os pares que ficaram juntos são os certos?
+        formula: '("pares" - "acaso") / ("máximo" - "acaso")'
+        worked: '({pairs_same} - "{pairs_chance_1}") / ("{pairs_max_1}" - "{pairs_chance_1}") = "{ari}"'
+        use: "Comparar com rótulos conhecidos, descontando o acaso."
+        caution: Zero equivale ao acaso. Exige rótulos, que muitas vezes não existem.
+        code: adjusted_rand_score(y, labels)
+      - id: nmi
+        name: NMI
+        aliases: Informação mútua normalizada
+        range: 0 a 1 ↑
+        question: Saber o grupo ajuda a adivinhar o rótulo?
+        formula: 'I / macron(H)'
+        worked: '"{mutual}" / "{entropy}" = "{nmi}"'
+        use: Medir a informação que grupos e rótulos têm em comum.
+        caution: "Não desconta o acaso: tende a subir com mais grupos. A AMI corrige isso."
+        code: normalized_mutual_info_score(y, labels)
+
+  - number: 7
+    title: Ranking e segmentação
+    tab: Ranking e áreas
+    subtitle: "Exemplo: duas buscas e duas áreas de {area} pixels"
+    legend: Nas figuras
+    footer: "✓ relevante   ✗ não relevante   rel: grau de relevância   i: posição na lista   A: área real   B: área prevista"
+    cards:
+      - id: precision_at_k
+        name: Precision@k
+        aliases: P@k
+        range: 0 a 1 ↑
+        question: "Dos {topk} primeiros, quantos são relevantes?"
+        formula: '"relevantes no topo" / k'
+        worked: '{topk_hits} / {topk} = "{precision_at_k_1}"'
+        use: Quando só o topo da lista será visto.
+        caution: Não olha a ordem dentro do topo nem o que ficou de fora.
+        code: y_sorted[:k].mean()
+      - id: mrr
+        name: MRR
+        aliases: Mean reciprocal rank
+        range: 0 a 1 ↑
+        question: Quão cedo vem a primeira resposta certa?
+        formula: '"média de" 1 / "posição do 1º acerto"'
+        worked: '1/2 (1/{first_1} + 1/{first_2}) = "{mrr}"'
+        use: "Busca com uma resposta certa: pergunta, comando, endereço."
+        caution: Ignora tudo o que vem depois do primeiro acerto.
+        code: np.mean(1 / first_hit_rank)
+      - id: map
+        name: MAP
+        aliases: Mean average precision
+        range: 0 a 1 ↑
+        question: "Os relevantes vêm cedo, em todas as buscas?"
+        formula: '"média da AP das buscas"'
+        worked: '("{ap_1}" + "{ap_2}") / 2 = "{map}"'
+        use: Várias respostas relevantes por busca.
+        caution: "Só aceita sim ou não. Toda busca pesa igual, tenha 2 ou 200 relevantes."
+        code: média de average_precision_score(y, s)
+      - id: ndcg
+        name: NDCG
+        aliases: Ganho cumulativo descontado
+        range: 0 a 1 ↑
+        question: Os mais relevantes estão mais no topo?
+        formula: '"DCG" / "DCG"_"ideal", space "DCG" = sum "rel"_i / (log_2 (i + 1))'
+        worked: '"{dcg}" / "{idcg}" = "{ndcg}"'
+        separate: true
+        use: "Relevância em graus: ótimo, bom, ruim."
+        caution: "Outra versão usa ganho 2^rel − 1 e dá outro valor. Diga qual usou."
+        code: ndcg_score([gains], [scores])
+      - id: iou
+        name: IoU
+        aliases: Índice de Jaccard
+        range: 0 a 1 ↑
+        question: "Do total coberto, quanto é comum às duas áreas?"
+        formula: 'abs(A inter B) / abs(A union B)'
+        worked: '{inter} / {union} = "{iou}"'
+        use: Detecção de objetos e segmentação de imagens.
+        caution: "Rigorosa com objetos pequenos: poucos pixels já mudam muito o valor."
+        code: jaccard_score(a.ravel(), b.ravel())
+      - id: dice
+        name: Dice
+        aliases: "Igual ao F1, em pixels"
+        range: 0 a 1 ↑
+        question: "Na média das duas áreas, quanto é comum?"
+        formula: '(2 abs(A inter B)) / (abs(A) + abs(B))'
+        worked: '(2 dot {inter}) / ({area} + {area}) = "{dice}"'
+        use: Segmentação biomédica.
+        caution: "Nunca é menor que a IoU: Dice = 2·IoU / (1 + IoU). Não misture as duas."
+        code: f1_score(a.ravel(), b.ravel())
