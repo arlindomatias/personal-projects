@@ -1560,8 +1560,8 @@ looks alarming.
 workflows, a single search tool that the task didn't need at all was
 called 342 times in one run, accounting for 58\% of all tool calls. In
 another, the most expensive workflow in the project owed its cost to a
-one-line misconfiguration that trapped the agent in a 64-turn loop.
-Nobody would have found either by reading the prompts.
+one-line misconfiguration that trapped the agent in a 64-turn loop (see Chapter 15, Section \ref{autonomy-multiplies-everything}) 
+ef{autonomy-multiplies-everything} for the full analysis). Nobody would have found either by reading the prompts.
 
 GitHub's conclusion was to add token monitoring \textbf{from day one}
 rather than retrofitting it later. The C\# Corner guide gives the same
@@ -3446,13 +3446,7 @@ shouldn't be loaded.
 For tasks that really are long, three patterns keep the history in
 check.
 
-\textbf{Plan in one session, execute in another.} Google's guide points
-to an essay by David Rensin, \emph{Elephants, Goldfish and the New
-Golden Age of Software Engineering}, that describes using a
-high-reasoning, long-context session (the ``elephant'') to produce a
-detailed execution plan, and then carrying out that plan in a clean,
-low-token session (the ``goldfish''). The plan is the memory; the long
-exploratory history that produced it is left behind.
+\textbf{Plan in one session, execute in another.} As detailed in Chapter 11, Section \ref{plan-with-the-expensive-model-execute-with-the-cheap-one}: Google's guide points to David Rensin's essay \emph{Elephants, Goldfish and the New Golden Age of Software Engineering}, which describes using a high-reasoning, long-context session (the ``elephant'') to produce a detailed execution plan, and then carrying out that plan in a clean, low-token session (the ``goldfish''). The plan is the memory; the long exploratory history that produced it is left behind.
 
 \textbf{Hand noisy work to a separate context.} A subagent gets its own
 fresh context, does a chunk of work and returns only a condensed result.
@@ -4683,7 +4677,7 @@ Two cautions:
 \item \textbf{Keep it small.} A prefetched diff of 200,000 tokens still costs 200,000 tokens. Combine with output controls (Chapter 9).
 \end{itemize}
 
-\section{Code instead of the model}\section{Code instead of the model}\label{code-instead-of-the-model}
+\section{Code instead of the model}\label{code-instead-of-the-model}
 
 Inside a workflow, many steps that look like they need ``intelligence''
 are really fixed transformations. When the rule can be written down,
@@ -4801,7 +4795,7 @@ The pattern is the same in every domain:
   runs a formatter.
 \item
   \textbf{Instead of the model reasoning about whether code compiles},
-  it runs the compiler. GitHub's 64-turn loop (Chapter 2) happened
+  it runs the compiler. GitHub's 64-turn loop (see Chapter 15) happened
   precisely because the agent was blocked from running the compiler and
   tried to reconstruct its output by reading source code.
 \item
@@ -5432,14 +5426,8 @@ the retrieval itself can be cached. Tool results that don't change
 quickly (a repository's file list, a product catalog, an API's schema)
 can be cached across runs too.
 
-GitHub points to the same opportunity at a larger scale. Repositories
-don't run one workflow in isolation; they run a fleet of automations
-that often trigger on the same events and inspect the same diffs and
-logs. One of the analyses GitHub wants next is finding where
-\textbf{shared intermediate artifacts should be cached instead of
-rediscovered by each run}. Google's SpannerCG (Chapter 6) is an example
-of this idea built as infrastructure: a code index computed once and
-shared by every developer and agent on a team.
+GitHub points to the same portfolio-level opportunity at a larger scale (see Chapter 18, Section \ref{the-portfolio-view}) 
+ef{the-portfolio-view} for the full analysis). Repositories run fleets of automations that often trigger on the same events and inspect the same diffs and logs. Shared intermediate artifacts -- summaries, indexes, lists of changed files -- should be cached instead of rediscovered by each run. Google's SpannerCG (Chapter 6) is an example of this idea as infrastructure: a code index computed once and shared by every developer and agent on a team.
 
 \section{Batch processing}\label{batch-processing}
 
@@ -5815,7 +5803,7 @@ GitHub's 64-turn loop shows the other side: the loop was \emph{caused} by an all
 
 Remember the converse from Chapter 6: tools that are allowed but unnecessary aren't harmless. A tool on the list is an invitation.
 
-\section{Monitoring and alerts}\section{Monitoring and alerts}\label{monitoring-and-alerts}
+\section{Monitoring and alerts}\label{monitoring-and-alerts}
 
 Even with limits and stop conditions, something will eventually go wrong
 in a way nobody anticipated. Monitoring is how you find out in hours
@@ -5947,16 +5935,8 @@ anyone sees it.
 \section{The cost model of a session, in one
 paragraph}\label{the-cost-model-of-a-session-in-one-paragraph}
 
-Anthropic's guide sums up what decides the cost of a coding session:
-\textbf{how many tokens end up in the context, how many turns they stay
-there, and how many contexts you're running at the same time.}
-Everything a file read or a command prints is appended to the
-conversation and re-sent on every later turn (Chapter 2). It's usually
-cached, so each re-send is cheap, but cheap isn't nothing, and it takes
-up room the model has to think around. On top of that, the price of
-every token is multiplied by the model and effort you're using (Chapter
-11), and the cache can be broken by switching either one, by compacting
-or by stepping away for too long (Chapter 3).
+Anthropic's guide sums up the cost model of a coding session in one sentence: 	extbf{how many tokens end up in the context, how many turns they stay there, and how many contexts you're running at the same time} (see Chapter 2, Section \ref{the-three-levers}) 
+ef{the-three-levers}). The price of every token is multiplied by the model and effort (Chapter 11), and the cache can be broken by switching either one, by compacting, or by stepping away too long (Chapter 3).
 
 The routine below follows a working day: starting a session, working in
 it, moving between tasks, correcting course and taking breaks.
@@ -6115,15 +6095,7 @@ recent versions of Claude Code).
 
 \section{Breaks and background work}\label{breaks-and-background-work}
 
-\textbf{Compact before a break, not after.} The prompt cache expires
-after an hour on a subscription, or five minutes on an API key
-(\texttt{ENABLE\_PROMPT\_CACHING\_1H=1} makes it an hour). Come back
-later than that, and the next turn re-processes the whole conversation.
-Summarizing a conversation is much cheaper while it's still cached, so
-if you're about to step away from a long session, \texttt{/compact}
-first, or \texttt{/clear} if the task is done. FullStack's example of an
-idle session that had to re-cache about 768,000 tokens, at five to eight
-dollars on a premium model, is what this habit avoids (Chapter 8).
+\textbf{Compact before a break, not after.} As covered in Chapter 3, Section \ref{two-habits-that-follow}: the prompt cache expires after an hour (subscription) or five minutes (API key). Summarize while cached; otherwise the next turn re-processes everything at full price.
 
 \textbf{Run loops in their own session.} A \texttt{/loop} fires as a
 full turn in the session you set it up in, carrying that whole
@@ -6382,8 +6354,9 @@ conclusion. Keep the middle unchanged.'' \\
 under 150 words.'' \\
 \end{longtable}
 
-A scope boundary cuts input and output at the same time: the agent reads
-less and has less to say about it.
+A scope boundary cuts input and output at once: the agent reads
+less and has less to say about it (Chapter 10, Section \ref{format-before-content}) 
+ef{format-before-content}).
 
 \textbf{Format.} Say what the answer should look like before anything
 else: a table with these columns, the top three issues, only the changed
@@ -6460,16 +6433,7 @@ See Chapter 5, Section \ref{fix-the-rules-not-the-conversation} for the full dis
 
 \section{One topic per session}\label{one-topic-per-session}
 
-Google's guide closes with a principle about the conversation itself: if
-you're continuing on the same topic, using the same chat lets the agent
-reuse its context; if you're changing topic, start a new one. The agent
-gives better answers with fewer tokens if it only pulls in the context
-it needs.
-
-A new topic in an old session pays for the old topic on every turn, and
-the old context can steer the agent toward assumptions that don't apply.
-Chapter 8 covered how to carry over what matters (a summary, a
-checkpoint, a note) without carrying everything.
+See Chapter 8, Section \ref{start-fresh-between-tasks}. The principle: if you're continuing the same topic, reuse the context; if changing topics, start fresh. The agent gives better answers with fewer tokens when it only pulls in what it needs. Carry over what matters via summary, checkpoint, or note (Chapter 8) without carrying the whole history.
 
 \section{For builders: help people ask
 well}\label{for-builders-help-people-ask-well}
@@ -6701,7 +6665,7 @@ and 5 are where people stay in the loop.
 
 See Chapter 4, Section \ref{deciding-what-to-fix-first}. The key insight: rank candidates by cost per run $\times$ runs per period $\times$ expected saving. GitHub's Auto-Triage Issues workflow (6.8 runs/day, 62\% saving) saved roughly 7.8M Effective Tokens, while a similar percentage on a daily job barely registers.
 
-\section{The portfolio view}\section{The portfolio view}\label{the-portfolio-view}
+\section{The portfolio view}\label{the-portfolio-view}
 
 Optimizing workflows one at a time eventually runs out of easy wins.
 GitHub's next step is to look at the \textbf{portfolio}: repositories
@@ -7218,11 +7182,6 @@ them}\label{exercise-10-write-three-budgets-and-enforce-them}
   \item C\# Corner (James Miller). \emph{AI Token Optimization Techniques Every Developer Should Know}. c-sharpcorner.com (PDF in the project folder).
   \item Petrov, A.; La Malfa, E.; Torr, P. H. S.; Bibi, A. \emph{Language Model Tokenizers Introduce Unfairness Between Languages}. NeurIPS 2023. arXiv:2305.15425.
   \item Chroma Research. \emph{Context Rot: How Increasing Input Tokens Impacts LLM Performance}. July 2025. trychroma.com/research/context-rot.
-  \item The agent assembles a first request: tool definitions, system prompt, project rules file and your message. It sends it to the model.
-  \item The model can't fix a test it hasn't seen, so it replies with a call to read \texttt{utils.test.ts}. The agent reads the file, \textbf{appends it to the conversation and sends the whole thing again}.
-  \item Now the model wants the file under test. Another read, another append, and \textbf{everything goes out again}.
-  \item The model replies with an edit. The agent applies it, appends the result, and \textbf{sends everything again}.
-  \item The model asks to run the tests. The agent appends the test output and \textbf{sends everything again}. \end{enumerate} Then the tests pass, the model writes a short summary, and there is no sixth request. That is five requests for one small fix, and every one of them contained the entire conversation up to that point. Let's put illustrative numbers on it. Say the starting context (tools, system prompt, rules file and your message) is 20,000 tokens, each model reply is about 300 tokens including its thinking, the test file is 2,000 tokens, the source file 3,000, the edit result 500 and the test output 4,000. \begin{longtable}[]{@{}llrr@{}} \toprule\noalign{} Request & What's new in it & New tokens & Total tokens sent \\ \midrule\noalign{} \endhead \bottomrule\noalign{} \endlastfoot 1 & Tools, system prompt, rules, your message & 20,000 & 20,000 \\ 2 & Reply 1 + test file & 2,300 & 22,300 \\ 3 & Reply 2 + source file & 3,300 & 25,600 \\ 4 & Reply 3 + edit result & 800 & 26,400 \\ 5 & Reply 4 + test output & 4,300 & 30,700 \\ \textbf{Total} & & \textbf{30,700} & \textbf{125,000} \\ \end{longtable} The conversation never got bigger than about 31,000 tokens, yet the agent sent \textbf{125,000} input tokens to finish the job, four times the size of what it actually contained. The model, meanwhile, wrote only about 1,400 tokens of output. That gap between what a task \emph{contains} and what it \emph{sends} is the subject of this chapter. Once you see it, most of the advice in the rest of this book stops looking like a list of tips and starts looking like arithmetic.
   \item Anthropic (Lydia Hallie). \emph{Maximizing the value of your Claude Code sessions}. claude.com (PDF in the project folder).
   \item GitHub (Landon Cox, Mara Kiefer). \emph{Improving token efficiency in GitHub Agentic Workflows}. The GitHub Blog, May 2026 (PDF in the project folder).
   \item Cursor (Jediah Katz, Connor O'Keefe, Calvin Yee). \emph{Maior eficiência de tokens para execuções de agente mais longas} (Portuguese edition of the Cursor blog post on token efficiency in longer agent runs). cursor.com (PDF in the project folder).

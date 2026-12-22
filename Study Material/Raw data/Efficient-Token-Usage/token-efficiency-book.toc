@@ -1,0 +1,238 @@
+\babel@toc {english}{}\relax 
+\contentsline {part}{I\hspace {1em}The Fundamentals of Cost}{1}{part.1}%
+\contentsline {chapter}{\numberline {1}What a token is and why it has a price}{2}{chapter.1}%
+\contentsline {section}{\numberline {1.1}One assistant, a hundred thousand questions a day}{2}{section.1.1}%
+\contentsline {section}{\numberline {1.2}What a token is}{3}{section.1.2}%
+\contentsline {section}{\numberline {1.3}The same text, different counts}{3}{section.1.3}%
+\contentsline {section}{\numberline {1.4}Why a token has a price}{4}{section.1.4}%
+\contentsline {subsection}{\numberline {1.4.1}Input versus output}{4}{subsection.1.4.1}%
+\contentsline {section}{\numberline {1.5}The four kinds of token}{4}{section.1.5}%
+\contentsline {subsection}{\numberline {1.5.1}Input tokens}{4}{subsection.1.5.1}%
+\contentsline {subsection}{\numberline {1.5.2}Output tokens}{5}{subsection.1.5.2}%
+\contentsline {subsection}{\numberline {1.5.3}Cached tokens}{5}{subsection.1.5.3}%
+\contentsline {subsection}{\numberline {1.5.4}Reasoning tokens}{5}{subsection.1.5.4}%
+\contentsline {section}{\numberline {1.6}The cost of a call}{6}{section.1.6}%
+\contentsline {section}{\numberline {1.7}The context window: a shared budget}{6}{section.1.7}%
+\contentsline {section}{\numberline {1.8}Three costs, not one}{7}{section.1.8}%
+\contentsline {section}{\numberline {1.9}Efficiency is not spending little}{7}{section.1.9}%
+\contentsline {section}{\numberline {1.10}Key points of the chapter}{7}{section.1.10}%
+\contentsline {section}{\numberline {1.11}Try it yourself}{8}{section.1.11}%
+\contentsline {section}{\numberline {1.12}The model remembers nothing}{8}{section.1.12}%
+\contentsline {section}{\numberline {1.13}The turn loop}{8}{section.1.13}%
+\contentsline {section}{\numberline {1.14}Anatomy of a request}{9}{section.1.14}%
+\contentsline {section}{\numberline {1.15}The arithmetic of a growing context}{9}{section.1.15}%
+\contentsline {subsection}{\numberline {1.15.1}Why input dominates in agents}{10}{subsection.1.15.1}%
+\contentsline {subsection}{\numberline {1.15.2}What caching changes, and what it doesn't}{10}{subsection.1.15.2}%
+\contentsline {section}{\numberline {1.16}Where the tokens come from}{11}{section.1.16}%
+\contentsline {section}{\numberline {1.17}Pipelines: why five steps cost more than five times}{11}{section.1.17}%
+\contentsline {section}{\numberline {1.18}The turns nobody sees}{12}{section.1.18}%
+\contentsline {section}{\numberline {1.19}The three levers}{13}{section.1.19}%
+\contentsline {section}{\numberline {1.20}Key points of the chapter}{13}{section.1.20}%
+\contentsline {section}{\numberline {1.21}Try it yourself}{14}{section.1.21}%
+\contentsline {section}{\numberline {1.22}How prompt caching works}{14}{section.1.22}%
+\contentsline {subsection}{\numberline {1.22.1}Why agents are a perfect fit}{15}{subsection.1.22.1}%
+\contentsline {section}{\numberline {1.23}What caching costs}{15}{section.1.23}%
+\contentsline {subsection}{\numberline {1.23.1}The minimum length}{15}{subsection.1.23.1}%
+\contentsline {section}{\numberline {1.24}Automatic caching and explicit breakpoints}{16}{section.1.24}%
+\contentsline {subsection}{\numberline {1.24.1}The Cursor case}{16}{subsection.1.24.1}%
+\contentsline {subsection}{\numberline {1.24.2}The lookback limit}{16}{subsection.1.24.2}%
+\contentsline {section}{\numberline {1.25}Designing a cache-friendly request}{16}{section.1.25}%
+\contentsline {subsection}{\numberline {1.25.1}Put stable content first and variable content last}{17}{subsection.1.25.1}%
+\contentsline {subsection}{\numberline {1.25.2}Keep dynamic values out of the prefix}{17}{subsection.1.25.2}%
+\contentsline {subsection}{\numberline {1.25.3}Make the context append-only}{17}{subsection.1.25.3}%
+\contentsline {subsection}{\numberline {1.25.4}Serialize deterministically}{17}{subsection.1.25.4}%
+\contentsline {subsection}{\numberline {1.25.5}Keep tool definitions stable}{17}{subsection.1.25.5}%
+\contentsline {section}{\numberline {1.26}What breaks the cache}{18}{section.1.26}%
+\contentsline {subsection}{\numberline {1.26.1}Changes to the request}{18}{subsection.1.26.1}%
+\contentsline {subsection}{\numberline {1.26.2}Changes to the session}{18}{subsection.1.26.2}%
+\contentsline {subsection}{\numberline {1.26.3}Two habits that follow}{18}{subsection.1.26.3}%
+\contentsline {section}{\numberline {1.27}Choosing the cache lifetime}{19}{section.1.27}%
+\contentsline {subsection}{\numberline {1.27.1}Pre-warming}{19}{subsection.1.27.1}%
+\contentsline {section}{\numberline {1.28}Measuring the cache}{19}{section.1.28}%
+\contentsline {section}{\numberline {1.29}What caching doesn't do}{20}{section.1.29}%
+\contentsline {section}{\numberline {1.30}Key points of the chapter}{20}{section.1.30}%
+\contentsline {section}{\numberline {1.31}Try it yourself}{21}{section.1.31}%
+\contentsline {section}{\numberline {1.32}Why measure first}{21}{section.1.32}%
+\contentsline {section}{\numberline {1.33}What to record for every call}{21}{section.1.33}%
+\contentsline {subsection}{\numberline {1.33.1}Estimating before you send}{22}{subsection.1.33.1}%
+\contentsline {section}{\numberline {1.34}From tokens to money}{22}{section.1.34}%
+\contentsline {section}{\numberline {1.35}Effective Tokens: comparing like with like}{23}{section.1.35}%
+\contentsline {section}{\numberline {1.36}Choosing the right unit}{23}{section.1.36}%
+\contentsline {section}{\numberline {1.37}The efficiency score}{24}{section.1.37}%
+\contentsline {section}{\numberline {1.38}Why counting tokens isn't enough}{24}{section.1.38}%
+\contentsline {section}{\numberline {1.39}Reading the symptoms}{25}{section.1.39}%
+\contentsline {section}{\numberline {1.40}Deciding what to fix first}{26}{section.1.40}%
+\contentsline {section}{\numberline {1.41}Key points of the chapter}{26}{section.1.41}%
+\contentsline {section}{\numberline {1.42}Try it yourself}{26}{section.1.42}%
+\contentsline {section}{\numberline {1.43}Why the system prompt deserves special attention}{27}{section.1.43}%
+\contentsline {section}{\numberline {1.44}How system prompts bloat}{27}{section.1.44}%
+\contentsline {section}{\numberline {1.45}The right altitude}{28}{section.1.45}%
+\contentsline {section}{\numberline {1.46}Load instructions only when they're needed}{28}{section.1.46}%
+\contentsline {section}{\numberline {1.47}Write compactly}{29}{section.1.47}%
+\contentsline {section}{\numberline {1.48}Fix the rules, not the conversation}{29}{section.1.48}%
+\contentsline {section}{\numberline {1.49}Auditing a system prompt}{30}{section.1.49}%
+\contentsline {section}{\numberline {1.50}Key points of the chapter}{30}{section.1.50}%
+\contentsline {section}{\numberline {1.51}Try it yourself}{31}{section.1.51}%
+\contentsline {section}{\numberline {1.52}What a tool costs}{31}{section.1.52}%
+\contentsline {section}{\numberline {1.53}Prune the tools you don't use}{31}{section.1.53}%
+\contentsline {subsection}{\numberline {1.53.1}Measure before pruning}{32}{subsection.1.53.1}%
+\contentsline {subsection}{\numberline {1.53.2}Allow-lists}{32}{subsection.1.53.2}%
+\contentsline {section}{\numberline {1.54}Load tools on demand}{32}{section.1.54}%
+\contentsline {subsection}{\numberline {1.54.1}The Cursor case}{32}{subsection.1.54.1}%
+\contentsline {subsection}{\numberline {1.54.2}Tool search}{33}{subsection.1.54.2}%
+\contentsline {subsection}{\numberline {1.54.3}Mind the cache}{33}{subsection.1.54.3}%
+\contentsline {section}{\numberline {1.55}Design tools that spend fewer tokens}{33}{section.1.55}%
+\contentsline {section}{\numberline {1.56}Take data fetching out of the loop}{34}{section.1.56}%
+\contentsline {section}{\numberline {1.57}Let the agent write code instead of calling tools}{34}{section.1.57}%
+\contentsline {section}{\numberline {1.58}Give the agent a map}{35}{section.1.58}%
+\contentsline {section}{\numberline {1.59}Choosing what to do}{35}{section.1.59}%
+\contentsline {section}{\numberline {1.60}Key points of the chapter}{36}{section.1.60}%
+\contentsline {section}{\numberline {1.61}Try it yourself}{36}{section.1.61}%
+\contentsline {section}{\numberline {1.62}What retrieval is for}{37}{section.1.62}%
+\contentsline {section}{\numberline {1.63}When not to retrieve}{37}{section.1.63}%
+\contentsline {section}{\numberline {1.64}Chunking: the unit of retrieval}{38}{section.1.64}%
+\contentsline {subsection}{\numberline {1.64.1}Contextual retrieval}{38}{subsection.1.64.1}%
+\contentsline {section}{\numberline {1.65}Retrieve fewer, better chunks}{39}{section.1.65}%
+\contentsline {section}{\numberline {1.66}The Context Quality Score}{40}{section.1.66}%
+\contentsline {section}{\numberline {1.67}Where context goes in the prompt}{40}{section.1.67}%
+\contentsline {section}{\numberline {1.68}Embeddings cost tokens too}{40}{section.1.68}%
+\contentsline {section}{\numberline {1.69}Retrieval inside agents}{41}{section.1.69}%
+\contentsline {section}{\numberline {1.70}Key points of the chapter}{41}{section.1.70}%
+\contentsline {section}{\numberline {1.71}Try it yourself}{42}{section.1.71}%
+\contentsline {section}{\numberline {1.72}History is the part that grows}{42}{section.1.72}%
+\contentsline {section}{\numberline {1.73}Start fresh between tasks}{42}{section.1.73}%
+\contentsline {section}{\numberline {1.74}Keep only the recent turns}{43}{section.1.74}%
+\contentsline {section}{\numberline {1.75}Summarize instead of discarding}{43}{section.1.75}%
+\contentsline {subsection}{\numberline {1.75.1}Compaction in agents}{43}{subsection.1.75.1}%
+\contentsline {subsection}{\numberline {1.75.2}The costs of compacting}{44}{subsection.1.75.2}%
+\contentsline {subsection}{\numberline {1.75.3}When to compact}{44}{subsection.1.75.3}%
+\contentsline {section}{\numberline {1.76}Clear stale tool results}{44}{section.1.76}%
+\contentsline {section}{\numberline {1.77}Memory outside the context}{45}{section.1.77}%
+\contentsline {subsection}{\numberline {1.77.1}Notes the agent writes for itself}{45}{subsection.1.77.1}%
+\contentsline {subsection}{\numberline {1.77.2}Memory as an operating system}{45}{subsection.1.77.2}%
+\contentsline {subsection}{\numberline {1.77.3}Prune memory too}{45}{subsection.1.77.3}%
+\contentsline {section}{\numberline {1.78}Long runs}{46}{section.1.78}%
+\contentsline {section}{\numberline {1.79}Choosing a strategy}{46}{section.1.79}%
+\contentsline {section}{\numberline {1.80}Key points of the chapter}{46}{section.1.80}%
+\contentsline {section}{\numberline {1.81}Try it yourself}{47}{section.1.81}%
+\contentsline {section}{\numberline {1.82}Why tool results dominate the history}{47}{section.1.82}%
+\contentsline {section}{\numberline {1.83}Make tools quiet at the source}{48}{section.1.83}%
+\contentsline {section}{\numberline {1.84}Read less of each source}{48}{section.1.84}%
+\contentsline {section}{\numberline {1.85}Cap and paginate}{49}{section.1.85}%
+\contentsline {section}{\numberline {1.86}Filter or summarize before it enters the context}{49}{section.1.86}%
+\contentsline {section}{\numberline {1.87}Trim before you paste}{50}{section.1.87}%
+\contentsline {section}{\numberline {1.88}Images and screenshots}{50}{section.1.88}%
+\contentsline {section}{\numberline {1.89}Key points of the chapter}{50}{section.1.89}%
+\contentsline {section}{\numberline {1.90}Try it yourself}{51}{section.1.90}%
+\contentsline {section}{\numberline {1.91}Why output deserves its own chapter}{51}{section.1.91}%
+\contentsline {section}{\numberline {1.92}Format before content}{51}{section.1.92}%
+\contentsline {section}{\numberline {1.93}Ask only for what you'll use}{52}{section.1.93}%
+\contentsline {section}{\numberline {1.94}Say how long}{53}{section.1.94}%
+\contentsline {section}{\numberline {1.95}Set a hard ceiling on every step}{53}{section.1.95}%
+\contentsline {section}{\numberline {1.96}Diffs, not rewrites}{54}{section.1.96}%
+\contentsline {section}{\numberline {1.97}Output in agents}{54}{section.1.97}%
+\contentsline {section}{\numberline {1.98}When longer is worth it}{54}{section.1.98}%
+\contentsline {section}{\numberline {1.99}Key points of the chapter}{55}{section.1.99}%
+\contentsline {section}{\numberline {1.100}Try it yourself}{55}{section.1.100}%
+\contentsline {section}{\numberline {1.101}The dials}{56}{section.1.101}%
+\contentsline {section}{\numberline {1.102}Compare cost per completed task}{56}{section.1.102}%
+\contentsline {section}{\numberline {1.103}Where to start}{56}{section.1.103}%
+\contentsline {section}{\numberline {1.104}Route by task type}{57}{section.1.104}%
+\contentsline {section}{\numberline {1.105}Routers and cascades}{58}{section.1.105}%
+\contentsline {section}{\numberline {1.106}Controlling reasoning}{58}{section.1.106}%
+\contentsline {section}{\numberline {1.107}Plan with the expensive model, execute with the cheap one}{59}{section.1.107}%
+\contentsline {section}{\numberline {1.108}When to switch}{59}{section.1.108}%
+\contentsline {section}{\numberline {1.109}Key points of the chapter}{60}{section.1.109}%
+\contentsline {section}{\numberline {1.110}Try it yourself}{60}{section.1.110}%
+\contentsline {section}{\numberline {1.111}Not every step needs a model}{60}{section.1.111}%
+\contentsline {section}{\numberline {1.112}Relevance gates}{61}{section.1.112}%
+\contentsline {section}{\numberline {1.113}Prefetch what the agent will certainly need}{62}{section.1.113}%
+\contentsline {section}{\numberline {1.114}Code instead of the model}{62}{section.1.114}%
+\contentsline {section}{\numberline {1.115}Workflows before agents}{62}{section.1.115}%
+\contentsline {section}{\numberline {1.116}Give the agent deterministic tools}{63}{section.1.116}%
+\contentsline {section}{\numberline {1.117}Finding the candidates}{63}{section.1.117}%
+\contentsline {section}{\numberline {1.118}Where to stop}{64}{section.1.118}%
+\contentsline {section}{\numberline {1.119}Key points of the chapter}{64}{section.1.119}%
+\contentsline {section}{\numberline {1.120}Try it yourself}{65}{section.1.120}%
+\contentsline {section}{\numberline {1.121}Why split work at all}{65}{section.1.121}%
+\contentsline {section}{\numberline {1.122}Hand-offs: pass summaries, not histories}{65}{section.1.122}%
+\contentsline {section}{\numberline {1.123}What a subagent is, and what it costs}{66}{section.1.123}%
+\contentsline {subsection}{\numberline {1.123.1}A worked example}{66}{subsection.1.123.1}%
+\contentsline {section}{\numberline {1.124}When a subagent pays off}{67}{section.1.124}%
+\contentsline {section}{\numberline {1.125}When it becomes overhead}{67}{section.1.125}%
+\contentsline {section}{\numberline {1.126}Designing the contract}{67}{section.1.126}%
+\contentsline {section}{\numberline {1.127}Patterns with several agents}{68}{section.1.127}%
+\contentsline {section}{\numberline {1.128}Choosing a structure}{68}{section.1.128}%
+\contentsline {section}{\numberline {1.129}Key points of the chapter}{69}{section.1.129}%
+\contentsline {section}{\numberline {1.130}Try it yourself}{69}{section.1.130}%
+\contentsline {section}{\numberline {1.131}Three kinds of reuse}{69}{section.1.131}%
+\contentsline {section}{\numberline {1.132}Exact response caching}{70}{section.1.132}%
+\contentsline {section}{\numberline {1.133}Semantic caching}{70}{section.1.133}%
+\contentsline {section}{\numberline {1.134}Caching the steps, not just the answers}{71}{section.1.134}%
+\contentsline {section}{\numberline {1.135}Batch processing}{71}{section.1.135}%
+\contentsline {subsection}{\numberline {1.135.1}Batches and prompt caching}{72}{subsection.1.135.1}%
+\contentsline {subsection}{\numberline {1.135.2}What can wait}{72}{subsection.1.135.2}%
+\contentsline {section}{\numberline {1.136}Putting it together}{72}{section.1.136}%
+\contentsline {section}{\numberline {1.137}Risks to manage}{73}{section.1.137}%
+\contentsline {section}{\numberline {1.138}Key points of the chapter}{73}{section.1.138}%
+\contentsline {section}{\numberline {1.139}Try it yourself}{73}{section.1.139}%
+\contentsline {section}{\numberline {1.140}Autonomy multiplies everything}{74}{section.1.140}%
+\contentsline {section}{\numberline {1.141}Limits on turns and tool calls}{74}{section.1.141}%
+\contentsline {section}{\numberline {1.142}Token budgets per step and per run}{74}{section.1.142}%
+\contentsline {section}{\numberline {1.143}Stop conditions}{75}{section.1.143}%
+\contentsline {section}{\numberline {1.144}Events instead of polling}{75}{section.1.144}%
+\contentsline {section}{\numberline {1.145}Allow-lists, both ways}{76}{section.1.145}%
+\contentsline {section}{\numberline {1.146}Monitoring and alerts}{76}{section.1.146}%
+\contentsline {section}{\numberline {1.147}Matching guardrails to autonomy}{76}{section.1.147}%
+\contentsline {section}{\numberline {1.148}Key points of the chapter}{77}{section.1.148}%
+\contentsline {section}{\numberline {1.149}Try it yourself}{77}{section.1.149}%
+\contentsline {section}{\numberline {1.150}The cost model of a session, in one paragraph}{78}{section.1.150}%
+\contentsline {section}{\numberline {1.151}Starting a session}{78}{section.1.151}%
+\contentsline {section}{\numberline {1.152}Keeping the project rules lean}{78}{section.1.152}%
+\contentsline {section}{\numberline {1.153}Working in a session}{79}{section.1.153}%
+\contentsline {section}{\numberline {1.154}Between tasks}{79}{section.1.154}%
+\contentsline {section}{\numberline {1.155}Correcting course}{80}{section.1.155}%
+\contentsline {section}{\numberline {1.156}Breaks and background work}{80}{section.1.156}%
+\contentsline {section}{\numberline {1.157}Switching model or effort}{80}{section.1.157}%
+\contentsline {section}{\numberline {1.158}A routine on one page}{81}{section.1.158}%
+\contentsline {section}{\numberline {1.159}Key points of the chapter}{81}{section.1.159}%
+\contentsline {section}{\numberline {1.160}Try it yourself}{82}{section.1.160}%
+\contentsline {section}{\numberline {1.161}Why the request decides the bill}{82}{section.1.161}%
+\contentsline {section}{\numberline {1.162}Be specific, not elaborate}{82}{section.1.162}%
+\contentsline {section}{\numberline {1.163}Point to the place}{83}{section.1.163}%
+\contentsline {section}{\numberline {1.164}Define scope and format}{83}{section.1.164}%
+\contentsline {section}{\numberline {1.165}Tell the agent what you already know}{84}{section.1.165}%
+\contentsline {section}{\numberline {1.166}Don't stack corrections on a broken state}{84}{section.1.166}%
+\contentsline {section}{\numberline {1.167}Fix the rules, not the next prompt}{84}{section.1.167}%
+\contentsline {section}{\numberline {1.168}One topic per session}{84}{section.1.168}%
+\contentsline {section}{\numberline {1.169}For builders: help people ask well}{85}{section.1.169}%
+\contentsline {section}{\numberline {1.170}Key points of the chapter}{85}{section.1.170}%
+\contentsline {section}{\numberline {1.171}Try it yourself}{85}{section.1.171}%
+\contentsline {section}{\numberline {1.172}From techniques to practice}{86}{section.1.172}%
+\contentsline {section}{\numberline {1.173}Instrument from day one}{86}{section.1.173}%
+\contentsline {section}{\numberline {1.174}Token budgets per workflow}{87}{section.1.174}%
+\contentsline {section}{\numberline {1.175}Continuous auditing}{87}{section.1.175}%
+\contentsline {section}{\numberline {1.176}Prioritize by frequency}{88}{section.1.176}%
+\contentsline {section}{\numberline {1.177}The portfolio view}{88}{section.1.177}%
+\contentsline {section}{\numberline {1.178}Shared improvements compound}{88}{section.1.178}%
+\contentsline {section}{\numberline {1.179}Changing things safely}{89}{section.1.179}%
+\contentsline {section}{\numberline {1.180}Roles and rituals}{89}{section.1.180}%
+\contentsline {section}{\numberline {1.181}A maturity path}{89}{section.1.181}%
+\contentsline {section}{\numberline {1.182}Key points of the chapter}{90}{section.1.182}%
+\contentsline {section}{\numberline {1.183}Try it yourself}{90}{section.1.183}%
+\contentsline {chapter}{\numberline {2}The One-Page Checklist}{91}{chapter.2}%
+\contentsline {section}{\numberline {2.1}For people who use agents}{91}{section.2.1}%
+\contentsline {section}{\numberline {2.2}For people who build agents}{91}{section.2.2}%
+\contentsline {chapter}{\numberline {3}Appendix: Hands-On Exercises}{93}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Exercise 1 --- Same task, two ways (A/B)}{93}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Exercise 2 --- Find the cost of your fixed part}{93}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Exercise 3 --- Audit a system prompt}{93}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Exercise 4 --- Prune an agent's tools and measure}{94}{section.3.4}%
+\contentsline {section}{\numberline {3.5}Exercise 5 --- Raise your cache hit rate}{94}{section.3.5}%
+\contentsline {section}{\numberline {3.6}Exercise 6 --- Quiet the noisiest tool}{94}{section.3.6}%
+\contentsline {section}{\numberline {3.7}Exercise 7 --- Gate or prefetch one workflow}{94}{section.3.7}%
+\contentsline {section}{\numberline {3.8}Exercise 8 --- Sweep model and effort}{95}{section.3.8}%
+\contentsline {section}{\numberline {3.9}Exercise 9 --- Move one job to batch}{95}{section.3.9}%
+\contentsline {section}{\numberline {3.10}Exercise 10 --- Write three budgets and enforce them}{95}{section.3.10}%
+\contentsline {chapter}{\numberline {4}Bibliography}{96}{chapter.4}%
+\contentsline {chapter}{\numberline {5}Glossary}{98}{chapter.5}%
