@@ -53,14 +53,29 @@ def fetch_cvm_dfp_normalized(
             if cvm_codes:
                 df = df[df["CD_CVM_INT"].isin(cvm_codes)]
 
+            if df.empty:
+                continue
+
+            # Mantém apenas o exercício mais recente (evita misturar comparativo 'PENÚLTIMO')
+            if "ORDEM_EXERC" in df.columns:
+                df = df[df["ORDEM_EXERC"].astype(str).str.upper() == "ÚLTIMO"]
+                if df.empty:
+                    continue
+
             # Mantém apenas a última versão reapresentada do período
             if "VERSAO" in df.columns:
                 df = df.sort_values("VERSAO").drop_duplicates(
                     subset=["CD_CVM", "DT_REFER", "CD_CONTA"], keep="last"
                 )
 
-            scale_mult = df["ESCALA_MOEDA"].map({"MIL": 1_000.0, "UNIDADE": 1.0}).fillna(1_000.0)
+            scale_mult = pd.to_numeric(
+                df["ESCALA_MOEDA"].map({"MIL": 1_000.0, "UNIDADE": 1.0}),
+                errors="coerce",
+            ).fillna(1_000.0)
             value_abs = pd.to_numeric(df["VL_CONTA"], errors="coerce") * scale_mult
+
+            raw_currency = df["MOEDA"].astype(str) if "MOEDA" in df.columns else pd.Series("BRL", index=df.index)
+            currency = raw_currency.str.strip().str.upper().replace({"REAL": "BRL"})
 
             norm = pd.DataFrame({
                 "source": "CVM_DFP",
@@ -72,7 +87,7 @@ def fetch_cvm_dfp_normalized(
                 "period_end": pd.to_datetime(df["DT_REFER"], errors="coerce").dt.strftime("%Y-%m-%d"),
                 "form": "DFP",
                 "value": value_abs,
-                "currency": df.get("MOEDA", "BRL"),
+                "currency": currency,
             })
             frames.append(norm)
 

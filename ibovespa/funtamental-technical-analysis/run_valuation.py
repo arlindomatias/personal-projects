@@ -28,6 +28,85 @@ from tests.test_reconcile_cvm import reconcile_extraction_with_cvm
 from ingestion.filings import fetch_cvm_dfp_normalized, fetch_sec_companyfacts_normalized
 
 
+CURRENCY_SYMBOLS = {
+    "BRL": "R$",
+    "REAL": "R$",
+    "USD": "US$",
+}
+
+
+def _format_money(value: float, currency: str, decimals: int = 2) -> str:
+    code = currency.strip().upper()
+    symbol = CURRENCY_SYMBOLS.get(code, code)
+    num = float(value)
+    sign = "-" if num < 0 else ""
+    return f"{sign}{symbol} {abs(num):,.{decimals}f}"
+
+
+def _build_price_comparison(
+    fair_value: float,
+    market: MarketSnapshot,
+    currency: str,
+) -> dict[str, Any]:
+    if market.current_price is not None:
+        current_price = float(market.current_price) * float(market.fx_to_statement_ccy)
+        source = "market.current_price"
+    elif market.shares > 0:
+        current_price = (float(market.market_cap) * float(market.fx_to_statement_ccy)) / float(market.shares)
+        source = "derived_market_cap_over_shares"
+    else:
+        current_price = None
+        source = "unavailable"
+
+    if current_price is None or current_price <= 0:
+        return {
+            "current_price": None,
+            "current_price_source": source,
+            "current_price_formatted": None,
+            "fair_value_per_share": fair_value,
+            "fair_value_per_share_formatted": _format_money(fair_value, currency),
+            "diff_per_share": None,
+            "diff_per_share_formatted": None,
+            "upside_downside_pct": None,
+            "upside_downside_pct_formatted": None,
+            "margin_of_safety_pct": None,
+            "margin_of_safety_pct_formatted": None,
+            "valuation_status": "indisponivel",
+        }
+
+    diff = float(fair_value) - current_price
+    upside_pct = ((float(fair_value) / current_price) - 1.0) * 100.0
+    margin_of_safety_pct = (
+        (1.0 - (current_price / float(fair_value))) * 100.0
+        if fair_value > 0
+        else None
+    )
+
+    if upside_pct > 5.0:
+        status = "subavaliada"
+    elif upside_pct < -5.0:
+        status = "sobreavaliada"
+    else:
+        status = "em linha"
+
+    return {
+        "current_price": current_price,
+        "current_price_source": source,
+        "current_price_formatted": _format_money(current_price, currency),
+        "fair_value_per_share": float(fair_value),
+        "fair_value_per_share_formatted": _format_money(fair_value, currency),
+        "diff_per_share": diff,
+        "diff_per_share_formatted": _format_money(diff, currency),
+        "upside_downside_pct": upside_pct,
+        "upside_downside_pct_formatted": f"{upside_pct:+.2f}%",
+        "margin_of_safety_pct": margin_of_safety_pct,
+        "margin_of_safety_pct_formatted": (
+            f"{margin_of_safety_pct:.2f}%" if margin_of_safety_pct is not None else None
+        ),
+        "valuation_status": status,
+    }
+
+
 def _sha256_payload(obj: Any) -> str:
     raw = json.dumps(obj, sort_keys=True, default=str, ensure_ascii=False).encode("utf-8")
     return hashlib.sha256(raw).hexdigest()[:16]
@@ -115,6 +194,9 @@ def run_pipeline(config: dict) -> dict:
         entity_id=entity_id,
         market_cap=float(mkt_cfg["market_cap"]),
         shares=float(mkt_cfg["shares"]),
+        current_price=(
+            float(mkt_cfg["current_price"]) if mkt_cfg.get("current_price") is not None else None
+        ),
         ebitda_ttm=mkt_cfg.get("ebitda_ttm"),
         net_income_ttm=mkt_cfg.get("net_income_ttm"),
         fx_to_statement_ccy=float(mkt_cfg.get("fx_to_statement_ccy", 1.0)),
@@ -194,23 +276,40 @@ def run_pipeline(config: dict) -> dict:
         guardrails["can_publish_memo"] = False
         guardrails["requires_explicit_caveats"] = True
 
-    # 7. Prompt pronto para o LLM redigir o memo (sem recalcular números)
+    # 7. Comparação preço estimado vs. preço mais recente + prompt do memo
+    currency_iso = currency.strip().upper().replace("REAL", "BRL")
+    price_comparison = _build_price_comparison(
+        fair_value=float(dcf_out["fair_value_per_share"]),
+        market=market,
+        currency=currency_iso,
+    )
     memo_prompt = build_memo_prompt(
         ticker=ticker,
         dcf_out=dcf_out,
         multiples_comp=multiples_comp,
         guardrails=guardrails,
+        price_comparison=price_comparison,
     )
 
     # 8. Persistência de artefatos e snapshot auditável
+    dcf_formatted = {
+        "ev": _format_money(dcf_out["ev"], currency_iso),
+        "pv_tv": _format_money(dcf_out["pv_tv"], currency_iso),
+        "equity_value": _format_money(dcf_out["equity_value"], currency_iso),
+        "fair_value_per_share": _format_money(dcf_out["fair_value_per_share"], currency_iso),
+        "tv_share_of_ev": f"{float(dcf_out['tv_share_of_ev']) * 100:.2f}%",
+    }
     snapshot = {
         "snapshot_hash": _sha256_payload(config),
         "ticker": ticker,
         "source": source,
         "entity_id": entity_id,
+        "currency": currency_iso,
         "parquet_path": str(parquet_path),
         "audit": audit,
         "dcf": dcf_out,
+        "dcf_formatted": dcf_formatted,
+        "price_comparison": price_comparison,
         "multiples_comparison": multiples_comp,
         "reconciliation": reconciliation_report,
         "guardrails": guardrails,
@@ -262,12 +361,29 @@ def main() -> None:
 
     config = _load_json(args.config)
     snapshot = run_pipeline(config)
+    pc = snapshot["price_comparison"]
     print(
         json.dumps(
             {
                 "snapshot_hash": snapshot["snapshot_hash"],
                 "ticker": snapshot["ticker"],
-                "fair_value_per_share": snapshot["dcf"]["fair_value_per_share"],
+                "currency": snapshot["currency"],
+                "fair_value_per_share": round(float(snapshot["dcf"]["fair_value_per_share"]), 2),
+                "fair_value_per_share_formatted": snapshot["dcf_formatted"]["fair_value_per_share"],
+                "current_price": (
+                    round(float(pc["current_price"]), 2) if pc["current_price"] is not None else None
+                ),
+                "current_price_formatted": pc["current_price_formatted"],
+                "current_price_source": pc["current_price_source"],
+                "diff_per_share_formatted": pc["diff_per_share_formatted"],
+                "upside_downside_pct": (
+                    round(float(pc["upside_downside_pct"]), 2)
+                    if pc["upside_downside_pct"] is not None
+                    else None
+                ),
+                "upside_downside_pct_formatted": pc["upside_downside_pct_formatted"],
+                "margin_of_safety_pct_formatted": pc["margin_of_safety_pct_formatted"],
+                "valuation_status": pc["valuation_status"],
                 "can_publish_memo": snapshot["guardrails"]["can_publish_memo"],
                 "error_count": snapshot["guardrails"]["error_count"],
                 "warning_count": snapshot["guardrails"]["warning_count"],

@@ -15,9 +15,10 @@ class MarketSnapshot:
     entity_id: str
     market_cap: float          # Valor de mercado total (ex.: ON + PN ou shares * preço)
     shares: float              # Número de ações de referência para valor por ação
+    current_price: float | None = None  # Preço mais recente por ação (opcional)
     ebitda_ttm: float | None = None
     net_income_ttm: float | None = None
-    fx_to_statement_ccy: float = 1.0  # Se market_cap vier em outra moeda
+    fx_to_statement_ccy: float = 1.0  # Se market_cap/current_price vierem em outra moeda
 
 
 @dataclass
