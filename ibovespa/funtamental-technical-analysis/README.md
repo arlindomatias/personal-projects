@@ -4,8 +4,6 @@ Pipeline híbrido e auditável de *valuation* de ações (CVM / SEC EDGAR) combi
 
 > **Princípio Central:** o **LLM** lê, estrutura e cita trechos; o **Python** calcula, valida e fecha o balanço; e os **modelos técnicos/quantitativos** atuam como camada de contexto, *timing* e controle de risco.
 
-O planejamento completo está em [Planning.md](Planning.md) e a conversa de referência em [context.pdf](context.pdf).
-
 ## Estrutura do Projeto
 
 ```text
@@ -38,9 +36,7 @@ funtamental-technical-analysis/
 │   └── test_reconcile_cvm.py
 ├── run_valuation.py            # Orquestrador ponta a ponta
 ├── environment.yml             # Especificação Conda (conda-forge)
-├── environment.lock.yml        # Lockfile exato do ambiente Conda
-├── Planning.md
-└── context.pdf
+└── environment.lock.yml        # Lockfile exato do ambiente Conda
 ```
 
 ## Ambiente (Conda)
