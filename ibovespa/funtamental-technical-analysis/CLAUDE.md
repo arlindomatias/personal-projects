@@ -59,13 +59,22 @@ All 76 configs run end to end with 2025 DFP data.
 2. [x] Use a risk free rate by term, from the yield curve. Use a lower rate in perpetuity.
 3. [x] Set growth rates by sector.
 4. [x] Value CSAN3 and GOAU4 by their stakes in subsidiaries.
-5. [ ] Calibrate beta for the 11 `bank` configs. They still use 1.0.
+5. [ ] Calibrate the 11 `bank` configs. Start here:
+   - Replace beta 1.0 with the `blume_beta` used for `dcf` configs.
+   - Replace the flat 12.5% rate with the current curve.
+   - Roll fair value to `price_date`, as the DCF does.
+   - BBAS3 is reviewed and has no `price_date`. Ask before changing it.
+   - BRAP4 and ITSA4 are holdings. Consider the `holding` model for them.
 6. [ ] Review fragile inputs by hand:
    - PRIO3 target margin is 48.9%. The 2025 margin was 11.6%.
    - SUZB3 and EMBJ3 betas are 0.18 and 0.28.
    - AXIA3 and ISAE4 margins include regulatory effects.
    - EGIE3 stake sits at R$ 1.2 billion but earned R$ 0.7 billion in 2025. Book value is too low.
    - HAPV3 and RDOR3 cash may back insurance reserves.
+   - BRAV3 fair value is R$ -58.79, the lowest of all. Check its inputs first.
+
+Open Git items: branch `ibovespa-valuation-calibration` is pushed, without a pull request.
+The deletions of `../fundamentus.bat` and `../ibovespa.bat` are not committed. Ask the user.
 
 After each step, run the tests and all 76 configs. Compare fair values before and after.
 
