@@ -1,0 +1,10 @@
+{
+  "ticker": "MGLU3",
+  "name": "MAGAZ LUIZA",
+  "type": "ON NM",
+  "weight_pct": 0.147,
+  "theoretical_qty": 389237948,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

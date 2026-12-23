@@ -1,0 +1,55 @@
+{
+  "ticker": "BBDC3",
+  "source": "CVM",
+  "model": "bank",
+  "primary_method": "justified_pb",
+  "entity_id": "000906",
+  "year": 2025,
+  "period_end": "2025-12-31",
+  "aliases": {
+    "dividends_paid": [
+      "6.03.07"
+    ]
+  },
+  "reconcile_rel_tol": 0.05,
+  "output_dir": "outputs/BBDC3",
+  "market": {
+    "current_price": 12.94,
+    "market_cap": 142695803838.96,
+    "shares": 10570712028.0,
+    "net_income_ttm": 23672706000.0,
+    "price_date": "2026-12-22",
+    "shares_date": "2026-09-30"
+  },
+  "assumptions_reviewed": false,
+  "assumptions": {
+    "risk_free_rate": 0.125,
+    "equity_risk_premium": 0.055,
+    "beta": 1.0,
+    "sustainable_roe": 0.1327,
+    "terminal_growth": 0.05,
+    "growth_rates": [
+      0.06,
+      0.06,
+      0.05,
+      0.05,
+      0.04
+    ]
+  },
+  "sensitivity": {
+    "ke_grid": [
+      0.15,
+      0.16,
+      0.17,
+      0.18,
+      0.19
+    ],
+    "roe_grid": [
+      0.08,
+      0.1,
+      0.12,
+      0.14,
+      0.16
+    ]
+  }
+}

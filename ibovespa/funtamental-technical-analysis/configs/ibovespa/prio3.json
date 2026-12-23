@@ -1,0 +1,10 @@
+{
+  "ticker": "PRIO3",
+  "name": "PRIO",
+  "type": "ON NM",
+  "weight_pct": 1.862,
+  "theoretical_qty": 753702456,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

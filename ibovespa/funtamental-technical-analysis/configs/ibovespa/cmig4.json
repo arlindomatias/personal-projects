@@ -1,0 +1,10 @@
+{
+  "ticker": "CMIG4",
+  "name": "CEMIG",
+  "type": "PN EJ N1",
+  "weight_pct": 0.862,
+  "theoretical_qty": 1823593065,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

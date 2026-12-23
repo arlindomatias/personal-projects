@@ -1,0 +1,10 @@
+{
+  "ticker": "BBSE3",
+  "name": "BBSEGURIDADE",
+  "type": "ON NM",
+  "weight_pct": 0.961,
+  "theoretical_qty": 616248544,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

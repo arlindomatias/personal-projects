@@ -1,0 +1,10 @@
+{
+  "ticker": "TEND3",
+  "name": "TENDA",
+  "type": "ON NM",
+  "weight_pct": 0.081,
+  "theoretical_qty": 118671153,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

@@ -1,0 +1,10 @@
+{
+  "ticker": "CYRE3",
+  "name": "CYRELA REALT",
+  "type": "ON NM",
+  "weight_pct": 0.223,
+  "theoretical_qty": 256078095,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

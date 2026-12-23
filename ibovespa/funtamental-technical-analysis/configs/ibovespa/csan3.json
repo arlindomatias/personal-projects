@@ -1,0 +1,10 @@
+{
+  "ticker": "CSAN3",
+  "name": "COSAN",
+  "type": "ON NM",
+  "weight_pct": 0.311,
+  "theoretical_qty": 2278224258,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

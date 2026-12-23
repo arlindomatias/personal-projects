@@ -1,0 +1,10 @@
+{
+  "ticker": "VIVT3",
+  "name": "TELEF BRASIL",
+  "type": "ON",
+  "weight_pct": 1.105,
+  "theoretical_qty": 707098992,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

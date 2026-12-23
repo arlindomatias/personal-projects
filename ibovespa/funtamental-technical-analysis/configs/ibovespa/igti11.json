@@ -1,0 +1,10 @@
+{
+  "ticker": "IGTI11",
+  "name": "IGUATEMI S.A",
+  "type": "UNT N1",
+  "weight_pct": 0.216,
+  "theoretical_qty": 220429690,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

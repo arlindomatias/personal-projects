@@ -1,0 +1,10 @@
+{
+  "ticker": "SUZB3",
+  "name": "SUZANO S.A.",
+  "type": "ON EJ NM",
+  "weight_pct": 1.262,
+  "theoretical_qty": 608216821,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

@@ -10,7 +10,7 @@
     "current_price": 47.0,
     "market_cap": 197274040000.0,
     "shares": 4197320000.0,
-    "net_income_ttm": 6775958000.0
+    "net_income_ttm": 6376219000.0
   },
   "assumptions": {
     "growth_rates": [0.12, 0.11, 0.10, 0.08, 0.07],

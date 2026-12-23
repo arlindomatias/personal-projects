@@ -1,0 +1,10 @@
+{
+  "ticker": "MULT3",
+  "name": "MULTIPLAN",
+  "type": "ON N2",
+  "weight_pct": 0.389,
+  "theoretical_qty": 322143505,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

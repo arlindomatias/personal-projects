@@ -1,0 +1,10 @@
+{
+  "ticker": "COGN3",
+  "name": "COGNA ON",
+  "type": "ON NM",
+  "weight_pct": 0.144,
+  "theoretical_qty": 1918999490,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

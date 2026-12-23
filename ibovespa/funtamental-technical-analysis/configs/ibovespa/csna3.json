@@ -1,0 +1,10 @@
+{
+  "ticker": "CSNA3",
+  "name": "SID NACIONAL",
+  "type": "ON",
+  "weight_pct": 0.094,
+  "theoretical_qty": 727462410,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

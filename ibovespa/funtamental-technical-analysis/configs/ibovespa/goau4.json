@@ -1,0 +1,10 @@
+{
+  "ticker": "GOAU4",
+  "name": "GERDAU MET",
+  "type": "PN N1",
+  "weight_pct": 0.396,
+  "theoretical_qty": 827170367,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

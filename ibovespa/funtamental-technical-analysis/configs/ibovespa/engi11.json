@@ -1,0 +1,10 @@
+{
+  "ticker": "ENGI11",
+  "name": "ENERGISA",
+  "type": "UNT N2",
+  "weight_pct": 0.774,
+  "theoretical_qty": 358085210,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

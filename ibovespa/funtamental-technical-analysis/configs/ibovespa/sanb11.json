@@ -1,0 +1,10 @@
+{
+  "ticker": "SANB11",
+  "name": "SANTANDER BR",
+  "type": "UNT",
+  "weight_pct": 0.418,
+  "theoretical_qty": 356245448,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

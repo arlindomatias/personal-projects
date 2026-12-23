@@ -1,0 +1,77 @@
+{
+  "ticker": "USIM5",
+  "source": "CVM",
+  "model": "dcf",
+  "entity_id": "014320",
+  "year": 2025,
+  "period_end": "2025-12-31",
+  "aliases": {
+    "da": [
+      "6.01.01.04"
+    ]
+  },
+  "reconcile_rel_tol": 0.05,
+  "output_dir": "outputs/USIM5",
+  "market": {
+    "current_price": 4.56,
+    "market_cap": 5465524383.72,
+    "shares": 1230942660.0,
+    "net_income_ttm": -3078192000.0,
+    "price_date": "2026-12-22",
+    "shares_date": "2026-09-30"
+  },
+  "assumptions_reviewed": false,
+  "assumptions": {
+    "growth_rates": [
+      0.0536,
+      0.0526,
+      0.0517,
+      0.0507,
+      0.0498,
+      0.0488,
+      0.0479,
+      0.0469,
+      0.046,
+      0.045
+    ],
+    "ebit_margin_target": 0.0729,
+    "tax_rate": 0.34,
+    "sales_to_capital": 1.04,
+    "equity_risk_premium": 0.055,
+    "beta": 0.88,
+    "debt_weight": 0.0,
+    "terminal_growth": 0.045,
+    "credit_spread": 0.19,
+    "risk_free_curve": [
+      0.1356,
+      0.1354,
+      0.1391,
+      0.1417,
+      0.1435,
+      0.1427,
+      0.1425,
+      0.1433,
+      0.1393,
+      0.1389
+    ],
+    "risk_free_terminal": 0.114,
+    "rates_date": "2026-12-22"
+  },
+  "peers": [],
+  "sensitivity": {
+    "wacc_grid": [
+      0.14,
+      0.15,
+      0.16,
+      0.17,
+      0.18
+    ],
+    "g_grid": [
+      0.03,
+      0.035,
+      0.04,
+      0.045,
+      0.05
+    ]
+  }
+}

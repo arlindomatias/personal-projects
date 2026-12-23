@@ -1,0 +1,10 @@
+{
+  "ticker": "CMIN3",
+  "name": "CSNMINERACAO",
+  "type": "ON N2",
+  "weight_pct": 0.329,
+  "theoretical_qty": 1572292846,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

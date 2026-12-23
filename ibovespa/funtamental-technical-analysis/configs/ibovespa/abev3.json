@@ -1,0 +1,10 @@
+{
+  "ticker": "ABEV3",
+  "name": "AMBEV S/A",
+  "type": "ON EDJ",
+  "weight_pct": 2.62,
+  "theoretical_qty": 4043349180,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

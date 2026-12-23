@@ -1,0 +1,10 @@
+{
+  "ticker": "YDUQ3",
+  "name": "YDUQS PART",
+  "type": "ON ED NM",
+  "weight_pct": 0.109,
+  "theoretical_qty": 247852006,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

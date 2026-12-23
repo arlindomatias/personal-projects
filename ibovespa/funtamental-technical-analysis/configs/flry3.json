@@ -1,0 +1,77 @@
+{
+  "ticker": "FLRY3",
+  "source": "CVM",
+  "model": "dcf",
+  "entity_id": "021881",
+  "year": 2025,
+  "period_end": "2025-12-31",
+  "aliases": {
+    "da": [
+      "6.01.01.04"
+    ]
+  },
+  "reconcile_rel_tol": 0.05,
+  "output_dir": "outputs/FLRY3",
+  "market": {
+    "current_price": 21.98,
+    "market_cap": 11948904051.84,
+    "shares": 543626208.0,
+    "net_income_ttm": 612831000.0,
+    "price_date": "2026-12-22",
+    "shares_date": "2026-09-30"
+  },
+  "assumptions_reviewed": false,
+  "assumptions": {
+    "growth_rates": [
+      0.1539,
+      0.1418,
+      0.1297,
+      0.1176,
+      0.1055,
+      0.0934,
+      0.0813,
+      0.0692,
+      0.0571,
+      0.045
+    ],
+    "ebit_margin_target": 0.1473,
+    "tax_rate": 0.34,
+    "sales_to_capital": 1.89,
+    "equity_risk_premium": 0.055,
+    "beta": 1.18,
+    "debt_weight": 0.2052,
+    "terminal_growth": 0.045,
+    "credit_spread": 0.0089,
+    "risk_free_curve": [
+      0.1356,
+      0.1354,
+      0.1391,
+      0.1417,
+      0.1435,
+      0.1427,
+      0.1425,
+      0.1433,
+      0.1393,
+      0.1389
+    ],
+    "risk_free_terminal": 0.114,
+    "rates_date": "2026-12-22"
+  },
+  "peers": [],
+  "sensitivity": {
+    "wacc_grid": [
+      0.14,
+      0.15,
+      0.16,
+      0.17,
+      0.18
+    ],
+    "g_grid": [
+      0.03,
+      0.035,
+      0.04,
+      0.045,
+      0.05
+    ]
+  }
+}

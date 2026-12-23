@@ -1,0 +1,10 @@
+{
+  "ticker": "SBSP3",
+  "name": "SABESP",
+  "type": "ON NM",
+  "weight_pct": 4.203,
+  "theoretical_qty": 3524534025,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

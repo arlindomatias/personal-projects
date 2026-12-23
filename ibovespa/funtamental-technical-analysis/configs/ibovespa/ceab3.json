@@ -1,0 +1,10 @@
+{
+  "ticker": "CEAB3",
+  "name": "CEA MODAS",
+  "type": "ON EJ NM",
+  "weight_pct": 0.064,
+  "theoretical_qty": 204244409,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

@@ -1,0 +1,10 @@
+{
+  "ticker": "NATU3",
+  "name": "NATURA",
+  "type": "ON ATZ NM",
+  "weight_pct": 0.147,
+  "theoretical_qty": 837026185,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

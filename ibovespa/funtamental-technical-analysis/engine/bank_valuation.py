@@ -14,6 +14,7 @@ BANK_DEFAULT_ALIASES: dict[str, list[str]] = {
     "book_equity": ["2.07.01", "2.07"],
     "net_income": ["3.11.01", "3.11", "3.09"],
     "dividends_paid": ["6.03.04"],
+    "minority_interest": [],  # Preencher quando book_equity for o patrimônio consolidado total
 }
 
 
@@ -53,6 +54,9 @@ def build_bank_input_from_parquet(
     missing = [k for k, v in [("book_equity", book_equity), ("net_income", net_income)] if v is None]
     if missing:
         raise KeyError(f"Contas bancárias obrigatórias ausentes para {entity_id}: {missing}")
+
+    minority, _, _ = _pick_latest_value(df, alias_map["minority_interest"], prefer_annual=False)
+    book_equity -= minority or 0.0
 
     div_paid = abs(float(div_raw)) if div_raw is not None else None
     observed_roe = float(net_income) / float(book_equity) if float(book_equity) > 0 else 0.0

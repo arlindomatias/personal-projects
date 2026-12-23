@@ -1,0 +1,10 @@
+{
+  "ticker": "RENT3",
+  "name": "LOCALIZA",
+  "type": "ON NM",
+  "weight_pct": 1.234,
+  "theoretical_qty": 976910862,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

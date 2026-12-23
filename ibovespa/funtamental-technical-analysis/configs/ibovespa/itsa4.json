@@ -1,0 +1,10 @@
+{
+  "ticker": "ITSA4",
+  "name": "ITAUSA",
+  "type": "PN N1",
+  "weight_pct": 3.306,
+  "theoretical_qty": 5980171123,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

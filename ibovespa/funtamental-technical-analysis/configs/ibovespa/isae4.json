@@ -1,0 +1,10 @@
+{
+  "ticker": "ISAE4",
+  "name": "ISA ENERGIA",
+  "type": "PN N1",
+  "weight_pct": 0.519,
+  "theoretical_qty": 460013216,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

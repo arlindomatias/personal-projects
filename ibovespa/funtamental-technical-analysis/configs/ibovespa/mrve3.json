@@ -1,0 +1,10 @@
+{
+  "ticker": "MRVE3",
+  "name": "MRV",
+  "type": "ON NM",
+  "weight_pct": 0.076,
+  "theoretical_qty": 374720028,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

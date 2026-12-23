@@ -1,0 +1,10 @@
+{
+  "ticker": "VAMO3",
+  "name": "VAMOS",
+  "type": "ON NM",
+  "weight_pct": 0.066,
+  "theoretical_qty": 527021942,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

@@ -1,0 +1,10 @@
+{
+  "ticker": "HAPV3",
+  "name": "HAPVIDA",
+  "type": "ON NM",
+  "weight_pct": 0.065,
+  "theoretical_qty": 276640336,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}
