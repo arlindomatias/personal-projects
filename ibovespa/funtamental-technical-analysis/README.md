@@ -17,6 +17,7 @@ funtamental-technical-analysis/
 │   ├── adapter.py              # Parquet normalizado -> DcfInput e múltiplos de pares
 │   ├── backtest.py             # Backtest walk-forward com custos e filtro temporal
 │   ├── bank_valuation.py       # Valuation bancário (P/VP justo ROE/Ke + DDM 2 estágios)
+│   ├── holding.py              # Soma das partes de holdings
 │   ├── dcf.py                  # Motor DCF determinístico (FCFF, WACC, valor terminal)
 │   ├── reconcile.py            # Reconciliação da extração do LLM contra a CVM
 │   ├── technical.py            # Leitura técnica do último pregão (tendência, RSI, volatilidade)
@@ -45,6 +46,7 @@ funtamental-technical-analysis/
 │   ├── test_calibrate_assumptions.py
 │   ├── test_configs.py
 │   ├── test_equity_investments.py
+│   ├── test_holding.py
 │   ├── test_lease_debt.py
 │   ├── test_new_config.py
 │   ├── test_pipeline_integrity.py
@@ -86,6 +88,9 @@ python run_valuation.py --config configs/wege3.json
 
 # Banco (model: "bank": P/VP justo via ROE/Ke + DDM em 2 estágios)
 python run_valuation.py --config configs/bbas3.json
+
+# Holding (model: "holding": soma das partes)
+python run_valuation.py --config configs/csan3.json
 ```
 
 ### Análise técnica
@@ -144,6 +149,16 @@ O custo da dívida de cada ano é o juro do ano mais o `credit_spread`. Sem `ris
 
 O resultado de equivalência patrimonial (`3.04.06`) sai do EBIT, da margem e da cobertura de juros. As participações entram na ponte até o patrimônio pelo valor contábil: `1.02.02` menos `1.02.02.02`. Os valores aparecem em `audit.investments` e `audit.equity_income_excluded`.
 
+### Holdings (`model: "holding"`)
+
+CSAN3 e GOAU4 usam a soma das partes. O valor justo é a soma das participações listadas, a preço da B3 em `price_date`, com os demais ativos e passivos da holding pelo valor contábil.
+
+- `holding.listed`: `ticker` e `shares` de cada participação listada, com as fontes.
+- `holding.book_items`: caixa, participações não listadas e dívidas. Passivos têm sinal negativo.
+- Cada número traz `doc`, `page` e `quote`. Os links ficam em `holding.documents`. `page` é a página do PDF.
+
+O resultado mede o desconto da holding, não se as controladas estão caras ou baratas. O alerta `HOLDING_AT_MARKET_PRICES` leva esse aviso ao memo. O custo de manter a holding não é descontado. Atualize os dados a cada novo ITR.
+
 ### Valor terminal
 
 Na perpetuidade, o investimento novo rende o WACC. O valor terminal é o NOPAT do ano seguinte dividido pelo WACC. O crescimento terminal só afeta esse NOPAT e a convergência do crescimento projetado, então a matriz WACC x g varia pouco em g.
@@ -190,7 +205,7 @@ O comando imprime um resumo JSON no terminal com moeda (`BRL`/`USD`), formataç�
 
 Os artefatos completos são salvos em `outputs/<TICKER>/` (ignorado pelo Git):
 
-- `valuation_snapshot.json` (`snapshot_hash` de config + dados + código, `data_sha256`, `code_sha256`, `currency`, `audit`, `dcf_input`, `dcf`, `dcf_formatted`, `price_comparison`, `technical`, `multiples_comparison`, `reconciliation`, `guardrails` e `backtest_metrics` quando configurado)
+- `valuation_snapshot.json` (`snapshot_hash` de config + dados + código, `data_sha256`, `code_sha256`, `currency`, `audit`, `dcf_input`, `dcf`, `dcf_formatted`, `holding_valuation`, `price_comparison`, `technical`, `multiples_comparison`, `reconciliation`, `guardrails` e `backtest_metrics` quando configurado)
 - `multiples.csv`
 - `sensitivity_price.csv`, `sensitivity_tv_share.csv`, `sensitivity_implied_ev_ebitda.csv`
 - `memo_prompt.txt`
@@ -204,6 +219,7 @@ Em `ingestion/filings.py`:
 
 - Normaliza `MOEDA` `"REAL"` → `"BRL"` (mantendo padrão ISO junto a `"USD"`).
 - Filtra `ORDEM_EXERC == "ÚLTIMO"` para não misturar o comparativo `"PENÚLTIMO"` com o exercício atual.
+- Se a empresa entregou duas DFPs no mesmo ano, usa só a de data mais recente.
 - Ignora demonstrativos vazios após o filtro por `cvm_codes` e converte explicitamente `ESCALA_MOEDA` para float (compatível com `pandas 3`).
 
 ## Notas sobre Ingestão SEC
@@ -224,6 +240,7 @@ Testes inclusos:
 - `tests/test_calibrate_assumptions.py`: valida crescimento por setor, margem, giro, beta, peso da dívida, spread de crédito e grade de WACC.
 - `tests/test_configs.py`: valida os configs do Ibovespa e as opções `aliases`, `statement_scope` e `assumptions_reviewed`.
 - `tests/test_equity_investments.py`: valida a saída das coligadas do EBIT e a entrada na ponte.
+- `tests/test_holding.py`: valida a soma das partes, o preço na data exata, os guardrails e as fontes dos configs.
 - `tests/test_lease_debt.py`: valida quais passivos de arrendamento entram na dívida.
 - `tests/test_new_config.py`: valida detecção automática `bank` vs. `dcf` e geração do template JSON.
 - `tests/test_pipeline_integrity.py`: valida data de divulgação obrigatória, filtro por desconto, bloqueio por citação rejeitada e dedução de minoritários.

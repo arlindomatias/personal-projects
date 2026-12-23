@@ -24,15 +24,15 @@ RECENT_YEARS = 3
 PROJECTION_YEARS = 10
 # Commodities e construtoras: a mediana precisa cobrir um ciclo inteiro
 CYCLICAL = {
-    "BEEF3", "BRAV3", "CMIN3", "CSNA3", "GGBR4", "GOAU4", "KLBN11", "MBRF3", "PETR3", "PETR4",
+    "BEEF3", "BRAV3", "CMIN3", "CSNA3", "GGBR4", "KLBN11", "MBRF3", "PETR3", "PETR4",
     "PRIO3", "SUZB3", "USIM5", "VALE3", "CURY3", "CYRE3", "DIRR3", "MRVE3", "TEND3",
 }
 
 # Grupos amplos o bastante para a mediana de crescimento não depender de uma empresa só
 SECTORS = {
     "utilidade_publica": "AURE3 AXIA3 CMIG4 CPFE3 CPLE3 CSMG3 EGIE3 ENEV3 ENGI11 EQTL3 ISAE4 SBSP3 TAEE11",
-    "materiais_basicos": "CMIN3 CSNA3 GGBR4 GOAU4 KLBN11 SUZB3 USIM5 VALE3",
-    "petroleo_combustiveis": "BRAV3 CSAN3 PETR3 PETR4 PRIO3 UGPA3 VBBR3",
+    "materiais_basicos": "CMIN3 CSNA3 GGBR4 KLBN11 SUZB3 USIM5 VALE3",
+    "petroleo_combustiveis": "BRAV3 PETR3 PETR4 PRIO3 UGPA3 VBBR3",
     "varejo": "ASAI3 AZZA3 CEAB3 LREN3 MGLU3 RADL3 VIVA3",
     "consumo_basico": "ABEV3 BEEF3 MBRF3 NATU3",
     "construcao": "CURY3 CYRE3 DIRR3 MRVE3 TEND3",

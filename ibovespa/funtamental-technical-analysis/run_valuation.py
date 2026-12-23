@@ -25,6 +25,12 @@ from engine.bank_valuation import (
 )
 from engine.dcf import run_dcf
 from engine.guardrails import ValuationAlert, evaluate_valuation_guardrails
+from engine.holding import (
+    closing_prices,
+    evaluate_holding_guardrails,
+    run_sum_of_parts,
+    sensitivity_listed_price,
+)
 from engine.technical import compute_technical_snapshot
 from engine.sensitivity import compute_implied_ev_ebitda, sensitivity_wacc_vs_g
 from llm.memo import build_memo_prompt
@@ -310,8 +316,8 @@ def run_pipeline(config: dict) -> dict:
         fx_to_statement_ccy=float(mkt_cfg.get("fx_to_statement_ccy", 1.0)),
     )
 
-    assumptions = config["assumptions"]
     model = str(config.get("model", "dcf")).lower()
+    assumptions = config["assumptions"] if model != "holding" else {}
 
     if model == "bank":
         bank_input, audit = build_bank_input_from_parquet(
@@ -532,8 +538,50 @@ def run_pipeline(config: dict) -> dict:
             "reconciliation": reconciliation_report,
             "guardrails": guardrails,
         }
+    elif model == "holding":
+        holding = config["holding"]
+        prices = closing_prices([s["ticker"] for s in holding["listed"]], mkt_cfg["price_date"], b3_files)
+        holding_out = run_sum_of_parts(holding, prices, market.shares)
+        fair_value = float(holding_out["fair_value_per_share"])
+
+        px_matrix = sensitivity_listed_price(holding_out, market.shares, [-0.3, -0.2, -0.1, 0.0, 0.1, 0.2, 0.3])
+        tv_matrix = pd.DataFrame()
+        mult_matrix = pd.DataFrame()
+
+        guardrails = evaluate_holding_guardrails(fair_value)
+        _apply_reconciliation_blocks(guardrails, reconciliation_report)
+        _flag_unreviewed_assumptions(guardrails, config)
+
+        price_comparison = _build_price_comparison(fair_value=fair_value, market=market, currency="BRL")
+        multiples_comp = {"price_to_nav": price_comparison["current_price"] / fair_value if fair_value > 0 else None}
+        multiples_df = pd.DataFrame([{"ticker": ticker, **multiples_comp}])
+
+        memo_prompt = build_memo_prompt(
+            ticker=ticker,
+            dcf_out=holding_out,
+            multiples_comp=multiples_comp,
+            guardrails=guardrails,
+            price_comparison=price_comparison,
+            technical=technical,
+        )
+        snapshot = {
+            "snapshot_hash": _sha256_payload({"config": config, **input_hashes}),
+            **input_hashes,
+            "ticker": ticker,
+            "source": source,
+            "model": "holding",
+            "entity_id": entity_id,
+            "currency": "BRL",
+            "parquet_path": str(parquet_path),
+            "holding_valuation": holding_out,
+            "price_comparison": price_comparison,
+            "technical": technical,
+            "multiples_comparison": multiples_comp,
+            "reconciliation": reconciliation_report,
+            "guardrails": guardrails,
+        }
     else:
-        raise ValueError(f"Modelo não suportado: {model}. Use 'dcf' ou 'bank'.")
+        raise ValueError(f"Modelo não suportado: {model}. Use 'dcf', 'bank' ou 'holding'.")
 
     # 9. Backtest walk-forward opcional (quando config["backtest"] estiver presente)
     if bt_cfg:

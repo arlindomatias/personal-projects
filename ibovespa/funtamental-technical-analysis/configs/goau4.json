@@ -1,15 +1,10 @@
 {
   "ticker": "GOAU4",
   "source": "CVM",
-  "model": "dcf",
+  "model": "holding",
   "entity_id": "008656",
   "year": 2025,
   "period_end": "2025-12-31",
-  "aliases": {
-    "da": [
-      "6.01.01.02"
-    ]
-  },
   "reconcile_rel_tol": 0.05,
   "output_dir": "outputs/GOAU4",
   "market": {
@@ -21,57 +16,75 @@
     "shares_date": "2026-09-30"
   },
   "assumptions_reviewed": false,
-  "assumptions": {
-    "growth_rates": [
-      0.0536,
-      0.0526,
-      0.0517,
-      0.0507,
-      0.0498,
-      0.0488,
-      0.0479,
-      0.0469,
-      0.046,
-      0.045
+  "holding": {
+    "balance_date": "2026-09-30",
+    "documents": {
+      "ITR GOAU4 3T26": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161846",
+      "ITR GGBR4 3T26": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161844"
+    },
+    "listed": [
+      {
+        "ticker": "GGBR3",
+        "shares": 702952615,
+        "sources": [
+          {
+            "doc": "ITR GGBR4 3T26",
+            "page": 81,
+            "quote": "Metalúrgica Gerdau S.A.* 702.952.615 98,0"
+          }
+        ]
+      }
     ],
-    "ebit_margin_target": 0.1097,
-    "tax_rate": 0.34,
-    "sales_to_capital": 1.63,
-    "equity_risk_premium": 0.055,
-    "beta": 0.65,
-    "debt_weight": 0.1585,
-    "terminal_growth": 0.045,
-    "credit_spread": 0.0055,
-    "risk_free_curve": [
-      0.1356,
-      0.1354,
-      0.1391,
-      0.1417,
-      0.1435,
-      0.1427,
-      0.1425,
-      0.1433,
-      0.1393,
-      0.1389
-    ],
-    "risk_free_terminal": 0.114,
-    "rates_date": "2026-12-22"
-  },
-  "peers": [],
-  "sensitivity": {
-    "wacc_grid": [
-      0.12,
-      0.13,
-      0.14,
-      0.15,
-      0.16
-    ],
-    "g_grid": [
-      0.03,
-      0.035,
-      0.04,
-      0.045,
-      0.05
+    "book_items": [
+      {
+        "name": "Caixa e equivalentes de caixa",
+        "value": 69090000.0,
+        "doc": "ITR GOAU4 3T26",
+        "page": 3,
+        "quote": "Caixa e Equivalentes de Caixa 69.090"
+      },
+      {
+        "name": "Tributos a recuperar",
+        "value": 7570000.0,
+        "doc": "ITR GOAU4 3T26",
+        "page": 3,
+        "quote": "Tributos a Recuperar 7.570"
+      },
+      {
+        "name": "Outros ativos circulantes",
+        "value": 1120000.0,
+        "doc": "ITR GOAU4 3T26",
+        "page": 3,
+        "quote": "Outros Ativos Circulantes 1.120"
+      },
+      {
+        "name": "Depósitos judiciais",
+        "value": 116000.0,
+        "doc": "ITR GOAU4 3T26",
+        "page": 3,
+        "quote": "Depósitos judiciais 116"
+      },
+      {
+        "name": "Imobilizado",
+        "value": 226000.0,
+        "doc": "ITR GOAU4 3T26",
+        "page": 3,
+        "quote": "Imobilizado 226"
+      },
+      {
+        "name": "Passivo circulante",
+        "value": -2535000.0,
+        "doc": "ITR GOAU4 3T26",
+        "page": 4,
+        "quote": "Passivo Circulante 2.535"
+      },
+      {
+        "name": "Passivo não circulante",
+        "value": -102000.0,
+        "doc": "ITR GOAU4 3T26",
+        "page": 4,
+        "quote": "Passivo Não Circulante 102"
+      }
     ]
   }
 }

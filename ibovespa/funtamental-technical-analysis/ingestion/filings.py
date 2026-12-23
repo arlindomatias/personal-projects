@@ -76,9 +76,12 @@ def fetch_cvm_dfp_normalized(
                 if df.empty:
                     continue
 
+            # Uma empresa pode ter duas DFPs no mesmo ano (ex.: TEND3 em 2023, março e dezembro)
+            df = df[df["DT_REFER"] == df.groupby("CD_CVM")["DT_REFER"].transform("max")]
+
             # Mantém apenas a última versão reapresentada do período
             if "VERSAO" in df.columns:
-                df = df.sort_values("VERSAO").drop_duplicates(
+                df = df.sort_values("VERSAO", kind="stable").drop_duplicates(
                     subset=["CD_CVM", "DT_REFER", "CD_CONTA"], keep="last"
                 )
 

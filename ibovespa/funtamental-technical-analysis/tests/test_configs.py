@@ -86,6 +86,18 @@ def test_bank_aliases_deduct_minorities_and_flag_template(tmp_path: Path, cvm_zi
     assert "ASSUMPTIONS_NOT_REVIEWED" in (tmp_path / "out" / "memo_prompt.txt").read_text(encoding="utf-8")
 
 
+def test_only_the_latest_filing_of_the_year_is_kept(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    december = _rows({"3.01": 1000.0})
+    march = _rows({"3.01": 250.0}).replace("2024-12-31", "2024-03-31").splitlines(keepends=True)[1:]
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w") as zf:
+        zf.writestr("dfp_cia_aberta_DRE_con_2024.csv", (december + "".join(march)).encode("latin1"))
+    response = type("Response", (), {"content": buffer.getvalue(), "raise_for_status": lambda self: None})
+    monkeypatch.setattr(filings.requests, "get", lambda *a, **k: response())
+    df = filings.fetch_cvm_dfp_normalized(2024, [1], out_path=tmp_path / "x.parquet")
+    assert df["value"].tolist() == [1000.0]
+
+
 def test_every_index_asset_has_a_config() -> None:
     index = {p.name for p in (CONFIGS / "ibovespa").glob("*.json")}
     assert index <= {p.name for p in CONFIGS.glob("*.json")}

@@ -40,13 +40,14 @@ Run everything from this folder. Paths are relative.
 - **Technical snapshot:** trend, momentum, RSI, volatility, drawdown and split adjustment.
 - **Backtest:** walk-forward engine with costs, volatility target and leakage tests.
 - **Audit:** snapshot hash covers config, data and code.
-- **Configs:** all 76 Ibovespa tickers have one. 65 use `dcf` and 11 use `bank`.
-- **Calibration:** sector growth, margin, capital turnover, beta and debt weight for 64 tickers.
+- **Configs:** all 76 Ibovespa tickers have one. 63 use `dcf`, 11 `bank` and 2 `holding`.
+- **Calibration:** sector growth, margin, capital turnover, beta and debt weight for 62 tickers.
 - **WACC by term:** forward curve per year, lower perpetuity rate and spread per company.
 - **Leases and goodwill:** leases count as debt. Goodwill is out of operating capital.
-- **Reverse DCF:** margin, turnover and WACC implied by the price, for 65 tickers.
+- **Reverse DCF:** margin, turnover and WACC implied by the price, for 63 tickers.
 - **Affiliates:** equity income is out of EBIT. Stakes enter the equity bridge at book value.
-- **Tests:** 70 pass.
+- **Holdings:** CSAN3 and GOAU4 use a sum of parts. Listed stakes enter at market price.
+- **Tests:** 76 pass.
 
 All 76 configs run end to end with 2025 DFP data.
 
@@ -57,7 +58,7 @@ All 76 configs run end to end with 2025 DFP data.
 1. [x] Set cost of debt per company. Base the spread on interest coverage.
 2. [x] Use a risk free rate by term, from the yield curve. Use a lower rate in perpetuity.
 3. [x] Set growth rates by sector.
-4. [ ] Value CSAN3 and GOAU4 by their stakes in subsidiaries.
+4. [x] Value CSAN3 and GOAU4 by their stakes in subsidiaries.
 5. [ ] Calibrate beta for the 11 `bank` configs. They still use 1.0.
 6. [ ] Review fragile inputs by hand:
    - PRIO3 target margin is 48.9%. The 2025 margin was 11.6%.
@@ -71,25 +72,35 @@ After each step, run the tests and all 76 configs. Compare fair values before an
 ### Valuation quality, first priority
 
 - [ ] Review assumptions for 74 tickers. Only WEGE3 and BBAS3 are marked reviewed.
-- [ ] Fix 30 DCF tickers with negative fair value. Guardrails block their memos.
+- [ ] Fix 28 DCF tickers with negative fair value. Guardrails block their memos.
 - [ ] Fill `peers`. It is empty in every DCF config, so peer checks never run.
 - [ ] Decide if unreviewed assumptions should block the memo. Today they only warn.
 
-Negative fair value on 2026-12-23: ALOS3, ASAI3, AURE3, AXIA3, AZZA3, BRAV3, COGN3, CPLE3, CSAN3, CSMG3,
-CSNA3, CYRE3, ENEV3, ENGI11, EQTL3, GOAU4, HAPV3, HYPE3, IGTI11, KLBN11, LREN3, MBRF3,
+Negative fair value on 2026-12-23: ALOS3, ASAI3, AURE3, AXIA3, AZZA3, BRAV3, COGN3, CPLE3, CSMG3,
+CSNA3, CYRE3, ENEV3, ENGI11, EQTL3, HAPV3, HYPE3, IGTI11, KLBN11, LREN3, MBRF3,
 MGLU3, MOTV3, MRVE3, RAIL3, RENT3, SMFT3, USIM5, YDUQ3.
 
 Known causes:
 
-- Median fair value sits 91% below price. No structural fix moved it out of the 83% to 96% range.
-- The price implies a perpetuity WACC below the 11.4% risk free rate for 42 tickers.
+- Median DCF fair value sits 89% below price. No structural fix moved it out of the 83% to 96% range.
+- The price implies a perpetuity WACC below the 11.4% risk free rate for 44 tickers.
 - New investment in the 10 projected years still earns the historical ROIC.
 - DCF equity rolls to `price_date` at the cost of equity. Dividends paid since are not deducted.
 - WEGE3 has no `price_date`. The `bank` model does not roll at all.
-- Terminal value share is 85% or more for 16 tickers.
+- Terminal value share is 85% or more for 15 tickers.
 - WEGE3 and the 11 `bank` configs still use the flat 12.5% rate.
-- ROIC is below perpetuity WACC for 44 of 64 tickers. Growth then destroys value.
-- CSAN3 and GOAU4 are holdings. Minorities still enter at book value.
+- ROIC is below perpetuity WACC for 45 of 62 tickers. Growth then destroys value.
+
+Holding rules, in `engine/holding.py`:
+
+- Stakes and debt come from the 2026-09-30 ITR. Each number has document, page and quote.
+- CSAN3 uses the corporate segment, not the parent company. Offshore debt sits outside the parent.
+- Cosan Dez preferred shares and the Rumo swap count as debt.
+- The 184.7 million Rumo shares in the swap count as owned.
+- Moove and Radar enter at book value. Raízen enters at zero.
+- Market prices only measure the holding discount. They say nothing about the subsidiaries.
+- Holding running costs are not deducted.
+- Update stakes and debt after each new ITR.
 
 Calibration rules, in `scripts/calibrate_assumptions.py`:
 
@@ -111,6 +122,7 @@ Calibration rules, in `scripts/calibrate_assumptions.py`:
 - One week, ending 2026-10-30, has a large effect on betas. The market fell 18%.
 - Add renamed tickers to `FORMER_TICKERS`, or their price history is cut.
 - Configs with `assumptions_reviewed: true` are skipped.
+- A company can file two DFPs in one year. TEND3 did in 2023. Keep only the latest.
 - Never tune the rules to force positive values.
 
 ### LLM layer
