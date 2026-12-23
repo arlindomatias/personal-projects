@@ -34,14 +34,14 @@
       0.0576,
       0.045
     ],
-    "ebit_margin_target": 0.0797,
+    "ebit_margin_target": 0.2589,
     "tax_rate": 0.34,
     "sales_to_capital": 0.58,
     "equity_risk_premium": 0.055,
     "beta": 1.9,
     "debt_weight": 0.5325,
     "terminal_growth": 0.045,
-    "credit_spread": 0.1261,
+    "credit_spread": 0.0184,
     "risk_free_curve": [
       0.1356,
       0.1354,
@@ -60,11 +60,11 @@
   "peers": [],
   "sensitivity": {
     "wacc_grid": [
-      0.165,
-      0.175,
-      0.185,
-      0.195,
-      0.205
+      0.13,
+      0.14,
+      0.15,
+      0.16,
+      0.17
     ],
     "g_grid": [
       0.03,

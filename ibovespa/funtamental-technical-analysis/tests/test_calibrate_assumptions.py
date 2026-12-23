@@ -27,7 +27,7 @@ from scripts.calibrate_assumptions import (
 
 BASE = {
     "3.01": 1000.0, "3.05": 200.0, "2.03": 600.0, "2.01.04": 100.0, "2.02.01": 300.0,
-    "1.01.01": 100.0, "1.01.02": 50.0, "1.02.02.01": 150.0, "goodwill": 200.0,
+    "1.01.01": 100.0, "1.01.02": 50.0, "1.02.02": 190.0, "1.02.02.02": 40.0, "goodwill": 200.0,
 }
 
 
@@ -126,3 +126,9 @@ def test_fill_goodwill_uses_nearest_year_share_and_keeps_cvm_values() -> None:
 
 def test_turnover_keeps_goodwill_when_capital_without_it_is_negative() -> None:
     assert calibrate([{**BASE, "goodwill": 900.0}])["sales_to_capital"] == pytest.approx(1.43)
+
+
+def test_equity_income_is_out_of_margin_and_coverage() -> None:
+    with_loss = {**BASE, "3.05": 50.0, "3.04.06": -150.0, "3.06.02": -100.0}
+    assert yearly_ratios(with_loss)[0] == pytest.approx(0.2)
+    assert interest_coverage(with_loss) == 2.0

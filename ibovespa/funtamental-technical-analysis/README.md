@@ -44,6 +44,7 @@ funtamental-technical-analysis/
 │   ├── test_bank_valuation.py
 │   ├── test_calibrate_assumptions.py
 │   ├── test_configs.py
+│   ├── test_equity_investments.py
 │   ├── test_lease_debt.py
 │   ├── test_new_config.py
 │   ├── test_pipeline_integrity.py
@@ -139,6 +140,10 @@ Atualiza os configs DCF com `assumptions_reviewed: false`. Exige os preços da B
 
 O custo da dívida de cada ano é o juro do ano mais o `credit_spread`. Sem `risk_free_curve`, o DCF usa `risk_free_rate` e `cost_of_debt_pre_tax` fixos.
 
+### Coligadas
+
+O resultado de equivalência patrimonial (`3.04.06`) sai do EBIT, da margem e da cobertura de juros. As participações entram na ponte até o patrimônio pelo valor contábil: `1.02.02` menos `1.02.02.02`. Os valores aparecem em `audit.investments` e `audit.equity_income_excluded`.
+
 ### Valor terminal
 
 Na perpetuidade, o investimento novo rende o WACC. O valor terminal é o NOPAT do ano seguinte dividido pelo WACC. O crescimento terminal só afeta esse NOPAT e a convergência do crescimento projetado, então a matriz WACC x g varia pouco em g.
@@ -218,6 +223,7 @@ Testes inclusos:
 - `tests/test_bank_valuation.py`: valida P/VP justo, DDM, bloqueio `Ke <= g`, sensibilidade `Ke x ROE` e guardrails bancários.
 - `tests/test_calibrate_assumptions.py`: valida crescimento por setor, margem, giro, beta, peso da dívida, spread de crédito e grade de WACC.
 - `tests/test_configs.py`: valida os configs do Ibovespa e as opções `aliases`, `statement_scope` e `assumptions_reviewed`.
+- `tests/test_equity_investments.py`: valida a saída das coligadas do EBIT e a entrada na ponte.
 - `tests/test_lease_debt.py`: valida quais passivos de arrendamento entram na dívida.
 - `tests/test_new_config.py`: valida detecção automática `bank` vs. `dcf` e geração do template JSON.
 - `tests/test_pipeline_integrity.py`: valida data de divulgação obrigatória, filtro por desconto, bloqueio por citação rejeitada e dedução de minoritários.

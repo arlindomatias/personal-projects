@@ -62,6 +62,11 @@ SPREADS = [
 DEFAULT_SPREAD = 0.19
 
 
+def operating_ebit(accounts: dict[str, float]) -> float:
+    """EBIT da CVM sem o resultado de equivalência patrimonial."""
+    return float(accounts.get("3.05", 0.0)) - float(accounts.get("3.04.06", 0.0))
+
+
 def yearly_ratios(accounts: dict[str, float]) -> tuple[float | None, float | None]:
     """Margem EBIT e receita / capital operacional de um exercício."""
     def get(code: str) -> float:
@@ -73,9 +78,9 @@ def yearly_ratios(accounts: dict[str, float]) -> tuple[float | None, float | Non
     # Patrimônio + dívida - caixa - aplicações - participações societárias - ágio
     capital = (
         get("2.03") + get("2.01.04") + get("2.02.01")
-        - get("1.01.01") - get("1.01.02") - get("1.02.02.01") - get("goodwill")
+        - get("1.01.01") - get("1.01.02") - (get("1.02.02") - get("1.02.02.02")) - get("goodwill")
     )
-    return get("3.05") / revenue, (revenue / capital if capital > 0 else None)
+    return operating_ebit(accounts) / revenue, (revenue / capital if capital > 0 else None)
 
 
 def calibrate(history: list[dict[str, float]]) -> dict[str, float]:
@@ -160,7 +165,7 @@ def net_debt_weight(accounts: dict[str, float], market_cap: float) -> float:
 def interest_coverage(accounts: dict[str, float]) -> float | None:
     """EBIT / despesa financeira. Sem a despesa aberta na CVM, usa o resultado financeiro líquido."""
     expense = abs(float(accounts.get("3.06.02", 0.0))) or max(0.0, -float(accounts.get("3.06", 0.0)))
-    return float(accounts.get("3.05", 0.0)) / expense if expense else None
+    return operating_ebit(accounts) / expense if expense else None
 
 
 def credit_spread(history: list[dict[str, float]], rate_ratio: float) -> float:

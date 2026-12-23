@@ -216,6 +216,15 @@ def build_dcf_input_from_parquet(
         da_lines = [v for v in da_lines if v is not None]
         da_0 = sum(da_lines) if da_lines else None
 
+    # Coligadas: o resultado sai do EBIT e a participação entra na ponte pelo valor contábil
+    equity_income = investments = 0.0
+    if source != "SEC_XBRL" and ebit_0 is not None:
+        equity_income = float(_pick_latest_value(df, ["3.04.06"], prefer_annual=True)[0] or 0.0)
+        ebit_0 = float(ebit_0) - equity_income
+        total = _pick_latest_value(df, ["1.02.02"], prefer_annual=False)[0] or 0.0
+        properties = _pick_latest_value(df, ["1.02.02.02"], prefer_annual=False)[0] or 0.0
+        investments = float(total) - float(properties)
+
     # Contas de balanço (estoque): sempre a foto mais recente
     cash, cash_code, cash_date = _pick_latest_value(df, alias_map["cash"], prefer_annual=False)
     st_inv, _, _ = _pick_latest_value(df, alias_map["short_term_investments"], prefer_annual=False)
@@ -261,6 +270,7 @@ def build_dcf_input_from_parquet(
         wacc=float(wacc),
         terminal_growth=float(assumptions.get("terminal_growth", 0.03)),
         minority_interest=float(minority or 0.0),
+        investments=investments,
         wacc_spreads=wacc_spreads,
         cost_of_equity=float(cost_of_equity),
         years_to_price=years_to_price,
@@ -279,6 +289,8 @@ def build_dcf_input_from_parquet(
         "debt_total": debt_val,
         "lease_debt_outside_loans": lease_debt,
         "minority_interest": dcf_input.minority_interest,
+        "investments": investments,
+        "equity_income_excluded": equity_income,
         "da_ttm": da_0,
         "ebitda_proxy": (float(ebit_0) + float(da_0)) if da_0 is not None else None,
         "wacc_used": float(wacc),
@@ -303,7 +315,7 @@ def build_multiples_table(
     """
     mcap_target = market.market_cap * market.fx_to_statement_ccy
     net_debt_target = dcf_input.debt - dcf_input.cash
-    ev_target = mcap_target + net_debt_target + dcf_input.minority_interest
+    ev_target = mcap_target + net_debt_target + dcf_input.minority_interest - dcf_input.investments
 
     ebitda_target = market.ebitda_ttm if market.ebitda_ttm is not None else audit.get("ebitda_proxy")
     ni_target = market.net_income_ttm
@@ -343,7 +355,7 @@ def build_multiples_table(
 
     # Preço implícito por ação via mediana de pares (quando houver base)
     implied_px_ev_ebitda = (
-        ((med_ev_ebitda * ebitda_target - net_debt_target - dcf_input.minority_interest) / dcf_input.shares)
+        ((med_ev_ebitda * ebitda_target - net_debt_target - dcf_input.minority_interest + dcf_input.investments) / dcf_input.shares)
         if (pd.notna(med_ev_ebitda) and ebitda_target and dcf_input.shares)
         else np.nan
     )

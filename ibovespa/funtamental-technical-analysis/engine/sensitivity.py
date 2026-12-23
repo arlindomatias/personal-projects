@@ -30,7 +30,7 @@ def compute_implied_ev_ebitda(
         else np.nan
     )
     implied_eq_at_peers = (
-        implied_ev_at_peers + dcf_input.cash - dcf_input.debt - dcf_input.minority_interest
+        implied_ev_at_peers + dcf_input.cash + dcf_input.investments - dcf_input.debt - dcf_input.minority_interest
         if not np.isnan(implied_ev_at_peers)
         else np.nan
     )

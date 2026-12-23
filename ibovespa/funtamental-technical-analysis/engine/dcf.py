@@ -18,6 +18,8 @@ class DcfInput:
     wacc: float
     terminal_growth: float
     minority_interest: float = 0.0
+    # Participações em coligadas, pelo valor contábil. O resultado delas não entra em ebit_0
+    investments: float = 0.0
     # Diferença entre o WACC de cada ano projetado e o WACC da perpetuidade (`wacc`)
     wacc_spreads: list[float] = field(default_factory=list)
     # Leva o patrimônio da data do balanço até a data do preço, pelo custo de capital próprio
@@ -79,7 +81,7 @@ def run_dcf(inp: DcfInput) -> dict:
     pv_tv = tv / df
 
     ev = sum(disc_fcffs) + pv_tv
-    equity_at_balance = ev + inp.cash - inp.debt - inp.minority_interest
+    equity_at_balance = ev + inp.cash + inp.investments - inp.debt - inp.minority_interest
     equity_value = equity_at_balance * (1.0 + inp.cost_of_equity) ** inp.years_to_price
     fair_value_per_share = equity_value / inp.shares
 

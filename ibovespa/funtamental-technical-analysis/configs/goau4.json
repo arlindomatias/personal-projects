@@ -34,9 +34,9 @@
       0.046,
       0.045
     ],
-    "ebit_margin_target": 0.1149,
+    "ebit_margin_target": 0.1097,
     "tax_rate": 0.34,
-    "sales_to_capital": 1.5,
+    "sales_to_capital": 1.63,
     "equity_risk_premium": 0.055,
     "beta": 0.65,
     "debt_weight": 0.1585,

@@ -45,7 +45,8 @@ Run everything from this folder. Paths are relative.
 - **WACC by term:** forward curve per year, lower perpetuity rate and spread per company.
 - **Leases and goodwill:** leases count as debt. Goodwill is out of operating capital.
 - **Reverse DCF:** margin, turnover and WACC implied by the price, for 65 tickers.
-- **Tests:** 68 pass.
+- **Affiliates:** equity income is out of EBIT. Stakes enter the equity bridge at book value.
+- **Tests:** 70 pass.
 
 All 76 configs run end to end with 2025 DFP data.
 
@@ -61,7 +62,8 @@ All 76 configs run end to end with 2025 DFP data.
 6. [ ] Review fragile inputs by hand:
    - PRIO3 target margin is 48.9%. The 2025 margin was 11.6%.
    - SUZB3 and EMBJ3 betas are 0.18 and 0.28.
-   - AXIA3 and ISAE4 margins include equity income and regulatory effects.
+   - AXIA3 and ISAE4 margins include regulatory effects.
+   - EGIE3 stake sits at R$ 1.2 billion but earned R$ 0.7 billion in 2025. Book value is too low.
    - HAPV3 and RDOR3 cash may back insurance reserves.
 
 After each step, run the tests and all 76 configs. Compare fair values before and after.
@@ -79,7 +81,7 @@ MGLU3, MOTV3, MRVE3, RAIL3, RENT3, SMFT3, USIM5, YDUQ3.
 
 Known causes:
 
-- Median fair value sits 92% below price. No structural fix moved it out of the 83% to 96% range.
+- Median fair value sits 91% below price. No structural fix moved it out of the 83% to 96% range.
 - The price implies a perpetuity WACC below the 11.4% risk free rate for 42 tickers.
 - New investment in the 10 projected years still earns the historical ROIC.
 - DCF equity rolls to `price_date` at the cost of equity. Dividends paid since are not deducted.
@@ -87,7 +89,7 @@ Known causes:
 - Terminal value share is 85% or more for 16 tickers.
 - WEGE3 and the 11 `bank` configs still use the flat 12.5% rate.
 - ROIC is below perpetuity WACC for 44 of 64 tickers. Growth then destroys value.
-- CSAN3 and GOAU4 are holdings. Their consolidated EBIT and minorities distort the DCF.
+- CSAN3 and GOAU4 are holdings. Minorities still enter at book value.
 
 Calibration rules, in `scripts/calibrate_assumptions.py`:
 
