@@ -16,6 +16,12 @@ from engine.adapter import (
     build_multiples_table,
 )
 from engine.backtest import BacktestConfig, run_walk_forward_backtest
+from engine.bank_valuation import (
+    build_bank_input_from_parquet,
+    evaluate_bank_guardrails,
+    run_bank_valuation,
+    sensitivity_ke_vs_roe,
+)
 from engine.dcf import run_dcf
 from engine.guardrails import evaluate_valuation_guardrails
 from engine.sensitivity import compute_implied_ev_ebitda, sensitivity_wacc_vs_g
@@ -132,12 +138,13 @@ def run_pipeline(config: dict) -> dict:
 
     if source == "CVM":
         year = int(config["year"])
-        parquet_path = processed_dir / f"cvm_dfp_{year}_normalized.parquet"
+        parquet_path = processed_dir / f"cvm_dfp_{year}_{entity_id}_normalized.parquet"
         if force_download or not parquet_path.exists():
             fetch_cvm_dfp_normalized(
                 year=year,
                 cvm_codes=[int(entity_id)],
                 out_dir=processed_dir,
+                out_path=parquet_path,
             )
     elif source == "SEC":
         cik10 = entity_id.zfill(10)
@@ -202,118 +209,221 @@ def run_pipeline(config: dict) -> dict:
         fx_to_statement_ccy=float(mkt_cfg.get("fx_to_statement_ccy", 1.0)),
     )
 
-    peers = [PeerEntry(**p) for p in config.get("peers", [])]
     assumptions = config["assumptions"]
+    model = str(config.get("model", "dcf")).lower()
 
-    dcf_input, audit = build_dcf_input_from_parquet(
-        parquet_path=parquet_path,
-        entity_id=entity_id,
-        market=market,
-        assumptions=assumptions,
-    )
+    if model == "bank":
+        bank_input, audit = build_bank_input_from_parquet(
+            parquet_path=parquet_path,
+            entity_id=entity_id,
+            shares=market.shares,
+            assumptions=assumptions,
+        )
+        bank_out = run_bank_valuation(
+            bank_input,
+            primary_method=str(config.get("primary_method", "justified_pb")),
+        )
 
-    # 4. Motor DCF + Múltiplos
-    dcf_out = run_dcf(dcf_input)
-    multiples_df = build_multiples_table(
-        target_ticker=ticker,
-        dcf_input=dcf_input,
-        audit=audit,
-        market=market,
-        peers=peers,
-    )
+        sens_cfg = config.get("sensitivity", {})
+        ke_grid = sens_cfg.get("ke_grid", [0.14, 0.15, 0.16, 0.17, 0.18])
+        roe_grid = sens_cfg.get("roe_grid", [0.08, 0.10, 0.12, 0.14, 0.16])
+        px_matrix = sensitivity_ke_vs_roe(bank_input, ke_grid, roe_grid)
+        tv_matrix = pd.DataFrame()
+        mult_matrix = pd.DataFrame()
 
-    peer_median_row = multiples_df.loc[multiples_df["ticker"] == "PEER_MEDIAN"]
-    peer_median_ev_ebitda = (
-        float(peer_median_row["ev_ebitda"].iloc[0]) if not peer_median_row.empty else None
-    )
+        currency_iso = (audit.get("currency") or "BRL").strip().upper().replace("REAL", "BRL")
+        guardrails = evaluate_bank_guardrails(
+            ke=bank_input.ke,
+            terminal_growth=bank_input.terminal_growth,
+            observed_roe=float(bank_out["observed_roe"]),
+            sustainable_roe=bank_input.sustainable_roe,
+            fair_value_per_share=float(bank_out["fair_value_per_share"]),
+            ddm_tv_share=float(bank_out["ddm_tv_share_of_equity"]) if bank_out["ddm_available"] else None,
+            currency=currency_iso,
+        )
+        if reconciliation_report["has_blocking_errors"]:
+            guardrails["can_publish_memo"] = False
+            guardrails["requires_explicit_caveats"] = True
 
-    ebitda_base = market.ebitda_ttm or audit.get("ebitda_proxy")
-    multiples_comp = (
-        compute_implied_ev_ebitda(
-            dcf_out=dcf_out,
+        price_comparison = _build_price_comparison(
+            fair_value=float(bank_out["fair_value_per_share"]),
+            market=market,
+            currency=currency_iso,
+        )
+        cur_px = price_comparison["current_price"]
+        current_pb = (cur_px / bank_out["bvps"]) if (cur_px and bank_out["bvps"] > 0) else None
+        current_pe = (cur_px / bank_out["eps"]) if (cur_px and bank_out["eps"] > 0) else None
+        div_yield_pct = (
+            ((bank_out["dividend_base_0"] / market.shares) / cur_px) * 100.0
+            if (cur_px and cur_px > 0 and bank_out["dividend_base_0"] > 0)
+            else None
+        )
+        multiples_comp = {
+            "current_pb": current_pb,
+            "justified_pb": float(bank_out["justified_pb"]),
+            "current_pe": current_pe,
+            "observed_roe_pct": float(bank_out["observed_roe"]) * 100.0,
+            "sustainable_roe_pct": float(bank_out["sustainable_roe"]) * 100.0,
+            "dividend_yield_pct": div_yield_pct,
+            "payout_ratio_used_pct": float(bank_out["payout_ratio_used"]) * 100.0,
+        }
+        multiples_df = pd.DataFrame([{"ticker": ticker, **multiples_comp}])
+
+        bank_formatted = {
+            "book_equity_0": _format_money(bank_out["book_equity_0"], currency_iso),
+            "net_income_0": _format_money(bank_out["net_income_0"], currency_iso),
+            "bvps": _format_money(bank_out["bvps"], currency_iso),
+            "eps": _format_money(bank_out["eps"], currency_iso),
+            "dividend_per_share_0": _format_money(bank_out["dividend_base_0"] / market.shares, currency_iso),
+            "pb_fair_value_per_share": _format_money(bank_out["pb_fair_value_per_share"], currency_iso),
+            "ddm_fair_value_per_share": (
+                _format_money(bank_out["ddm_fair_value_per_share"], currency_iso)
+                if bank_out["ddm_available"]
+                else None
+            ),
+            "fair_value_per_share": _format_money(bank_out["fair_value_per_share"], currency_iso),
+            "equity_value": _format_money(bank_out["equity_value"], currency_iso),
+        }
+
+        memo_prompt = build_memo_prompt(
+            ticker=ticker,
+            dcf_out=bank_out,
+            multiples_comp=multiples_comp,
+            guardrails=guardrails,
+            price_comparison=price_comparison,
+        )
+        snapshot = {
+            "snapshot_hash": _sha256_payload(config),
+            "ticker": ticker,
+            "source": source,
+            "model": "bank",
+            "primary_method": bank_out["primary_method"],
+            "entity_id": entity_id,
+            "currency": currency_iso,
+            "parquet_path": str(parquet_path),
+            "audit": audit,
+            "bank_valuation": bank_out,
+            "valuation_formatted": bank_formatted,
+            "price_comparison": price_comparison,
+            "multiples_comparison": multiples_comp,
+            "reconciliation": reconciliation_report,
+            "guardrails": guardrails,
+        }
+    elif model == "dcf":
+        peers = [PeerEntry(**p) for p in config.get("peers", [])]
+
+        dcf_input, audit = build_dcf_input_from_parquet(
+            parquet_path=parquet_path,
+            entity_id=entity_id,
+            market=market,
+            assumptions=assumptions,
+        )
+
+        # 4. Motor DCF + Múltiplos
+        dcf_out = run_dcf(dcf_input)
+        multiples_df = build_multiples_table(
+            target_ticker=ticker,
             dcf_input=dcf_input,
-            ebitda_base=float(ebitda_base),
+            audit=audit,
+            market=market,
+            peers=peers,
+        )
+
+        peer_median_row = multiples_df.loc[multiples_df["ticker"] == "PEER_MEDIAN"]
+        peer_median_ev_ebitda = (
+            float(peer_median_row["ev_ebitda"].iloc[0]) if not peer_median_row.empty else None
+        )
+
+        ebitda_base = market.ebitda_ttm or audit.get("ebitda_proxy")
+        multiples_comp = (
+            compute_implied_ev_ebitda(
+                dcf_out=dcf_out,
+                dcf_input=dcf_input,
+                ebitda_base=float(ebitda_base),
+                peer_median_ev_ebitda=peer_median_ev_ebitda,
+            )
+            if ebitda_base and float(ebitda_base) > 0
+            else {
+                "dcf_ev": float(dcf_out["ev"]),
+                "ebitda_base": None,
+                "implied_ev_ebitda": None,
+                "peer_median_ev_ebitda": peer_median_ev_ebitda,
+                "spread_vs_peers_pct": None,
+                "implied_price_at_peer_median": None,
+            }
+        )
+
+        # 5. Matrizes de sensibilidade
+        sens_cfg = config.get("sensitivity", {})
+        wacc_grid = sens_cfg.get("wacc_grid", [0.105, 0.115, 0.125, 0.135, 0.145])
+        g_grid = sens_cfg.get("g_grid", [0.025, 0.030, 0.035, 0.040, 0.045])
+
+        px_matrix = sensitivity_wacc_vs_g(dcf_input, wacc_grid, g_grid, metric="fair_value_per_share")
+        tv_matrix = sensitivity_wacc_vs_g(dcf_input, wacc_grid, g_grid, metric="tv_share_of_ev")
+        mult_matrix = (
+            sensitivity_wacc_vs_g(
+                dcf_input, wacc_grid, g_grid, ebitda_base=float(ebitda_base), metric="implied_ev_ebitda"
+            )
+            if ebitda_base and float(ebitda_base) > 0
+            else pd.DataFrame()
+        )
+
+        # 6. Guardrails (combinando travas matemáticas + bloqueio de reconciliação)
+        currency = audit.get("currency") or ("USD" if source == "SEC" else "BRL")
+        guardrails = evaluate_valuation_guardrails(
+            wacc=dcf_input.wacc,
+            terminal_growth=dcf_input.terminal_growth,
+            tv_share_of_ev=float(dcf_out["tv_share_of_ev"]),
+            fair_value_per_share=float(dcf_out["fair_value_per_share"]),
+            currency=currency,
+            implied_ev_ebitda=multiples_comp.get("implied_ev_ebitda"),
             peer_median_ev_ebitda=peer_median_ev_ebitda,
         )
-        if ebitda_base and float(ebitda_base) > 0
-        else {
-            "dcf_ev": float(dcf_out["ev"]),
-            "ebitda_base": None,
-            "implied_ev_ebitda": None,
-            "peer_median_ev_ebitda": peer_median_ev_ebitda,
-            "spread_vs_peers_pct": None,
-            "implied_price_at_peer_median": None,
-        }
-    )
+        if reconciliation_report["has_blocking_errors"]:
+            guardrails["can_publish_memo"] = False
+            guardrails["requires_explicit_caveats"] = True
 
-    # 5. Matrizes de sensibilidade
-    sens_cfg = config.get("sensitivity", {})
-    wacc_grid = sens_cfg.get("wacc_grid", [0.105, 0.115, 0.125, 0.135, 0.145])
-    g_grid = sens_cfg.get("g_grid", [0.025, 0.030, 0.035, 0.040, 0.045])
-
-    px_matrix = sensitivity_wacc_vs_g(dcf_input, wacc_grid, g_grid, metric="fair_value_per_share")
-    tv_matrix = sensitivity_wacc_vs_g(dcf_input, wacc_grid, g_grid, metric="tv_share_of_ev")
-    mult_matrix = (
-        sensitivity_wacc_vs_g(
-            dcf_input, wacc_grid, g_grid, ebitda_base=float(ebitda_base), metric="implied_ev_ebitda"
+        # 7. Comparação preço estimado vs. preço mais recente + prompt do memo
+        currency_iso = currency.strip().upper().replace("REAL", "BRL")
+        price_comparison = _build_price_comparison(
+            fair_value=float(dcf_out["fair_value_per_share"]),
+            market=market,
+            currency=currency_iso,
         )
-        if ebitda_base and float(ebitda_base) > 0
-        else pd.DataFrame()
-    )
+        memo_prompt = build_memo_prompt(
+            ticker=ticker,
+            dcf_out=dcf_out,
+            multiples_comp=multiples_comp,
+            guardrails=guardrails,
+            price_comparison=price_comparison,
+        )
 
-    # 6. Guardrails (combinando travas matemáticas + bloqueio de reconciliação)
-    currency = audit.get("currency") or ("USD" if source == "SEC" else "BRL")
-    guardrails = evaluate_valuation_guardrails(
-        wacc=dcf_input.wacc,
-        terminal_growth=dcf_input.terminal_growth,
-        tv_share_of_ev=float(dcf_out["tv_share_of_ev"]),
-        fair_value_per_share=float(dcf_out["fair_value_per_share"]),
-        currency=currency,
-        implied_ev_ebitda=multiples_comp.get("implied_ev_ebitda"),
-        peer_median_ev_ebitda=peer_median_ev_ebitda,
-    )
-    if reconciliation_report["has_blocking_errors"]:
-        guardrails["can_publish_memo"] = False
-        guardrails["requires_explicit_caveats"] = True
-
-    # 7. Comparação preço estimado vs. preço mais recente + prompt do memo
-    currency_iso = currency.strip().upper().replace("REAL", "BRL")
-    price_comparison = _build_price_comparison(
-        fair_value=float(dcf_out["fair_value_per_share"]),
-        market=market,
-        currency=currency_iso,
-    )
-    memo_prompt = build_memo_prompt(
-        ticker=ticker,
-        dcf_out=dcf_out,
-        multiples_comp=multiples_comp,
-        guardrails=guardrails,
-        price_comparison=price_comparison,
-    )
-
-    # 8. Persistência de artefatos e snapshot auditável
-    dcf_formatted = {
-        "ev": _format_money(dcf_out["ev"], currency_iso),
-        "pv_tv": _format_money(dcf_out["pv_tv"], currency_iso),
-        "equity_value": _format_money(dcf_out["equity_value"], currency_iso),
-        "fair_value_per_share": _format_money(dcf_out["fair_value_per_share"], currency_iso),
-        "tv_share_of_ev": f"{float(dcf_out['tv_share_of_ev']) * 100:.2f}%",
-    }
-    snapshot = {
-        "snapshot_hash": _sha256_payload(config),
-        "ticker": ticker,
-        "source": source,
-        "entity_id": entity_id,
-        "currency": currency_iso,
-        "parquet_path": str(parquet_path),
-        "audit": audit,
-        "dcf": dcf_out,
-        "dcf_formatted": dcf_formatted,
-        "price_comparison": price_comparison,
-        "multiples_comparison": multiples_comp,
-        "reconciliation": reconciliation_report,
-        "guardrails": guardrails,
-    }
+        # 8. Persistência de artefatos e snapshot auditável
+        dcf_formatted = {
+            "ev": _format_money(dcf_out["ev"], currency_iso),
+            "pv_tv": _format_money(dcf_out["pv_tv"], currency_iso),
+            "equity_value": _format_money(dcf_out["equity_value"], currency_iso),
+            "fair_value_per_share": _format_money(dcf_out["fair_value_per_share"], currency_iso),
+            "tv_share_of_ev": f"{float(dcf_out['tv_share_of_ev']) * 100:.2f}%",
+        }
+        snapshot = {
+            "snapshot_hash": _sha256_payload(config),
+            "ticker": ticker,
+            "source": source,
+            "model": "dcf",
+            "entity_id": entity_id,
+            "currency": currency_iso,
+            "parquet_path": str(parquet_path),
+            "audit": audit,
+            "dcf": dcf_out,
+            "dcf_formatted": dcf_formatted,
+            "price_comparison": price_comparison,
+            "multiples_comparison": multiples_comp,
+            "reconciliation": reconciliation_report,
+            "guardrails": guardrails,
+        }
+    else:
+        raise ValueError(f"Modelo não suportado: {model}. Use 'dcf' ou 'bank'.")
 
     # 9. Backtest walk-forward opcional (quando config["backtest"] estiver presente)
     bt_cfg = config.get("backtest")
@@ -346,7 +456,8 @@ def run_pipeline(config: dict) -> dict:
     )
     multiples_df.to_csv(out_dir / "multiples.csv", index=False)
     px_matrix.to_csv(out_dir / "sensitivity_price.csv")
-    tv_matrix.to_csv(out_dir / "sensitivity_tv_share.csv")
+    if not tv_matrix.empty:
+        tv_matrix.to_csv(out_dir / "sensitivity_tv_share.csv")
     if not mult_matrix.empty:
         mult_matrix.to_csv(out_dir / "sensitivity_implied_ev_ebitda.csv")
     (out_dir / "memo_prompt.txt").write_text(memo_prompt, encoding="utf-8")
@@ -362,37 +473,55 @@ def main() -> None:
     config = _load_json(args.config)
     snapshot = run_pipeline(config)
     pc = snapshot["price_comparison"]
-    print(
-        json.dumps(
-            {
-                "snapshot_hash": snapshot["snapshot_hash"],
-                "ticker": snapshot["ticker"],
-                "currency": snapshot["currency"],
-                "fair_value_per_share": round(float(snapshot["dcf"]["fair_value_per_share"]), 2),
-                "fair_value_per_share_formatted": snapshot["dcf_formatted"]["fair_value_per_share"],
-                "current_price": (
-                    round(float(pc["current_price"]), 2) if pc["current_price"] is not None else None
-                ),
-                "current_price_formatted": pc["current_price_formatted"],
-                "current_price_source": pc["current_price_source"],
-                "diff_per_share_formatted": pc["diff_per_share_formatted"],
-                "upside_downside_pct": (
-                    round(float(pc["upside_downside_pct"]), 2)
-                    if pc["upside_downside_pct"] is not None
-                    else None
-                ),
-                "upside_downside_pct_formatted": pc["upside_downside_pct_formatted"],
-                "margin_of_safety_pct_formatted": pc["margin_of_safety_pct_formatted"],
-                "valuation_status": pc["valuation_status"],
-                "can_publish_memo": snapshot["guardrails"]["can_publish_memo"],
-                "error_count": snapshot["guardrails"]["error_count"],
-                "warning_count": snapshot["guardrails"]["warning_count"],
-                "reconciliation_blocking_errors": snapshot["reconciliation"]["has_blocking_errors"],
-            },
-            indent=2,
-            ensure_ascii=False,
-        )
-    )
+    model = snapshot.get("model", "dcf")
+    summary: dict[str, Any] = {
+        "snapshot_hash": snapshot["snapshot_hash"],
+        "ticker": snapshot["ticker"],
+        "model": model,
+        "currency": snapshot["currency"],
+        "fair_value_per_share": round(float(pc["fair_value_per_share"]), 2),
+        "fair_value_per_share_formatted": pc["fair_value_per_share_formatted"],
+        "current_price": (
+            round(float(pc["current_price"]), 2) if pc["current_price"] is not None else None
+        ),
+        "current_price_formatted": pc["current_price_formatted"],
+        "current_price_source": pc["current_price_source"],
+        "diff_per_share_formatted": pc["diff_per_share_formatted"],
+        "upside_downside_pct": (
+            round(float(pc["upside_downside_pct"]), 2)
+            if pc["upside_downside_pct"] is not None
+            else None
+        ),
+        "upside_downside_pct_formatted": pc["upside_downside_pct_formatted"],
+        "margin_of_safety_pct_formatted": pc["margin_of_safety_pct_formatted"],
+        "valuation_status": pc["valuation_status"],
+    }
+    if model == "bank":
+        bv = snapshot["bank_valuation"]
+        bf = snapshot["valuation_formatted"]
+        mc = snapshot["multiples_comparison"]
+        summary.update({
+            "primary_method": bv["primary_method"],
+            "pb_fair_value_formatted": bf["pb_fair_value_per_share"],
+            "ddm_fair_value_formatted": bf["ddm_fair_value_per_share"],
+            "bvps_formatted": bf["bvps"],
+            "observed_roe_pct": round(float(mc["observed_roe_pct"]), 2),
+            "sustainable_roe_pct": round(float(mc["sustainable_roe_pct"]), 2),
+            "current_pb": round(float(mc["current_pb"]), 2) if mc["current_pb"] is not None else None,
+            "justified_pb": round(float(mc["justified_pb"]), 2),
+            "dividend_yield_pct": (
+                round(float(mc["dividend_yield_pct"]), 2)
+                if mc["dividend_yield_pct"] is not None
+                else None
+            ),
+        })
+    summary.update({
+        "can_publish_memo": snapshot["guardrails"]["can_publish_memo"],
+        "error_count": snapshot["guardrails"]["error_count"],
+        "warning_count": snapshot["guardrails"]["warning_count"],
+        "reconciliation_blocking_errors": snapshot["reconciliation"]["has_blocking_errors"],
+    })
+    print(json.dumps(summary, indent=2, ensure_ascii=False))
 
 
 if __name__ == "__main__":

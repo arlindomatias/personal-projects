@@ -1,0 +1,29 @@
+{
+  "ticker": "BBAS3",
+  "source": "CVM",
+  "model": "bank",
+  "primary_method": "justified_pb",
+  "entity_id": "001023",
+  "year": 2025,
+  "period_end": "2025-12-31",
+  "reconcile_rel_tol": 0.05,
+  "output_dir": "outputs/BBAS3",
+  "market": {
+    "current_price": 14.8,
+    "market_cap": 84816343792.0,
+    "shares": 5730834040.0,
+    "net_income_ttm": 13698120000.0
+  },
+  "assumptions": {
+    "risk_free_rate": 0.125,
+    "equity_risk_premium": 0.055,
+    "beta": 1.0,
+    "sustainable_roe": 0.12,
+    "terminal_growth": 0.05,
+    "growth_rates": [0.06, 0.06, 0.05, 0.05, 0.04]
+  },
+  "sensitivity": {
+    "ke_grid": [0.15, 0.16, 0.17, 0.18, 0.19],
+    "roe_grid": [0.08, 0.10, 0.12, 0.14, 0.16]
+  }
+}

@@ -26,6 +26,7 @@ def fetch_cvm_dfp_normalized(
     year: int,
     cvm_codes: list[int] | None = None,
     out_dir: Path = Path("data/processed"),
+    out_path: Path | None = None,
 ) -> pd.DataFrame:
     """Baixa o ZIP anual da CVM (DFP) e normaliza DRE, BPA, BPP e DFC consolidados."""
     url = CVM_DFP_ZIP_URL.format(year=year)
@@ -95,9 +96,9 @@ def fetch_cvm_dfp_normalized(
         return pd.DataFrame()
 
     result = pd.concat(frames, ignore_index=True)
-    out_dir.mkdir(parents=True, exist_ok=True)
-    out_path = out_dir / f"cvm_dfp_{year}_normalized.parquet"
-    result.to_parquet(out_path, index=False)
+    target_path = out_path if out_path is not None else (out_dir / f"cvm_dfp_{year}_normalized.parquet")
+    target_path.parent.mkdir(parents=True, exist_ok=True)
+    result.to_parquet(target_path, index=False)
     return result
 
 

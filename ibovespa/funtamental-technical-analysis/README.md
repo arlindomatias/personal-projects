@@ -11,11 +11,13 @@ O planejamento completo está em [Planning.md](Planning.md) e a conversa de refe
 ```text
 funtamental-technical-analysis/
 ├── configs/
-│   ├── alvo3.json              # Exemplo sintético (ID fictício)
-│   └── wege3.json              # Exemplo real com WEG (CD_CVM 005410, DFP 2025)
+│   ├── bbas3.json              # Exemplo real bancário (BB, CD_CVM 001023, DFP 2025)
+│   ├── ibovespa.json           # Composição oficial do Ibovespa (B3)
+│   └── wege3.json              # Exemplo real DCF (WEG, CD_CVM 005410, DFP 2025)
 ├── engine/
 │   ├── adapter.py              # Parquet normalizado -> DcfInput e múltiplos de pares
 │   ├── backtest.py             # Backtest walk-forward com custos e filtro temporal
+│   ├── bank_valuation.py       # Valuation bancário (P/VP justo ROE/Ke + DDM 2 estágios)
 │   ├── dcf.py                  # Motor DCF determinístico (FCFF, WACC, Gordon Growth)
 │   ├── guardrails.py           # Travas de qualidade (WACC vs g, TV%, múltiplos)
 │   └── sensitivity.py          # Matriz WACC x g e EV/EBITDA implícito
@@ -27,8 +29,12 @@ funtamental-technical-analysis/
 │   └── memo.py                 # Prompt de relatório lendo apenas JSON validado
 ├── schemas/
 │   └── filing_extraction.py    # Contratos Pydantic (citações e não recorrentes)
+├── scripts/
+│   └── new_config.py           # Helper para buscar CD_CVM e gerar configs/<ticker>.json
 ├── tests/
 │   ├── test_backtest_no_leakage.py
+│   ├── test_bank_valuation.py
+│   ├── test_new_config.py
 │   └── test_reconcile_cvm.py
 ├── run_valuation.py            # Orquestrador ponta a ponta
 ├── environment.yml             # Especificação Conda (conda-forge)
@@ -60,10 +66,26 @@ Dependências principais: Python 3.13, `pandas`, `numpy`, `pydantic>=2`, `pyarro
 Rode o orquestrador passando um arquivo JSON de configuração:
 
 ```bash
+# Empresa não financeira (model: "dcf")
 python run_valuation.py --config configs/wege3.json
+
+# Banco (model: "bank": P/VP justo via ROE/Ke + DDM em 2 estágios)
+python run_valuation.py --config configs/bbas3.json
 ```
 
-> **Nota:** `configs/alvo3.json` usa um `CD_CVM` fictício (`019364`) apenas como referência de schema; para execução real contra a CVM, use `configs/wege3.json` (`005410`) ou outro `CD_CVM` válido em `dfp_cia_aberta_<ANO>.zip`.
+### Adicionar novos papéis
+
+Use o helper `scripts/new_config.py` para buscar o `CD_CVM` na CVM, detectar automaticamente se o papel é `bank` ou `dcf`, preencher o lucro líquido base e gerar `configs/<ticker>.json`:
+
+```bash
+# Listar empresas correspondentes
+python scripts/new_config.py --ticker ITUB4 --search ITAU --list-only
+
+# Gerar template pronto para VALE3
+python scripts/new_config.py --ticker VALE3 --cvm-code 004170 --current-price 60.0 --shares 4500000000
+```
+
+> **Nota:** `configs/ibovespa.json` lista os ativos oficiais da carteira teórica do Ibovespa (ticker, nome, tipo, peso e quantidade teórica obtidos da B3). Para execução real contra a CVM, use `configs/wege3.json`, `configs/bbas3.json` ou gere um novo config com `scripts/new_config.py`. O cache Parquet fica separado por empresa (`data/processed/cvm_dfp_<ANO>_<CD_CVM>_normalized.parquet`).
 
 ### Configuração (`market`)
 
@@ -104,4 +126,6 @@ pytest -v
 Testes inclusos:
 
 - `tests/test_backtest_no_leakage.py`: garante que o *backtest walk-forward* ignora snapshots de *valuation* com `available_date` posterior ao pregão.
+- `tests/test_bank_valuation.py`: valida P/VP justo, DDM, bloqueio `Ke <= g`, sensibilidade `Ke x ROE` e guardrails bancários.
+- `tests/test_new_config.py`: valida detecção automática `bank` vs. `dcf` e geração do template JSON.
 - `tests/test_reconcile_cvm.py`: valida detecção de divergência de escala, inversão de sinal e tolerância numérica contra o Parquet normalizado da CVM.
