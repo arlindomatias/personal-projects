@@ -39,8 +39,8 @@ You need Python 3. Any missing packages are installed automatically the first ti
 In a terminal:
 
 ```
-py fundamentus.py
-py ibovespa.py
+python3 fundamentus.py
+python3 ibovespa.py
 ```
 
 Keep the terminal window open while you use the dashboard; close it to stop the dashboard.
