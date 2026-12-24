@@ -36,7 +36,7 @@ Data comes from the Yahoo Finance chart API. Prices are adjusted for splits, but
 
 You need Python 3. Any missing packages are installed automatically the first time you run a script.
 
-On Windows, double-click `fundamentus.bat` or `ibovespa.bat`. Or, in a terminal:
+In a terminal:
 
 ```
 py fundamentus.py

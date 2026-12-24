@@ -73,9 +73,6 @@ All 76 configs run end to end with 2025 DFP data.
    - HAPV3 and RDOR3 cash may back insurance reserves.
    - BRAV3 fair value is R$ -58.79, the lowest of all. Check its inputs first.
 
-Open Git items: branch `ibovespa-valuation-calibration` is pushed, without a pull request.
-The deletions of `../fundamentus.bat` and `../ibovespa.bat` are not committed. Ask the user.
-
 After each step, run the tests and all 76 configs. Compare fair values before and after.
 
 ### Valuation quality, first priority
