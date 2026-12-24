@@ -1,0 +1,10 @@
+{
+  "ticker": "CPFE3",
+  "name": "CPFL ENERGIA",
+  "type": "ON NM",
+  "weight_pct": 0.341,
+  "theoretical_qty": 187732538,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

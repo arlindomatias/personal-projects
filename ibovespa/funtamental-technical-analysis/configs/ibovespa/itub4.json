@@ -1,0 +1,10 @@
+{
+  "ticker": "ITUB4",
+  "name": "ITAUUNIBANCO",
+  "type": "PN N1",
+  "weight_pct": 9.028,
+  "theoretical_qty": 5337898685,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

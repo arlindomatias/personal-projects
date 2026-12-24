@@ -1,0 +1,90 @@
+{
+  "ticker": "GOAU4",
+  "source": "CVM",
+  "model": "holding",
+  "entity_id": "008656",
+  "year": 2025,
+  "period_end": "2025-12-31",
+  "reconcile_rel_tol": 0.05,
+  "output_dir": "outputs/GOAU4",
+  "market": {
+    "current_price": 11.01,
+    "market_cap": 13934599642.92,
+    "shares": 1322668048.0,
+    "net_income_ttm": 476492000.0,
+    "price_date": "2026-12-22",
+    "shares_date": "2026-09-30"
+  },
+  "assumptions_reviewed": false,
+  "holding": {
+    "balance_date": "2026-09-30",
+    "documents": {
+      "ITR GOAU4 3T26": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161846",
+      "ITR GGBR4 3T26": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161844"
+    },
+    "listed": [
+      {
+        "ticker": "GGBR3",
+        "shares": 702952615,
+        "sources": [
+          {
+            "doc": "ITR GGBR4 3T26",
+            "page": 81,
+            "quote": "Metalúrgica Gerdau S.A.* 702.952.615 98,0"
+          }
+        ]
+      }
+    ],
+    "book_items": [
+      {
+        "name": "Caixa e equivalentes de caixa",
+        "value": 69090000.0,
+        "doc": "ITR GOAU4 3T26",
+        "page": 3,
+        "quote": "Caixa e Equivalentes de Caixa 69.090"
+      },
+      {
+        "name": "Tributos a recuperar",
+        "value": 7570000.0,
+        "doc": "ITR GOAU4 3T26",
+        "page": 3,
+        "quote": "Tributos a Recuperar 7.570"
+      },
+      {
+        "name": "Outros ativos circulantes",
+        "value": 1120000.0,
+        "doc": "ITR GOAU4 3T26",
+        "page": 3,
+        "quote": "Outros Ativos Circulantes 1.120"
+      },
+      {
+        "name": "Depósitos judiciais",
+        "value": 116000.0,
+        "doc": "ITR GOAU4 3T26",
+        "page": 3,
+        "quote": "Depósitos judiciais 116"
+      },
+      {
+        "name": "Imobilizado",
+        "value": 226000.0,
+        "doc": "ITR GOAU4 3T26",
+        "page": 3,
+        "quote": "Imobilizado 226"
+      },
+      {
+        "name": "Passivo circulante",
+        "value": -2535000.0,
+        "doc": "ITR GOAU4 3T26",
+        "page": 4,
+        "quote": "Passivo Circulante 2.535"
+      },
+      {
+        "name": "Passivo não circulante",
+        "value": -102000.0,
+        "doc": "ITR GOAU4 3T26",
+        "page": 4,
+        "quote": "Passivo Não Circulante 102"
+      }
+    ]
+  }
+}

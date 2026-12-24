@@ -1,0 +1,10 @@
+{
+  "ticker": "BPAC11",
+  "name": "BTGP BANCO",
+  "type": "UNT N2",
+  "weight_pct": 2.821,
+  "theoretical_qty": 1194770950,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

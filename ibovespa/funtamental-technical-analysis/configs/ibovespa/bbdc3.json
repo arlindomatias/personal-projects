@@ -1,0 +1,10 @@
+{
+  "ticker": "BBDC3",
+  "name": "BRADESCO",
+  "type": "ON N1",
+  "weight_pct": 0.825,
+  "theoretical_qty": 1464434502,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

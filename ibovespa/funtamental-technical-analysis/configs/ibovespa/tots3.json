@@ -1,0 +1,10 @@
+{
+  "ticker": "TOTS3",
+  "name": "TOTVS",
+  "type": "ON EJ NM",
+  "weight_pct": 0.705,
+  "theoretical_qty": 515889217,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

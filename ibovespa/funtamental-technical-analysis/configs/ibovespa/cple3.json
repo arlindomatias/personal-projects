@@ -1,0 +1,10 @@
+{
+  "ticker": "CPLE3",
+  "name": "COPEL",
+  "type": "ON NM",
+  "weight_pct": 1.947,
+  "theoretical_qty": 2969578102,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

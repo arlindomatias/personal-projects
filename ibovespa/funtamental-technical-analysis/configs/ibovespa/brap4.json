@@ -1,0 +1,10 @@
+{
+  "ticker": "BRAP4",
+  "name": "BRADESPAR",
+  "type": "PN N1",
+  "weight_pct": 0.162,
+  "theoretical_qty": 250886751,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

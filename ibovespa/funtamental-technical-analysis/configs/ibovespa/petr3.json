@@ -1,0 +1,10 @@
+{
+  "ticker": "PETR3",
+  "name": "PETROBRAS",
+  "type": "ON EDJ N2",
+  "weight_pct": 4.916,
+  "theoretical_qty": 2441951100,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

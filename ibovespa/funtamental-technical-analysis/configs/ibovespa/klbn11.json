@@ -1,0 +1,10 @@
+{
+  "ticker": "KLBN11",
+  "name": "KLABIN S/A",
+  "type": "UNT N2",
+  "weight_pct": 0.464,
+  "theoretical_qty": 786869850,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

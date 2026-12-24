@@ -1,0 +1,10 @@
+{
+  "ticker": "USIM5",
+  "name": "USIMINAS",
+  "type": "PNA N1",
+  "weight_pct": 0.103,
+  "theoretical_qty": 518248757,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

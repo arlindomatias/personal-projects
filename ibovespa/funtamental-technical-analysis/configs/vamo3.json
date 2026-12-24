@@ -1,0 +1,77 @@
+{
+  "ticker": "VAMO3",
+  "source": "CVM",
+  "model": "dcf",
+  "entity_id": "024716",
+  "year": 2025,
+  "period_end": "2025-12-31",
+  "aliases": {
+    "da": [
+      "6.01.01.02"
+    ]
+  },
+  "reconcile_rel_tol": 0.05,
+  "output_dir": "outputs/VAMO3",
+  "market": {
+    "current_price": 2.87,
+    "market_cap": 3506395332.58,
+    "shares": 1221740534.0,
+    "net_income_ttm": 328702000.0,
+    "price_date": "2026-12-22",
+    "shares_date": "2026-09-30"
+  },
+  "assumptions_reviewed": false,
+  "assumptions": {
+    "growth_rates": [
+      0.1877,
+      0.1718,
+      0.156,
+      0.1401,
+      0.1243,
+      0.1084,
+      0.0926,
+      0.0767,
+      0.0609,
+      0.045
+    ],
+    "ebit_margin_target": 0.4538,
+    "tax_rate": 0.34,
+    "sales_to_capital": 0.4,
+    "equity_risk_premium": 0.055,
+    "beta": 2.3,
+    "debt_weight": 0.7735,
+    "terminal_growth": 0.045,
+    "credit_spread": 0.0089,
+    "risk_free_curve": [
+      0.1356,
+      0.1354,
+      0.1391,
+      0.1417,
+      0.1435,
+      0.1427,
+      0.1425,
+      0.1433,
+      0.1393,
+      0.1389
+    ],
+    "risk_free_terminal": 0.114,
+    "rates_date": "2026-12-22"
+  },
+  "peers": [],
+  "sensitivity": {
+    "wacc_grid": [
+      0.095,
+      0.105,
+      0.115,
+      0.125,
+      0.135
+    ],
+    "g_grid": [
+      0.03,
+      0.035,
+      0.04,
+      0.045,
+      0.05
+    ]
+  }
+}

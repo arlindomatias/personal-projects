@@ -1,0 +1,50 @@
+{
+  "ticker": "SANB11",
+  "source": "CVM",
+  "model": "bank",
+  "primary_method": "justified_pb",
+  "entity_id": "020532",
+  "year": 2025,
+  "period_end": "2025-12-31",
+  "reconcile_rel_tol": 0.05,
+  "output_dir": "outputs/SANB11",
+  "market": {
+    "current_price": 26.98,
+    "market_cap": 101008978570.0,
+    "shares": 3743846500.0,
+    "net_income_ttm": 12766035000.0,
+    "price_date": "2026-12-22",
+    "shares_date": "2026-09-30"
+  },
+  "assumptions_reviewed": false,
+  "assumptions": {
+    "risk_free_rate": 0.125,
+    "equity_risk_premium": 0.055,
+    "beta": 1.0,
+    "sustainable_roe": 0.102,
+    "terminal_growth": 0.05,
+    "growth_rates": [
+      0.06,
+      0.06,
+      0.05,
+      0.05,
+      0.04
+    ]
+  },
+  "sensitivity": {
+    "ke_grid": [
+      0.15,
+      0.16,
+      0.17,
+      0.18,
+      0.19
+    ],
+    "roe_grid": [
+      0.08,
+      0.1,
+      0.12,
+      0.14,
+      0.16
+    ]
+  }
+}

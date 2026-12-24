@@ -1,0 +1,10 @@
+{
+  "ticker": "AZZA3",
+  "name": "AZZAS 2154",
+  "type": "ON NM",
+  "weight_pct": 0.079,
+  "theoretical_qty": 130746665,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

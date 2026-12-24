@@ -1,0 +1,10 @@
+{
+  "ticker": "VIVA3",
+  "name": "VIVARA S.A.",
+  "type": "ON NM",
+  "weight_pct": 0.075,
+  "theoretical_qty": 123861677,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

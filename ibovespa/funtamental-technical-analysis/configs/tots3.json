@@ -1,0 +1,77 @@
+{
+  "ticker": "TOTS3",
+  "source": "CVM",
+  "model": "dcf",
+  "entity_id": "019992",
+  "year": 2025,
+  "period_end": "2025-12-31",
+  "aliases": {
+    "da": [
+      "6.01.01.02"
+    ]
+  },
+  "reconcile_rel_tol": 0.05,
+  "output_dir": "outputs/TOTS3",
+  "market": {
+    "current_price": 31.41,
+    "market_cap": 17679238863.12,
+    "shares": 562853832.0,
+    "net_income_ttm": 891741000.0,
+    "price_date": "2026-12-22",
+    "shares_date": "2026-09-30"
+  },
+  "assumptions_reviewed": false,
+  "assumptions": {
+    "growth_rates": [
+      0.0845,
+      0.0801,
+      0.0757,
+      0.0713,
+      0.0669,
+      0.0626,
+      0.0582,
+      0.0538,
+      0.0494,
+      0.045
+    ],
+    "ebit_margin_target": 0.1682,
+    "tax_rate": 0.34,
+    "sales_to_capital": 5.21,
+    "equity_risk_premium": 0.055,
+    "beta": 1.19,
+    "debt_weight": 0.0028,
+    "terminal_growth": 0.045,
+    "credit_spread": 0.0055,
+    "risk_free_curve": [
+      0.1356,
+      0.1354,
+      0.1391,
+      0.1417,
+      0.1435,
+      0.1427,
+      0.1425,
+      0.1433,
+      0.1393,
+      0.1389
+    ],
+    "risk_free_terminal": 0.114,
+    "rates_date": "2026-12-22"
+  },
+  "peers": [],
+  "sensitivity": {
+    "wacc_grid": [
+      0.16,
+      0.17,
+      0.18,
+      0.19,
+      0.2
+    ],
+    "g_grid": [
+      0.03,
+      0.035,
+      0.04,
+      0.045,
+      0.05
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "ticker": "BRAV3",
+  "name": "BRAVA",
+  "type": "ON NM",
+  "weight_pct": 0.132,
+  "theoretical_qty": 277531689,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

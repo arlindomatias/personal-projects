@@ -1,0 +1,10 @@
+{
+  "ticker": "TIMS3",
+  "name": "TIM",
+  "type": "ON EJ NM",
+  "weight_pct": 0.733,
+  "theoretical_qty": 776308601,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

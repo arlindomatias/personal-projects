@@ -1,0 +1,10 @@
+{
+  "ticker": "GGBR4",
+  "name": "GERDAU",
+  "type": "PN N1",
+  "weight_pct": 1.329,
+  "theoretical_qty": 1244099630,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

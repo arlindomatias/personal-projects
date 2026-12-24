@@ -1,0 +1,10 @@
+{
+  "ticker": "HYPE3",
+  "name": "HYPERA",
+  "type": "ON NM",
+  "weight_pct": 0.29,
+  "theoretical_qty": 296007718,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

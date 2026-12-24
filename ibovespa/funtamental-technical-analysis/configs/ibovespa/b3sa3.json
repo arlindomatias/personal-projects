@@ -1,0 +1,10 @@
+{
+  "ticker": "B3SA3",
+  "name": "B3",
+  "type": "ON NM",
+  "weight_pct": 3.322,
+  "theoretical_qty": 4985893391,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

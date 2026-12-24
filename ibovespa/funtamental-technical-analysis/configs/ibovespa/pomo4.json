@@ -1,0 +1,10 @@
+{
+  "ticker": "POMO4",
+  "name": "MARCOPOLO",
+  "type": "PN ED N2",
+  "weight_pct": 0.095,
+  "theoretical_qty": 728945103,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

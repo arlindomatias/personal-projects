@@ -1,0 +1,10 @@
+{
+  "ticker": "ASAI3",
+  "name": "ASSAI",
+  "type": "ON EJS NM",
+  "weight_pct": 0.607,
+  "theoretical_qty": 1398347173,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

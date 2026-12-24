@@ -8,18 +8,19 @@ import pandas as pd
 @dataclass
 class BacktestConfig:
     rebalance_freq: str = "ME"        # "W", "ME", "QE"
-    lookback_window: int = 126        # Janela de treino/calibração em pregões (~6 meses)
     min_train_periods: int = 63
     top_k: int = 5                    # Máximo de ativos por janela
     fee_bps: float = 5.0              # Corretagem/emolumentos (0.05% por lado)
     slippage_bps: float = 10.0        # Derrapagem estimada (0.10% por lado)
     vol_target_ann: float | None = 0.18
     trading_days: int = 252
+    min_upside: float = 0.05          # Mesma banda de "subavaliada" do pipeline
 
 
 def build_stationary_technical_features(ohlcv: pd.DataFrame) -> pd.DataFrame:
     """
     Espera DataFrame com colunas: ['date', 'ticker', 'close', 'volume'].
+    'close_raw' (opcional) é o preço sem ajuste, usado só no filtro de desconto.
     Calcula features sem vazamento temporal (apenas passado do próprio ticker).
     """
     df = ohlcv.copy()
@@ -33,7 +34,7 @@ def build_stationary_technical_features(ohlcv: pd.DataFrame) -> pd.DataFrame:
     df["mom_63d"] = g["close"].pct_change(63)
     df["vol_21d"] = g["ret_1d"].transform(lambda s: s.rolling(21).std()) * np.sqrt(252)
 
-    rolling_max = g["close"].cummax()
+    rolling_max = g["close"].transform(lambda s: s.rolling(63, min_periods=1).max())
     df["drawdown_63d"] = (df["close"] / rolling_max) - 1.0
 
     # Score técnico simples (pode ser substituído por previsão de GBDT treinado no walk-forward)
@@ -48,18 +49,26 @@ def build_stationary_technical_features(ohlcv: pd.DataFrame) -> pd.DataFrame:
 def _eligible_universe_at_date(
     valuation_universe: pd.DataFrame,
     as_of_date: pd.Timestamp,
+    closes: pd.Series,
+    min_upside: float,
 ) -> set[str]:
     """
-    Espera colunas: ['ticker', 'available_date', 'eligible'].
+    Espera colunas: ['ticker', 'available_date', 'eligible'] e, opcionalmente, 'fair_value_per_share'.
     Retorna o último estado de elegibilidade conhecido até as_of_date.
+    Com valor justo informado, exige upside mínimo sobre o fechamento da própria data.
     """
     u = valuation_universe.copy()
     u["available_date"] = pd.to_datetime(u["available_date"])
     u = u[u["available_date"] <= as_of_date]
     if u.empty:
         return set()
-    latest = u.sort_values("available_date").groupby("ticker", as_index=False).last()
-    return set(latest.loc[latest["eligible"].astype(bool), "ticker"])
+    latest = u.sort_values("available_date").drop_duplicates("ticker", keep="last")
+    latest = latest[latest["eligible"].astype(bool)]
+    if "fair_value_per_share" in latest.columns:
+        fair_value = latest["fair_value_per_share"].astype(float)
+        upside = fair_value / latest["ticker"].map(closes) - 1.0
+        latest = latest[fair_value.isna() | (upside > min_upside)]
+    return set(latest["ticker"])
 
 
 def run_walk_forward_backtest(
@@ -75,6 +84,8 @@ def run_walk_forward_backtest(
     feat = build_stationary_technical_features(ohlcv)
 
     prices = feat.pivot(index="date", columns="ticker", values="close").sort_index()
+    raw_col = "close_raw" if "close_raw" in feat.columns else "close"
+    raw_prices = feat.pivot(index="date", columns="ticker", values=raw_col).reindex(prices.index)
     rets = prices.pct_change().fillna(0.0)
     scores = feat.pivot(index="date", columns="ticker", values="tech_score").reindex(prices.index)
     vols = feat.pivot(index="date", columns="ticker", values="vol_21d").reindex(prices.index)
@@ -94,7 +105,9 @@ def run_walk_forward_backtest(
         if i >= cfg.min_train_periods and dt in rebal_dates:
             # Usa sinal observado até o pregão anterior (i-1) para evitar look-ahead
             prev_dt = dates[i - 1]
-            eligible = _eligible_universe_at_date(valuation_universe, prev_dt)
+            eligible = _eligible_universe_at_date(
+                valuation_universe, prev_dt, raw_prices.loc[prev_dt], cfg.min_upside
+            )
 
             valid_scores = scores.loc[prev_dt]
             valid_scores = valid_scores[valid_scores.index.isin(eligible)].dropna()

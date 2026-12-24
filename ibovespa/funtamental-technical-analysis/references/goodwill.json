@@ -1,0 +1,1977 @@
+{
+ "ASAI3": {
+  "values": {
+   "2023": 618000000.0,
+   "2024": 618000000.0,
+   "2025": 618000000.0
+  },
+  "citations": {
+   "2023": {
+    "doc": "DFP ASAI3 2024",
+    "page": 52,
+    "quote": "Ágio 618 - - 618 871 (253)"
+   },
+   "2024": {
+    "doc": "DFP ASAI3 2025",
+    "page": 55,
+    "quote": "Ágio 618 - - 618 871 (253)"
+   },
+   "2025": {
+    "doc": "DFP ASAI3 2025",
+    "page": 55,
+    "quote": "Ágio 618 - - 618 871 (253)"
+   }
+  },
+  "confidence": "high",
+  "note": "R$ million in filing. Goodwill line in intangible note."
+ },
+ "AURE3": {
+  "values": {
+   "2023": 420969000.0,
+   "2024": 508845000.0,
+   "2025": 623036000.0
+  },
+  "citations": {
+   "2023": {
+    "doc": "DFP AURE3 2024",
+    "page": 104,
+    "quote": "exercício 175.716 - 14.324 - 67.197 405.428 12.666 8 420.969 - 0 - 16.105 3 8"
+   },
+   "2024": {
+    "doc": "DFP AURE3 2025",
+    "page": 100,
+    "quote": "Saldo líquido no início do exercício 3.830.105 13.760 475.320 1.031.961 103.436 1.154.088 508.845 164.979 37.208 20.421 16.181 7.356.304 2.464.382"
+   },
+   "2025": {
+    "doc": "DFP AURE3 2025",
+    "page": 100,
+    "quote": "Saldo líquido no final do exercício 3.656.328 12.994 447.908 938.414 132.673 1.154.088 623.036 157.973 21.071 22.304 34.848 7.201.637 7.356.304"
+   }
+  },
+  "confidence": "high",
+  "note": "R$ thousand. Goodwill column of consolidated intangible note. 2024 uses 2025 filing comparative (2024 filing shows 419,938 + 87,876 = 507,814). Equity-method goodwill excluded."
+ },
+ "AXIA3": {
+  "values": {
+   "2023": 0,
+   "2024": 0,
+   "2025": 0
+  },
+  "citations": {
+   "2023": {
+    "doc": "DFP AXIA3 2024",
+    "page": 101,
+    "quote": "Saldo em 31 de dezembro de 2023 78.691.708 269.993 215.349 562.560 (43.654) 170.285 79.866.241"
+   },
+   "2024": {
+    "doc": "DFP AXIA3 2025",
+    "page": 111,
+    "quote": "Saldo em 31 de dezembro de 2024 76.718.847 520.010 197.264 609.906 (36.576) 163.822 78.173.273"
+   },
+   "2025": {
+    "doc": "DFP AXIA3 2025",
+    "page": 111,
+    "quote": "Saldo em 31 de dezembro de 2025 74.764.541 804.206 190.298 694.239 (36.576) 208.998 76.625.706"
+   }
+  },
+  "confidence": "medium",
+  "note": "No goodwill column in consolidated intangible note; only concession rights, software, UBP, in progress, impairment, other. Zero inferred from that composition."
+ },
+ "BEEF3": {
+  "values": {
+   "2023": 1104822000.0,
+   "2024": 6185382000.0,
+   "2025": 6055547000.0
+  },
+  "citations": {
+   "2023": {
+    "doc": "DFP BEEF3 2024",
+    "page": 102,
+    "quote": "Ágio pago em aquisições (a) 259.691 259.691 6.185.382 1.104.822"
+   },
+   "2024": {
+    "doc": "DFP BEEF3 2025",
+    "page": 112,
+    "quote": "Ágio pago em aquisições (a) 259.691 259.691 6.055.547 6.185.382"
+   },
+   "2025": {
+    "doc": "DFP BEEF3 2025",
+    "page": 112,
+    "quote": "Ágio pago em aquisições (a) 259.691 259.691 6.055.547 6.185.382"
+   }
+  },
+  "confidence": "high",
+  "note": "R$ thousand. Matches goodwill by investee total."
+ },
+ "BRAV3": {
+  "values": {
+   "2023": 0,
+   "2024": 0,
+   "2025": 0
+  },
+  "citations": {
+   "2023": {
+    "doc": "DFP BRAV3 2025",
+    "page": 94,
+    "quote": "Total 7.021.490 790.473 (183.803) (208.084) (22.065) 6.855 (71.497) 1.362.461 8.695.830 (631.534) - 5.982 (13.994) 8.056.284"
+   },
+   "2024": {
+    "doc": "DFP BRAV3 2025",
+    "page": 94,
+    "quote": "Total 7.021.490 790.473 (183.803) (208.084) (22.065) 6.855 (71.497) 1.362.461 8.695.830 (631.534) - 5.982 (13.994) 8.056.284"
+   },
+   "2025": {
+    "doc": "DFP BRAV3 2025",
+    "page": 94,
+    "quote": "Total 7.021.490 790.473 (183.803) (208.084) (22.065) 6.855 (71.497) 1.362.461 8.695.830 (631.534) - 5.982 (13.994) 8.056.284"
+   }
+  },
+  "confidence": "high",
+  "note": "Consolidated intangibles are only concession rights, software and brands. Enauta deal produced fair value step-up, no goodwill."
+ },
+ "CEAB3": {
+  "values": {
+   "2023": 0,
+   "2024": 0,
+   "2025": 0
+  },
+  "citations": {
+   "2023": {
+    "doc": "DFP CEAB3 2025",
+    "page": 85,
+    "quote": "Total 964.764 137.100 (200.739) (1.207) - (7.111) 892.807"
+   },
+   "2024": {
+    "doc": "DFP CEAB3 2025",
+    "page": 84,
+    "quote": "Total 892.807 143.565 (186.547) (6.821) - 6.727 849.731"
+   },
+   "2025": {
+    "doc": "DFP CEAB3 2025",
+    "page": 84,
+    "quote": "Total 892.807 143.565 (186.547) (6.821) - 6.727 849.731"
+   }
+  },
+  "confidence": "high",
+  "note": "No goodwill. Intangibles are software, fundo de comercio (store rights), financial services right and in progress."
+ },
+ "CMIG4": {
+  "values": {
+   "2023": 0,
+   "2024": 0,
+   "2025": 0
+  },
+  "citations": {
+   "2023": {
+    "doc": "DFP CMIG4 2024",
+    "page": 220,
+    "quote": "Intangível líquido 14.621.853 187.649 (1.057) (94.903) (1.054.722) 1.590.160 15.248.980"
+   },
+   "2024": {
+    "doc": "DFP CMIG4 2025",
+    "page": 212,
+    "quote": "Intangível 15.248.980 248.448 (287) (61.871) (1.145.928) 2.516.558 16.805.900"
+   },
+   "2025": {
+    "doc": "DFP CMIG4 2025",
+    "page": 212,
+    "quote": "Intangível 16.805.900 378.608 192.219 (170.006) (1.281.609) 2.621.904 18.547.016"
+   }
+  },
+  "confidence": "high",
+  "note": "No goodwill in consolidated intangibles; concession assets and rights only."
+ },
+ "CMIN3": {
+  "values": {
+   "2023": 3236402000.0,
+   "2024": 3236402000.0,
+   "2025": 3236402000.0
+  },
+  "citations": {
+   "2023": {
+    "doc": "DFP CMIN3 2025",
+    "page": 62,
+    "quote": "Saldo em 31 de dezem bro de 2023 3.236.402 12.473 2.513 70 1.101.361 4.352.819"
+   },
+   "2024": {
+    "doc": "DFP CMIN3 2025",
+    "page": 62,
+    "quote": "Saldo em 31 de dezem bro de 2024 3.236.402 21.342 10.715 53 1.088.209 4.356.721"
+   },
+   "2025": {
+    "doc": "DFP CMIN3 2025",
+    "page": 62,
+    "quote": "Saldo em 31 de dezem bro de 2025 3.236.402 16.664 9.765 35 1.068.638 4.331.504"
+   }
+  },
+  "confidence": "high",
+  "note": "R$ thousand. Namisa goodwill, consolidated table."
+ },
+ "COGN3": {
+  "values": {
+   "2023": 10840670000,
+   "2024": 10843415000,
+   "2025": 10854805000
+  },
+  "citations": {
+   "2023": {
+    "doc": "DFP COGN3 2024",
+    "page": 86,
+    "quote": "“Goodwill” (i) 12.641.426 12.638.681"
+   },
+   "2024": {
+    "doc": "DFP COGN3 2025",
+    "page": 85,
+    "quote": "“Goodwill” (i) 12.652.816 12.641.426"
+   },
+   "2025": {
+    "doc": "DFP COGN3 2025",
+    "page": 85,
+    "quote": "“Goodwill” (i) 12.652.816 12.641.426"
+   }
+  },
+  "confidence": "medium",
+  "note": "Gross goodwill less the full 1,798,011 thousand impairment. CPC 01 allocates impairment to goodwill first; the filing does not split it."
+ },
+ "CPLE3": {
+  "values": {
+   "2023": 204443000,
+   "2024": 204443000,
+   "2025": 204443000
+  },
+  "citations": {
+   "2023": {
+    "doc": "DFP CPLE3 2024",
+    "page": 109,
+    "quote": "Ágio técnico oriundo da combinação de negócios - Complexo Vilas — – 204.443 204.443"
+   },
+   "2024": {
+    "doc": "DFP CPLE3 2024",
+    "page": 109,
+    "quote": "Ágio técnico oriundo da combinação de negócios - Complexo Vilas — – 204.443 204.443"
+   },
+   "2025": {
+    "doc": "DFP CPLE3 2024",
+    "page": 109,
+    "quote": "Ágio técnico oriundo da combinação de negócios - Complexo Vilas — – 204.443 204.443"
+   }
+  },
+  "confidence": "medium",
+  "note": "Technical goodwill (deferred tax on PPA, not amortised) from the Dec-2023 Vilas acquisition. No later filing row changes it; the 2024/2025 values rest on that 2023 booking plus the no-amortisation policy. Mixed column 'autorizacao/agio tecnico' is otherwise concession rights."
+ },
+ "CSAN3": {
+  "values": {
+   "2023": 1391974000,
+   "2024": 1585021000,
+   "2025": 1763889000
+  },
+  "citations": {
+   "2023": {
+    "doc": "DFP CSAN3 2024",
+    "page": 126,
+    "quote": "1.585.021 186.869 1.391.974 146.279"
+   },
+   "2024": {
+    "doc": "DFP CSAN3 2025",
+    "page": 143,
+    "quote": "1.763.889 183.567 1.585.021 186.869"
+   },
+   "2025": {
+    "doc": "DFP CSAN3 2025",
+    "page": 143,
+    "quote": "1.763.889 183.567 1.585.021 186.869"
+   }
+  },
+  "confidence": "high",
+  "note": "Goodwill by CGU; matches intangible roll-forward. Raizen (equity method) excluded."
+ },
+ "CSMG3": {
+  "values": {
+   "2023": 0,
+   "2024": 0,
+   "2025": 0
+  },
+  "citations": {
+   "2023": {
+    "doc": "DFP CSMG3 2025",
+    "page": 20,
+    "quote": "1.02.04 Intangível 7.179.980 6.262.652 5.684.772"
+   },
+   "2024": {
+    "doc": "DFP CSMG3 2025",
+    "page": 20,
+    "quote": "1.02.04 Intangível 7.179.980 6.262.652 5.684.772"
+   },
+   "2025": {
+    "doc": "DFP CSMG3 2025",
+    "page": 20,
+    "quote": "1.02.04 Intangível 7.179.980 6.262.652 5.684.772"
+   }
+  },
+  "confidence": "high",
+  "note": "No goodwill mentioned anywhere; intangibles are concession and software assets. Cited lines are consolidated intangible totals."
+ },
+ "CSNA3": {
+  "values": {
+   "2023": 4126255000,
+   "2024": 4126255000,
+   "2025": 4779329000
+  },
+  "citations": {
+   "2023": {
+    "doc": "DFP CSNA3 2024",
+    "page": 83,
+    "quote": "4.126.255 4.126.255 252.360 213.997 4.378.615 4.340.252"
+   },
+   "2024": {
+    "doc": "DFP CSNA3 2025",
+    "page": 96,
+    "quote": "4.779.329 4.126.255 253.449 252.372 5.032.778 4.378.627"
+   },
+   "2025": {
+    "doc": "DFP CSNA3 2025",
+    "page": 96,
+    "quote": "4.779.329 4.126.255 253.449 252.372 5.032.778 4.378.627"
+   }
+  },
+  "confidence": "high",
+  "note": "Goodwill by CGU table; matches roll-forward. 2025 includes provisional goodwill from acquisitions."
+ },
+ "EGIE3": {
+  "values": {
+   "2023": 0,
+   "2024": 0,
+   "2025": 0
+  },
+  "citations": {
+   "2023": {
+    "doc": "DFP EGIE3 2025",
+    "page": 132,
+    "quote": "Saldos em 31.12.2023 2.300.350 820.011 747.194 224.228 4.091.783"
+   },
+   "2024": {
+    "doc": "DFP EGIE3 2025",
+    "page": 132,
+    "quote": "Saldos em 31.12.2024 2.162.796 785.708 732.315 1.408.144 5.088.963"
+   },
+   "2025": {
+    "doc": "DFP EGIE3 2025",
+    "page": 132,
+    "quote": "Saldos em 31.12.2025 2.006.458 751.404 718.170 1.893.522 5.369.554"
+   }
+  },
+  "confidence": "high",
+  "note": "Consolidated intangible has no goodwill column. The R$93.5m (R$173.7m in 2023) goodwill is inside the equity-method TAG investment, so excluded."
+ },
+ "EMBJ3": {
+  "values": {
+   "2023": 115012000,
+   "2024": 118544000,
+   "2025": 116742000
+  },
+  "citations": {
+   "2023": {
+    "doc": "DFP EMBJ3 2024",
+    "page": 156,
+    "quote": "Saldo em 31.12.2023 5.768.002 4.382.393 449.583 150.322 205.053 46.419 134.995 115.012 33.201 11.284.980"
+   },
+   "2024": {
+    "doc": "DFP EMBJ3 2024",
+    "page": 156,
+    "quote": "Saldo em 31.12.2024 7.448.674 5.715.939 781.890 242.713 957.348 51.495 142.635 118.544 39.397 15.498.635"
+   },
+   "2025": {
+    "doc": "DFP EMBJ3 2025",
+    "page": 163,
+    "quote": null
+   }
+  },
+  "confidence": "high",
+  "note": "2025 notes have a broken font in the text layer. 116,742 (R$ thousand) was read from the rendered PDF page 163, note 14.2 consolidated, column 'Agio'; equals 118,544 less FX 1,802. No text quote possible for 2025."
+ },
+ "ENEV3": {
+  "values": {
+   "2024": 73497000,
+   "2025": 73497000
+  },
+  "citations": {
+   "2023": [
+    {
+     "doc": "DFP ENEV3 2024",
+     "page": 179,
+     "quote": "II no montante de R$73.497 e na aquisição de Nossa Senhora de Fátima em 2021 gerando valor justo de R$8.025."
+    },
+    {
+     "doc": "DFP ENEV3 2024",
+     "page": 178,
+     "quote": "Transferências - (1.552.334) 1.552.334 (25.202) - 25.202 - -"
+    }
+   ],
+   "2024": {
+    "doc": "DFP ENEV3 2024",
+    "page": 179,
+    "quote": "II no montante de R$73.497 e na aquisição de Nossa Senhora de Fátima em 2021 gerando valor justo de R$8.025."
+   },
+   "2025": {
+    "doc": "DFP ENEV3 2025",
+    "page": 173,
+    "quote": "Ágio (goodwill) oriundo da combinação de negócios realizada em 2015 pela Companhia para aquisição da Parnaíba II no montante de R$73.497 e na aquisição de Nossa Senhora de Fátima em 2021 gerando valor justo de R$8.025."
+   }
+  },
+  "confidence": "medium",
+  "note": "2023 not used: goodwill was later reclassified to concessions. Parnaiba II goodwill 73,497; 2023 also had Celse goodwill 1,552,334, moved to amortisable Outorgas in 2024 (text says 1,522,334, table 1,552,334; table used). N.S. Fatima 8,025 is fair value, excluded (line totals 1,633,856 / 81,522 / 80,115)."
+ },
+ "ENGI11": {
+  "values": {},
+  "citations": {
+   "2023": [
+    {
+     "doc": "DFP ENGI11 2024",
+     "page": 150,
+     "quote": "Dinâmica ESA 14/05/2015 4.512 4.512"
+    },
+    {
+     "doc": "DFP ENGI11 2024",
+     "page": 150,
+     "quote": "ALSOL ESA 17/06/2019 29.467 29.467"
+    },
+    {
+     "doc": "DFP ENGI11 2024",
+     "page": 150,
+     "quote": "URB ALSOL 12/2021 18 18"
+    },
+    {
+     "doc": "DFP ENGI11 2024",
+     "page": 150,
+     "quote": "REENERGISA I ALSOL 06/05/2022 2.405 2.405"
+    },
+    {
+     "doc": "DFP ENGI11 2024",
+     "page": 150,
+     "quote": "REENERGISA II ALSOL 06/05/2022 10.159 10.159"
+    },
+    {
+     "doc": "DFP ENGI11 2024",
+     "page": 150,
+     "quote": "REENERGISA IV ALSOL 02/10/2023 610 610"
+    },
+    {
+     "doc": "DFP ENGI11 2024",
+     "page": 150,
+     "quote": "REENERGISA VI ALSOL 02/10/2023 619 619"
+    },
+    {
+     "doc": "DFP ENGI11 2024",
+     "page": 140,
+     "quote": "Resultado auferido na combinação ne negócios 5.887"
+    }
+   ],
+   "2024": [
+    {
+     "doc": "DFP ENGI11 2025",
+     "page": 141,
+     "quote": "Dinâmica ESA 14/05/2015 4.512 4.512"
+    },
+    {
+     "doc": "DFP ENGI11 2025",
+     "page": 141,
+     "quote": "ALSOL ESA 17/06/2019 29.467 29.467"
+    },
+    {
+     "doc": "DFP ENGI11 2025",
+     "page": 141,
+     "quote": "URB ALSOL 01/12/2021 18 18"
+    },
+    {
+     "doc": "DFP ENGI11 2025",
+     "page": 141,
+     "quote": "REENERGISA I ALSOL 06/05/2022 - 2.405"
+    },
+    {
+     "doc": "DFP ENGI11 2025",
+     "page": 141,
+     "quote": "REENERGISA II ALSOL 06/05/2022 2.865 10.159"
+    },
+    {
+     "doc": "DFP ENGI11 2025",
+     "page": 141,
+     "quote": "REENERGISA IV ALSOL 02/10/2023 - 610"
+    },
+    {
+     "doc": "DFP ENGI11 2025",
+     "page": 141,
+     "quote": "REENERGISA VI ALSOL 02/10/2023 - 619"
+    },
+    {
+     "doc": "DFP ENGI11 2025",
+     "page": 141,
+     "quote": "AGRIC EBG 04/08/2023 5.887 5.887"
+    },
+    {
+     "doc": "DFP ENGI11 2025",
+     "page": 141,
+     "quote": "CLARKE ESA 22/03/2024 18.090 18.090"
+    },
+    {
+     "doc": "DFP ENGI11 2025",
+     "page": 141,
+     "quote": "EDGNE EDISGÁS 31/12/2024 185.498 189.863"
+    }
+   ],
+   "2025": [
+    {
+     "doc": "DFP ENGI11 2025",
+     "page": 141,
+     "quote": "Dinâmica ESA 14/05/2015 4.512 4.512"
+    },
+    {
+     "doc": "DFP ENGI11 2025",
+     "page": 141,
+     "quote": "ALSOL ESA 17/06/2019 29.467 29.467"
+    },
+    {
+     "doc": "DFP ENGI11 2025",
+     "page": 141,
+     "quote": "URB ALSOL 01/12/2021 18 18"
+    },
+    {
+     "doc": "DFP ENGI11 2025",
+     "page": 141,
+     "quote": "REENERGISA II ALSOL 06/05/2022 2.865 10.159"
+    },
+    {
+     "doc": "DFP ENGI11 2025",
+     "page": 141,
+     "quote": "AGRIC EBG 04/08/2023 5.887 5.887"
+    },
+    {
+     "doc": "DFP ENGI11 2025",
+     "page": 141,
+     "quote": "CLARKE ESA 22/03/2024 18.090 18.090"
+    },
+    {
+     "doc": "DFP ENGI11 2025",
+     "page": 141,
+     "quote": "EDGNE EDISGÁS 31/12/2024 185.498 189.863"
+    }
+   ]
+  },
+  "confidence": "low",
+  "note": "Not used. The premiums sit inside concession rights. No goodwill line: it sits inside 'Direito de concessao'. Sum of the 'Outras aquisicoes - agios' rows; Grupo Rede and ESE/EPB concession rights excluded (amortised). 2025 sum plus Sobradinho 7,022 is within 8 of the unamortised remainder of that line (331,014 - 77,663). 2023 adds AGRIC 5,887 from its acquisition table. 2024 uses restated figures from the 2025 filing."
+ },
+ "EQTL3": {
+  "values": {
+   "2023": 0,
+   "2024": 0,
+   "2025": 0
+  },
+  "citations": {
+   "2023": {
+    "doc": "DFP EQTL3 2024",
+    "page": 153,
+    "quote": "Total 55.193.112 (20.260.451) (3.484.707) 31.447.954"
+   },
+   "2024": {
+    "doc": "DFP EQTL3 2024",
+    "page": 152,
+    "quote": "Total 58.602.547 (22.682.696) (3.546.170) 32.373.681"
+   },
+   "2025": {
+    "doc": "DFP EQTL3 2025",
+    "page": 124,
+    "quote": "Total 63.772.976 (28.256.389) (3.786.596) 31.729.991"
+   }
+  },
+  "confidence": "high",
+  "note": "Intangible note shows no goodwill; acquisition premiums were allocated to concession/authorisation rights (PPA)."
+ },
+ "FLRY3": {
+  "values": {
+   "2023": 4223505000,
+   "2024": 4268342000,
+   "2025": 4443325000
+  },
+  "citations": {
+   "2023": {
+    "doc": "DFP FLRY3 2024",
+    "page": 106,
+    "quote": "Ágio rentabilidade futura - 4.313.555 (45.213) 4.268.342 4.223.505"
+   },
+   "2024": {
+    "doc": "DFP FLRY3 2025",
+    "page": 101,
+    "quote": "Ágio rentabilidade futura - 4.487.738 (44.413) 4.443.325 4.268.342"
+   },
+   "2025": {
+    "doc": "DFP FLRY3 2025",
+    "page": 101,
+    "quote": "Ágio rentabilidade futura - 4.487.738 (44.413) 4.443.325 4.268.342"
+   }
+  },
+  "confidence": "high",
+  "note": "Consolidated goodwill, net column of intangible note (R$ thousand). Roll-forward agrees."
+ },
+ "HAPV3": {
+  "values": {
+   "2023": 45219461000,
+   "2024": 45219400000,
+   "2025": 45161925000
+  },
+  "citations": {
+   "2023": {
+    "doc": "DFP HAPV3 2024",
+    "page": 101,
+    "quote": "Ágio - 45.219.400 - 45.219.400 45.219.461"
+   },
+   "2024": {
+    "doc": "DFP HAPV3 2025",
+    "page": 102,
+    "quote": "Ágio - 45.161.925 - 45.161.925 45.219.400"
+   },
+   "2025": {
+    "doc": "DFP HAPV3 2025",
+    "page": 102,
+    "quote": "Ágio - 45.161.925 - 45.161.925 45.219.400"
+   }
+  },
+  "confidence": "high",
+  "note": "Consolidated 'Agio' line of intangible note (R$ thousand). Roll-forward agrees."
+ },
+ "HYPE3": {
+  "values": {
+   "2023": 7339098000,
+   "2024": 7340333000,
+   "2025": 7340333000
+  },
+  "citations": {
+   "2023": {
+    "doc": "DFP HYPE3 2024",
+    "page": 80,
+    "quote": "Ágios 7.365.813 - (26.715) - - 7.339.098"
+   },
+   "2024": {
+    "doc": "DFP HYPE3 2025",
+    "page": 78,
+    "quote": "Ágios 7.340.333 - - - - 7.340.333"
+   },
+   "2025": {
+    "doc": "DFP HYPE3 2025",
+    "page": 78,
+    "quote": "Ágios 7.340.333 - - - - 7.340.333"
+   }
+  },
+  "confidence": "high",
+  "note": "Consolidated 'Agios' row of intangible roll-forward (R$ thousand)."
+ },
+ "MBRF3": {
+  "values": {
+   "2023": 1122704000,
+   "2024": 1404184000,
+   "2025": 2036597000
+  },
+  "citations": {
+   "2023": {
+    "doc": "DFP MBRF3 2024",
+    "page": 114,
+    "quote": "Ágio - - 1.404.184 1.122.704"
+   },
+   "2024": {
+    "doc": "DFP MBRF3 2025",
+    "page": 116,
+    "quote": "Goodwill - - 2.036.597 1.404.184"
+   },
+   "2025": {
+    "doc": "DFP MBRF3 2025",
+    "page": 116,
+    "quote": "Goodwill - - 2.036.597 1.404.184"
+   }
+  },
+  "confidence": "high",
+  "note": "Consolidated goodwill in intangible note 18 (R$ thousand). 2023 as presented in the 2024 filing."
+ },
+ "MGLU3": {
+  "values": {
+   "2023": 2251014000,
+   "2024": 2241517000,
+   "2025": 2237972000
+  },
+  "citations": {
+   "2023": {
+    "doc": "DFP MGLU3 2024",
+    "page": 49,
+    "quote": "Ágio 2.251.090 (76) - - - 2.251.014"
+   },
+   "2024": {
+    "doc": "DFP MGLU3 2025",
+    "page": 49,
+    "quote": "Ágio 2.251.014 - (8.522) (975) - 2.241.517"
+   },
+   "2025": {
+    "doc": "DFP MGLU3 2025",
+    "page": 49,
+    "quote": "Ágio 2.241.517 - - (3.545) - 2.237.972"
+   }
+  },
+  "confidence": "high",
+  "note": "Notes come from the PDF embedded in the filing XML. Pages refer to that PDF."
+ },
+ "MOTV3": {
+  "values": {
+   "2023": 0,
+   "2024": 0,
+   "2025": 0
+  },
+  "citations": {
+   "2023": {
+    "doc": "DFP MOTV3 2025",
+    "page": 80,
+    "quote": " Direito de concessão gerado na aquisição de negócios e ágios"
+   },
+   "2024": {
+    "doc": "DFP MOTV3 2025",
+    "page": 80,
+    "quote": " Direito de concessão gerado na aquisição de negócios e ágios"
+   },
+   "2025": {
+    "doc": "DFP MOTV3 2025",
+    "page": 80,
+    "quote": " Direito de concessão gerado na aquisição de negócios e ágios"
+   }
+  },
+  "confidence": "medium",
+  "note": "No goodwill line in consolidated intangibles. Acquisition premium is booked as concession right and amortized, so excluded. 'Agio em transacao de capital' is equity."
+ },
+ "NATU3": {
+  "values": {
+   "2023": 52049000,
+   "2024": 52049000,
+   "2025": 8412584000
+  },
+  "citations": {
+   "2023": {
+    "doc": "DFP NATU3 2024",
+    "page": 96,
+    "quote": "Goodwill aquisição de lojas Singu 52.049 - - - - - 52.049"
+   },
+   "2024": {
+    "doc": "DFP NATU3 2025",
+    "page": 94,
+    "quote": "Goodwill Singu - 52.049 - - - - - 52.049"
+   },
+   "2025": [
+    {
+     "doc": "DFP NATU3 2025",
+     "page": 94,
+     "quote": "Goodwill Singu - 52.049 - - - - - 52.049"
+    },
+    {
+     "doc": "DFP NATU3 2025",
+     "page": 94,
+     "quote": "Goodwill Avon Brasil e Latam - - - - - 8.181.435 179.100 8.360.535"
+    }
+   ]
+  },
+  "confidence": "high",
+  "note": "Natura Cosmeticos consolidated (R$ thousand). 2025 jumps after Natura &Co Holding incorporation; ties to impairment note (8,412,584). 2023-2024 exclude the former holding's goodwill."
+ },
+ "PRIO3": {
+  "values": {
+   "2023": 1338789000,
+   "2024": 1712388000,
+   "2025": 1521607000
+  },
+  "citations": {
+   "2023": {
+    "doc": "DFP PRIO3 2025",
+    "page": 72,
+    "quote": "Ágio na aquisição do controle da Forte 1.338.789 - - - 373.599 1.712.388"
+   },
+   "2024": {
+    "doc": "DFP PRIO3 2025",
+    "page": 71,
+    "quote": "Ágio na aquisição do controle da Forte (ii) 1.461.626 - 59.981 1.521.607 1.712.388"
+   },
+   "2025": {
+    "doc": "DFP PRIO3 2025",
+    "page": 71,
+    "quote": "Ágio na aquisição do controle da Forte (ii) 1.461.626 - 59.981 1.521.607 1.712.388"
+   }
+  },
+  "confidence": "high",
+  "note": "Forte acquisition goodwill (R$ thousand), moves with FX. 2023 is the 01/01/2024 opening balance from the 2025 filing; the 2024 filing text lacks this note."
+ },
+ "RADL3": {
+  "values": {
+   "2023": 1056628000,
+   "2024": 1056628000,
+   "2025": 1048206000
+  },
+  "citations": {
+   "2023": {
+    "doc": "DFP RADL3 2024",
+    "page": 87,
+    "quote": "Ágio nas aquisições das investidas (i) 1.059.015 (2.387) 1.056.628 1.059.015 (2.387) 1.056.628"
+   },
+   "2024": {
+    "doc": "DFP RADL3 2025",
+    "page": 88,
+    "quote": "Ágio nas aquisições das investidas (i) 1.050.593 (2.387) 1.048.206 1.059.015 (2.387) 1.056.628"
+   },
+   "2025": {
+    "doc": "DFP RADL3 2025",
+    "page": 88,
+    "quote": "Ágio nas aquisições das investidas (i) 1.050.593 (2.387) 1.048.206 1.059.015 (2.387) 1.056.628"
+   }
+  },
+  "confidence": "high",
+  "note": "BRL thousands. Consolidated 'Agio nas aquisicoes das investidas' net of 2,387 amortization; includes Vison and Raia (note 12.3 company list sums to 1,048,208, rounding). 2025 change is 8,422 transferred to software. 2023 equals the Dec/23 column of the 2024 filing."
+ },
+ "RAIL3": {
+  "values": {
+   "2023": 37529000,
+   "2024": 37529000,
+   "2025": 37529000
+  },
+  "citations": {
+   "2023": {
+    "doc": "DFP RAIL3 2024",
+    "page": 105,
+    "quote": "Saldo em 01 de janeiro de 2024 37.529 6.512.603 47.610 66.401 6.664.143 235.697"
+   },
+   "2024": {
+    "doc": "DFP RAIL3 2025",
+    "page": 111,
+    "quote": "Saldo em 01 de janeiro de 2025 37.529 6.392.578 44.375 71.408 6.545.890 194.209"
+   },
+   "2025": {
+    "doc": "DFP RAIL3 2025",
+    "page": 111,
+    "quote": "Saldo em 31 de dezembro de 2025 37.529 6.272.553 44.375 67.224 6.421.681 156.375"
+   }
+  },
+  "confidence": "high",
+  "note": "BRL thousands. Logispot goodwill, consolidated only, no amortization or impairment. 01/01/2024 balance is the 31/12/2023 balance."
+ },
+ "RDOR3": {
+  "values": {
+   "2023": 12941214000,
+   "2024": 12841835000,
+   "2025": 12538398000
+  },
+  "citations": {
+   "2023": [
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 123,
+     "quote": "Aquisição do Copa D’Or 80.058 80.058 80.058 80.058 80.058 80.058"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 123,
+     "quote": "Aquisição do HMSL 668.339 668.339 668.339 668.339 668.339 668.339"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 123,
+     "quote": "Aquisição do Hospital Brasil 121.398 121.398 121.398 121.398 121.398 121.398"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 123,
+     "quote": "Aquisição Hospital Prontolinda 30.595 30.595 30.595 30.595 30.595 30.595"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 123,
+     "quote": "Aquisição Vivalle 38.692 38.692 38.692 38.692 38.692 38.692"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 123,
+     "quote": "Aquisição São Marcos - - - 10.807 10.807 10.807"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 123,
+     "quote": "Aquisição Santa Luzia 199.333 199.333 199.333 199.333 199.333 199.333"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 123,
+     "quote": "Aquisição Sinisgalli 156.646 156.646 156.646 156.646 156.646 156.646"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 123,
+     "quote": "Aquisição Hospital Esperança - - - 108.408 108.408 108.408"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 123,
+     "quote": "Aquisição Norte D’Or - - - 28.450 28.450 28.450"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 123,
+     "quote": "Aquisição IFOR 85.724 85.724 85.724 85.724 85.724 85.724"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 123,
+     "quote": "Aquisição Sino Brasileiro 241.947 241.947 241.947 241.947 241.947 241.947"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 123,
+     "quote": "Aquisição Villa-Lobos 136.074 136.074 136.074 136.074 136.074 136.074"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 123,
+     "quote": "Aquisição Bartira 105.584 105.584 105.584 105.584 105.584 105.584"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 123,
+     "quote": "Aquisição Onco ABC/Cardeal/JLD - - - 55.414 55.414 52.174"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 123,
+     "quote": "Aquisição Oncoholding - - - 159.445 159.445 159.445"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 123,
+     "quote": "Aquisição Hospital Fluminense - - - 10.658 10.658 10.658"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 123,
+     "quote": "Aquisição Hospital Santa Helena 125.802 125.802 125.802 125.802 125.802 125.802"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 123,
+     "quote": "Aquisição Acreditar - - - 155.720 155.720 155.720"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 123,
+     "quote": "Aquisição Memorial São Jose 112.528 112.528 112.528 112.528 112.528 112.528"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 123,
+     "quote": "Aquisição Alpha-Med - - - 43.815 43.815 43.815"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 123,
+     "quote": "Aquisição CEHON - - - 68.757 68.757 68.757"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 123,
+     "quote": "Aquisição Maximagem 46.742 46.742 46.742 46.742 46.742 46.742"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 123,
+     "quote": "Aquisição Ribeirão Pires 129.739 129.739 129.739 129.739 129.739 129.739"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 123,
+     "quote": "Aquisição NEOH - - - 33.422 33.422 33.422"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 123,
+     "quote": "Aquisição JTO (b) - - - - 12.567 12.567"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 123,
+     "quote": "Aquisição Salus - - - 8.956 8.956 8.956"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 123,
+     "quote": "Aquisição Prontimagem - - - 6.220 6.220 6.220"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 123,
+     "quote": "Aquisição Sator - - - 163.089 163.089 163.089"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 123,
+     "quote": "Aquisição Hospital São Rafael - - - 509.363 509.363 509.363"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 123,
+     "quote": "Aquisição Laboratório Richet - - - 184.232 184.232 184.232"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 123,
+     "quote": "Aquisição UDI - - - 335.883 335.883 335.883"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 123,
+     "quote": "Aquisição Samer - - - 70.939 70.939 70.939"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 123,
+     "quote": "Aquisição do Hospital Rio Mar - - - 94.833 94.833 94.833"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 123,
+     "quote": "Aquisição do Hospital São Lucas - - - 223.079 223.079 223.079"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 123,
+     "quote": "Aquisição do Hospital Aviccena 60.476 60.476 - 60.476 60.476 60.476"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 123,
+     "quote": "Aquisição Perinatal 655.580 655.580 - 655.580 655.580 655.580"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 123,
+     "quote": "Aquisição Reseda (b) - - - - 54.198 54.198"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 123,
+     "quote": "Aquisição do Hospital Santa Cruz - - - 299.583 299.583 299.583"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 123,
+     "quote": "Aquisição Aliança - - - 925.555 925.555 925.555"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 123,
+     "quote": "Aquisição Salute - - - 15.475 15.475 15.475"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 123,
+     "quote": "Aquisição São Carlos - - - 160.139 160.139 160.139"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 123,
+     "quote": "Aquisição Clínica São Lucas - - - 45.673 45.673 45.673"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 123,
+     "quote": "Aquisição Clivalle - - - 40.786 40.786 40.786"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 123,
+     "quote": "Aquisição HCP/Cárdio Pulmonar - - - 146.894 146.894 146.894"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 123,
+     "quote": "Aquisição Saúde Corp (b) - - - - 11.555 11.555"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 123,
+     "quote": "Aquisição Guaianases - - - 115.751 115.751 115.751"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 123,
+     "quote": "Aquisição Antônio Afonso - - - 16.782 16.782 16.782"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 124,
+     "quote": "Aquisição Balbino - - - 77.500 77.500 77.500"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 124,
+     "quote": "Aquisição América - - - 456.511 456.511 456.511"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 124,
+     "quote": "Aquisição Serra Mayor - - - 68.981 68.981 68.981"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 124,
+     "quote": "Aquisição Biocor - - - 620.347 620.347 620.347"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 124,
+     "quote": "Aquisição Proncor - - - 202.929 202.929 202.929"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 124,
+     "quote": "Aquisição Santa Emilia - - - 121.991 121.991 121.991"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 124,
+     "quote": "Aquisição Hospital Nossa Senhora das Neves - - - 326.634 326.634 326.634"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 124,
+     "quote": "Aquisição HNSN Empreendimentos - - - 34.790 34.790 34.790"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 124,
+     "quote": "Aquisição Orthoservice - - - 33.705 33.705 33.705"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 124,
+     "quote": "Aquisição HNA Emp. E Participações - - - 12.401 12.401 12.401"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 124,
+     "quote": "Aquisição Hospital Novo Atibaia - - - 173.020 173.020 173.020"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 124,
+     "quote": "Aquisição Hospital Arthur Ramos - - - 272.686 272.686 272.686"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 124,
+     "quote": "Aquisição Hospital Santa Isabel - - - 243.287 243.287 243.287"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 124,
+     "quote": "Aquisição Hospital Aeroporto - - - 171.511 171.511 171.511"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 124,
+     "quote": "Aquisição Paraná Clínicas - - - 284.701 284.701 284.701"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 124,
+     "quote": "Aquisição Sompo Saúde - - - 199.384 199.384 192.430"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 124,
+     "quote": "Aquisição Prodent - - - 106.681 106.681 106.681"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 124,
+     "quote": "Aquisição SASA 1.820.625 1.820.625 1.820.625 1.820.625 1.820.625 1.820.625"
+    },
+    {
+     "doc": "DFP RDOR3 2024",
+     "page": 124,
+     "quote": "Outros ágios 48.650 48.650 48.650 580.766 601.825 600.899"
+    }
+   ],
+   "2024": [
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição do Copa D’Or 80.058 80.058 80.058 80.058 80.058 80.058"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição do HMSL 668.339 668.339 668.339 668.339 668.339 668.339"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição do Hospital Brasil 121.398 121.398 121.398 121.398 121.398 121.398"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Hospital Prontolinda 30.595 30.595 30.595 30.595 30.595 30.595"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Vivalle 38.692 38.692 38.692 38.692 38.692 38.692"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição São Marcos - - - 10.807 10.807 10.807"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Santa Luzia 199.333 199.333 199.333 199.333 199.333 199.333"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Sinisgalli 156.646 156.646 156.646 156.646 156.646 156.646"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Hospital Esperança - - - 108.408 108.408 108.408"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Norte D’Or - - - 28.450 28.450 28.450"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição IFOR 85.724 85.724 85.724 85.724 85.724 85.724"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Sino Brasileiro 241.947 241.947 241.947 241.947 241.947 241.947"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Villa-Lobos 136.074 136.074 136.074 136.074 136.074 136.074"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Bartira 105.584 105.584 105.584 105.584 105.584 105.584"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Onco ABC/Cardeal/JLD - - - 55.414 55.414 55.414"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Oncoholding - - - 159.445 159.445 159.445"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Hospital Fluminense - - - 10.658 10.658 10.658"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Hospital Santa Helena 125.802 125.802 125.802 125.802 125.802 125.802"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Acreditar - - - 155.720 155.720 155.720"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Memorial São Jose 112.528 112.528 112.528 112.528 112.528 112.528"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Alpha-Med - - - 43.815 43.815 43.815"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição CEHON - - - 68.757 68.757 68.757"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Maximagem 46.742 46.742 46.742 46.742 46.742 46.742"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Ribeirão Pires 129.739 129.739 129.739 129.739 129.739 129.739"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição NEOH - - - 33.422 33.422 33.422"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Salus - - - 8.956 8.956 8.956"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Prontimagem - - - 6.220 6.220 6.220"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Sator - - - 163.089 163.089 163.089"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Hospital São Rafael - - - 509.363 509.363 509.363"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Laboratório Richet - - - 184.232 184.232 184.232"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição UDI - - - 335.883 335.883 335.883"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Samer - - - 70.939 70.939 70.939"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição do Hospital Rio Mar - - - 94.833 94.833 94.833"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição do Hospital São Lucas - - - 223.079 223.079 223.079"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição do Hospital Aviccena 60.476 60.476 60.476 60.476 60.476 60.476"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Perinatal 655.580 655.580 655.580 655.580 655.580 655.580"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição do Hospital Santa Cruz - - - 299.583 299.583 299.583"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Aliança - - - 925.555 925.555 925.555"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Salute - - - 15.475 15.475 15.475"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição São Carlos - - - 160.139 160.139 160.139"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Clínica São Lucas - - - 45.673 45.673 45.673"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Clivalle - - - 40.786 40.786 40.786"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição HCP/Cárdio Pulmonar - - - 146.894 146.894 146.894"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Guaianases - - - 115.751 115.751 115.751"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Antônio Afonso - - - 16.782 16.782 16.782"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 129,
+     "quote": "Aquisição Balbino - - - 77.500 77.500 77.500"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 129,
+     "quote": "Aquisição América - - - 456.511 456.511 456.511"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 129,
+     "quote": "Aquisição Serra Mayor - - - 68.981 68.981 68.981"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 129,
+     "quote": "Aquisição Biocor - - - 620.347 620.347 620.347"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 129,
+     "quote": "Aquisição Proncor - - - 202.929 202.929 202.929"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 129,
+     "quote": "Aquisição Santa Emilia - - - 121.991 121.991 121.991"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 129,
+     "quote": "Neves - - - 326.634 326.634 326.634"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 129,
+     "quote": "Aquisição HNSN Empreendimentos - - - 34.790 34.790 34.790"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 129,
+     "quote": "Aquisição Orthoservice - - - 33.705 33.705 33.705"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 129,
+     "quote": "Aquisição HNA Emp. E Participações - - - 12.401 12.401 12.401"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 129,
+     "quote": "Aquisição Hospital Novo Atibaia - - - 173.020 173.020 173.019"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 129,
+     "quote": "Aquisição Hospital Arthur Ramos - - - 272.686 272.686 272.686"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 129,
+     "quote": "Aquisição Hospital Santa Isabel - - - 243.287 243.287 243.287"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 129,
+     "quote": "Aquisição Hospital Aeroporto - - - 171.511 171.511 171.511"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 129,
+     "quote": "Aquisição Paraná Clínicas - - - 284.701 284.701 284.701"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 129,
+     "quote": "Aquisição Sompo Saúde - - - 199.384 199.384 199.384"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 129,
+     "quote": "Aquisição Prodent - - - 106.681 106.681 106.681"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 129,
+     "quote": "Aquisição SASA 1.820.625 1.820.625 1.820.625 1.820.625 1.820.625 1.820.625"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 129,
+     "quote": "Outros ágios (b) 48.650 48.650 48.650 277.329 580.766 601.826"
+    }
+   ],
+   "2025": [
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição do Copa D’Or 80.058 80.058 80.058 80.058 80.058 80.058"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição do HMSL 668.339 668.339 668.339 668.339 668.339 668.339"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição do Hospital Brasil 121.398 121.398 121.398 121.398 121.398 121.398"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Hospital Prontolinda 30.595 30.595 30.595 30.595 30.595 30.595"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Vivalle 38.692 38.692 38.692 38.692 38.692 38.692"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição São Marcos - - - 10.807 10.807 10.807"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Santa Luzia 199.333 199.333 199.333 199.333 199.333 199.333"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Sinisgalli 156.646 156.646 156.646 156.646 156.646 156.646"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Hospital Esperança - - - 108.408 108.408 108.408"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Norte D’Or - - - 28.450 28.450 28.450"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição IFOR 85.724 85.724 85.724 85.724 85.724 85.724"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Sino Brasileiro 241.947 241.947 241.947 241.947 241.947 241.947"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Villa-Lobos 136.074 136.074 136.074 136.074 136.074 136.074"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Bartira 105.584 105.584 105.584 105.584 105.584 105.584"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Onco ABC/Cardeal/JLD - - - 55.414 55.414 55.414"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Oncoholding - - - 159.445 159.445 159.445"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Hospital Fluminense - - - 10.658 10.658 10.658"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Hospital Santa Helena 125.802 125.802 125.802 125.802 125.802 125.802"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Acreditar - - - 155.720 155.720 155.720"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Memorial São Jose 112.528 112.528 112.528 112.528 112.528 112.528"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Alpha-Med - - - 43.815 43.815 43.815"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição CEHON - - - 68.757 68.757 68.757"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Maximagem 46.742 46.742 46.742 46.742 46.742 46.742"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Ribeirão Pires 129.739 129.739 129.739 129.739 129.739 129.739"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição NEOH - - - 33.422 33.422 33.422"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Salus - - - 8.956 8.956 8.956"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Prontimagem - - - 6.220 6.220 6.220"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Sator - - - 163.089 163.089 163.089"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Hospital São Rafael - - - 509.363 509.363 509.363"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Laboratório Richet - - - 184.232 184.232 184.232"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição UDI - - - 335.883 335.883 335.883"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Samer - - - 70.939 70.939 70.939"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição do Hospital Rio Mar - - - 94.833 94.833 94.833"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição do Hospital São Lucas - - - 223.079 223.079 223.079"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição do Hospital Aviccena 60.476 60.476 60.476 60.476 60.476 60.476"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Perinatal 655.580 655.580 655.580 655.580 655.580 655.580"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição do Hospital Santa Cruz - - - 299.583 299.583 299.583"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Aliança - - - 925.555 925.555 925.555"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Salute - - - 15.475 15.475 15.475"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição São Carlos - - - 160.139 160.139 160.139"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Clínica São Lucas - - - 45.673 45.673 45.673"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Clivalle - - - 40.786 40.786 40.786"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição HCP/Cárdio Pulmonar - - - 146.894 146.894 146.894"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Guaianases - - - 115.751 115.751 115.751"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 128,
+     "quote": "Aquisição Antônio Afonso - - - 16.782 16.782 16.782"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 129,
+     "quote": "Aquisição Balbino - - - 77.500 77.500 77.500"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 129,
+     "quote": "Aquisição América - - - 456.511 456.511 456.511"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 129,
+     "quote": "Aquisição Serra Mayor - - - 68.981 68.981 68.981"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 129,
+     "quote": "Aquisição Biocor - - - 620.347 620.347 620.347"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 129,
+     "quote": "Aquisição Proncor - - - 202.929 202.929 202.929"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 129,
+     "quote": "Aquisição Santa Emilia - - - 121.991 121.991 121.991"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 129,
+     "quote": "Neves - - - 326.634 326.634 326.634"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 129,
+     "quote": "Aquisição HNSN Empreendimentos - - - 34.790 34.790 34.790"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 129,
+     "quote": "Aquisição Orthoservice - - - 33.705 33.705 33.705"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 129,
+     "quote": "Aquisição HNA Emp. E Participações - - - 12.401 12.401 12.401"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 129,
+     "quote": "Aquisição Hospital Novo Atibaia - - - 173.020 173.020 173.019"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 129,
+     "quote": "Aquisição Hospital Arthur Ramos - - - 272.686 272.686 272.686"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 129,
+     "quote": "Aquisição Hospital Santa Isabel - - - 243.287 243.287 243.287"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 129,
+     "quote": "Aquisição Hospital Aeroporto - - - 171.511 171.511 171.511"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 129,
+     "quote": "Aquisição Paraná Clínicas - - - 284.701 284.701 284.701"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 129,
+     "quote": "Aquisição Sompo Saúde - - - 199.384 199.384 199.384"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 129,
+     "quote": "Aquisição Prodent - - - 106.681 106.681 106.681"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 129,
+     "quote": "Aquisição SASA 1.820.625 1.820.625 1.820.625 1.820.625 1.820.625 1.820.625"
+    },
+    {
+     "doc": "DFP RDOR3 2025",
+     "page": 129,
+     "quote": "Outros ágios (b) 48.650 48.650 48.650 277.329 580.766 601.826"
+    }
+   ]
+  },
+  "confidence": "high",
+  "note": "BRL thousands. Sum of consolidated goodwill rows in note 10 (acquisitions plus 'Outros agios'); no printed goodwill total. Goodwill rows plus the other intangible rows reconcile exactly to the printed total for all three years. SASA brand, other brands, software, contracts and customer lists excluded."
+ },
+ "SBSP3": {
+  "values": {
+   "2023": 0,
+   "2024": 0,
+   "2025": 0
+  },
+  "citations": {
+   "2023": {
+    "doc": "DFP SBSP3 2024",
+    "page": 15,
+    "quote": "1.02.04 Intangível 44.771.124 44.012.858"
+   },
+   "2024": {
+    "doc": "DFP SBSP3 2025",
+    "page": 18,
+    "quote": "1.02.04 Intangível 50.492.473 44.771.124 0"
+   },
+   "2025": {
+    "doc": "DFP SBSP3 2025",
+    "page": 18,
+    "quote": "1.02.04 Intangível 50.492.473 44.771.124 0"
+   }
+  },
+  "confidence": "high",
+  "note": "No goodwill in consolidated intangibles: only concession contracts, commitments, software and right of use. EMAE control obtained January 2026, after year end."
+ },
+ "UGPA3": {
+  "values": {
+   "2023": 943125000,
+   "2024": 982359000,
+   "2025": 1367446000
+  },
+  "citations": {
+   "2023": {
+    "doc": "DFP UGPA3 2024",
+    "page": 94,
+    "quote": "982.359 943.125"
+   },
+   "2024": {
+    "doc": "DFP UGPA3 2025",
+    "page": 99,
+    "quote": "1.367.446 982.359"
+   },
+   "2025": {
+    "doc": "DFP UGPA3 2025",
+    "page": 99,
+    "quote": "1.367.446 982.359"
+   }
+  },
+  "confidence": "high",
+  "note": "BRL thousands. Note 14 goodwill total, matches intangible roll-forward. 2025 net of 51,100 Stella impairment. Equity-method goodwill excluded."
+ },
+ "VALE3": {
+  "values": {
+   "2023": 15799000000,
+   "2024": 18811000000,
+   "2025": 7136000000
+  },
+  "citations": {
+   "2023": {
+    "doc": "DFP VALE3 2024",
+    "page": 131,
+    "quote": "Saldo em 31 de dezembro de 2023 15.799 37.226 502 2.782 56.309"
+   },
+   "2024": {
+    "doc": "DFP VALE3 2025",
+    "page": 83,
+    "quote": "Saldo em 31 de dezembro de 2024 18.811 42.991 519 2.784 – 65.105"
+   },
+   "2025": {
+    "doc": "DFP VALE3 2025",
+    "page": 83,
+    "quote": "Saldo em 31 de dezembro de 2025 7.136 39.016 443 7 2.659 49.261"
+   }
+  },
+  "confidence": "high",
+  "note": "BRL millions. Note 15 goodwill column. 2025 reflects full write-off of Canada nickel goodwill and Alianca goodwill moved to held for sale."
+ },
+ "VBBR3": {
+  "values": {
+   "2023": 0,
+   "2024": 132000000,
+   "2025": 1931000000
+  },
+  "citations": {
+   "2023": {
+    "doc": "DFP VBBR3 2024",
+    "page": 72,
+    "quote": "Saldo em 31 de dezembro de 2023 437 79 35 1.110 - 1.661"
+   },
+   "2024": {
+    "doc": "DFP VBBR3 2025",
+    "page": 79,
+    "quote": "Em 31 de dezembro de 2024 426 73 - 1 815 132 1.447"
+   },
+   "2025": {
+    "doc": "DFP VBBR3 2025",
+    "page": 79,
+    "quote": "Em 31 de dezembro de 2025 402 70 765 30 1.058 1.931 4.256"
+   }
+  },
+  "confidence": "high",
+  "note": "BRL millions. Note 14 consolidated goodwill column; dash at 31/12/2023. 2024 is preliminary goodwill as reported, reallocated in 2025. 2025 net of 998 Comerc impairment."
+ },
+ "VIVT3": {
+  "values": {
+   "2023": 26390696000,
+   "2024": 26565135000,
+   "2025": 27236854000
+  },
+  "citations": {
+   "2023": {
+    "doc": "DFP VIVT3 2024",
+    "page": 83,
+    "quote": "Saldo em 31 de dezembro de 2023 26.390.696 14.887.059 6.056.999 571.902 205.800 48.021 802.498 48.962.975"
+   },
+   "2024": {
+    "doc": "DFP VIVT3 2025",
+    "page": 87,
+    "quote": "Saldo em 31 de dezembro de 2024 26.565.135 13.595.254 6.586.840 496.172 122.126 68.305 827.815 48.261.647"
+   },
+   "2025": {
+    "doc": "DFP VIVT3 2025",
+    "page": 87,
+    "quote": "Saldo em 31 de dezembro de 2025 27.236.854 12.276.978 7.101.162 414.108 71.960 75.776 791.620 47.968.458"
+   }
+  },
+  "confidence": "high",
+  "note": "BRL thousands. Consolidated goodwill column of note 14.c."
+ }
+}

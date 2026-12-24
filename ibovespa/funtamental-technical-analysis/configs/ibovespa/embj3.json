@@ -1,0 +1,10 @@
+{
+  "ticker": "EMBJ3",
+  "name": "EMBRAER",
+  "type": "ON EJ NM",
+  "weight_pct": 3.459,
+  "theoretical_qty": 711833141,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

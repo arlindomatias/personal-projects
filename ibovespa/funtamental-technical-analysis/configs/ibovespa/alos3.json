@@ -1,0 +1,10 @@
+{
+  "ticker": "ALOS3",
+  "name": "ALLOS",
+  "type": "ON ED NM",
+  "weight_pct": 0.562,
+  "theoretical_qty": 478975645,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

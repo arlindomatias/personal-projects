@@ -1,0 +1,10 @@
+{
+  "ticker": "CXSE3",
+  "name": "CAIXA SEGURI",
+  "type": "ON NM",
+  "weight_pct": 0.486,
+  "theoretical_qty": 600000000,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

@@ -1,0 +1,10 @@
+{
+  "ticker": "MBRF3",
+  "name": "MARFRIG",
+  "type": "ON NM",
+  "weight_pct": 0.581,
+  "theoretical_qty": 735470942,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

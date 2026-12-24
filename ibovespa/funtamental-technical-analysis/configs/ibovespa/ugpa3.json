@@ -1,0 +1,10 @@
+{
+  "ticker": "UGPA3",
+  "name": "ULTRAPAR",
+  "type": "ON NM",
+  "weight_pct": 1.5,
+  "theoretical_qty": 1067930953,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

@@ -1,0 +1,10 @@
+{
+  "ticker": "BBAS3",
+  "name": "BRASIL",
+  "type": "ON NM",
+  "weight_pct": 1.794,
+  "theoretical_qty": 2842760965,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

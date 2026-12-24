@@ -1,0 +1,10 @@
+{
+  "ticker": "DIRR3",
+  "name": "DIRECIONAL",
+  "type": "ON NM",
+  "weight_pct": 0.131,
+  "theoretical_qty": 326739860,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

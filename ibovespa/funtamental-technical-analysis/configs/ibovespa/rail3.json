@@ -1,0 +1,10 @@
+{
+  "ticker": "RAIL3",
+  "name": "RUMO S.A.",
+  "type": "ON NM",
+  "weight_pct": 0.96,
+  "theoretical_qty": 1406822230,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

@@ -1,0 +1,10 @@
+{
+  "ticker": "TAEE11",
+  "name": "TAESA",
+  "type": "UNT N2",
+  "weight_pct": 0.37,
+  "theoretical_qty": 218568234,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

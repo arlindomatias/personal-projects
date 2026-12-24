@@ -1,0 +1,10 @@
+{
+  "ticker": "ENEV3",
+  "name": "ENEVA",
+  "type": "ON NM",
+  "weight_pct": 2.26,
+  "theoretical_qty": 1916508073,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

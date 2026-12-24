@@ -1,0 +1,10 @@
+{
+  "ticker": "WEGE3",
+  "name": "WEG",
+  "type": "ON EJ NM",
+  "weight_pct": 2.983,
+  "theoretical_qty": 1460506056,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

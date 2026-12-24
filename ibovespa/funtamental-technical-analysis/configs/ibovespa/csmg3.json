@@ -1,0 +1,10 @@
+{
+  "ticker": "CSMG3",
+  "name": "COPASA",
+  "type": "ON EJ NM",
+  "weight_pct": 0.995,
+  "theoretical_qty": 379172627,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

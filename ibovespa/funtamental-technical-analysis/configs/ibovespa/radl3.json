@@ -1,0 +1,10 @@
+{
+  "ticker": "RADL3",
+  "name": "RAIADROGASIL",
+  "type": "ON NM",
+  "weight_pct": 0.928,
+  "theoretical_qty": 1312816783,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

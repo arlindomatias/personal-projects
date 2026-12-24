@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 from dataclasses import asdict
 from pathlib import Path
 from typing import Any
@@ -23,15 +24,23 @@ from engine.bank_valuation import (
     sensitivity_ke_vs_roe,
 )
 from engine.dcf import run_dcf
-from engine.guardrails import evaluate_valuation_guardrails
+from engine.guardrails import ValuationAlert, evaluate_valuation_guardrails
+from engine.holding import (
+    closing_prices,
+    evaluate_holding_guardrails,
+    run_sum_of_parts,
+    sensitivity_listed_price,
+)
+from engine.technical import compute_technical_snapshot
 from engine.sensitivity import compute_implied_ev_ebitda, sensitivity_wacc_vs_g
 from llm.memo import build_memo_prompt
 from llm.verify_citations import verify_citations
 from schemas.filing_extraction import FilingExtractionPayload
-from tests.test_reconcile_cvm import reconcile_extraction_with_cvm
+from engine.reconcile import reconcile_extraction_with_cvm
 
 # Importa as funções de ingestão do módulo anterior (ou ajuste o path conforme seu pacote)
 from ingestion.filings import fetch_cvm_dfp_normalized, fetch_sec_companyfacts_normalized
+from ingestion.prices import load_adjusted_prices, price_files
 
 
 CURRENCY_SYMBOLS = {
@@ -118,6 +127,82 @@ def _sha256_payload(obj: Any) -> str:
     return hashlib.sha256(raw).hexdigest()[:16]
 
 
+def _sha256_files(paths: list[Path]) -> str:
+    digest = hashlib.sha256()
+    for path in paths:
+        digest.update(path.name.encode("utf-8"))
+        digest.update(path.read_bytes())
+    return digest.hexdigest()[:16]
+
+
+def _code_files() -> list[Path]:
+    root = Path(__file__).resolve().parent
+    packages = ("engine", "ingestion", "llm", "schemas")
+    return [root / "run_valuation.py"] + [f for p in packages for f in sorted((root / p).glob("*.py"))]
+
+
+def _nan_to_none(obj: Any) -> Any:
+    if isinstance(obj, dict):
+        return {k: _nan_to_none(v) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [_nan_to_none(v) for v in obj]
+    if isinstance(obj, float) and not math.isfinite(obj):
+        return None
+    return obj
+
+
+def _apply_reconciliation_blocks(guardrails: dict, report: dict) -> None:
+    """Registra bloqueios de citação e reconciliação como alertas visíveis no memo."""
+    if not report["has_blocking_errors"]:
+        return
+    alerts = [
+        ValuationAlert(
+            code="CITATION_REJECTED",
+            severity="error",
+            message=f"Citação rejeitada em {r['owner']}: {r['reason']}.",
+            suggested_check="Conferir doc_id, página e trecho literal no documento original.",
+        )
+        for r in report["citation_check"]["rejected_quotes"]
+    ] + [
+        ValuationAlert(
+            code=f"RECONCILIATION_{f['issue_type'].upper()}",
+            severity="error",
+            message=f["message"],
+            observed=f["llm_value_brl"],
+            threshold=f["cvm_value_brl"],
+            suggested_check="Conferir valor, sinal e unidade extraídos contra a CVM.",
+        )
+        for f in report["findings"]
+        if f["severity"] == "error"
+    ]
+    guardrails["alerts"].extend(asdict(a) for a in alerts)
+    guardrails["error_count"] += len(alerts)
+    guardrails["can_publish_memo"] = False
+    guardrails["requires_explicit_caveats"] = True
+
+
+def _flag_unreviewed_assumptions(guardrails: dict, config: dict) -> None:
+    if config.get("assumptions_reviewed", True):
+        return
+    guardrails["alerts"].append(asdict(ValuationAlert(
+        code="ASSUMPTIONS_NOT_REVIEWED",
+        severity="warning",
+        message="Premissas genéricas de template; o valor justo ainda não representa uma análise do ativo.",
+        suggested_check="Revisar assumptions e definir assumptions_reviewed como true.",
+    )))
+    guardrails["warning_count"] += 1
+    guardrails["requires_explicit_caveats"] = True
+
+
+def _build_technical(ticker: str, files: list[Path]) -> dict:
+    if not files:
+        return {"available": False, "reason": "Sem preços locais. Rode: python -m ingestion.prices"}
+    prices, events = load_adjusted_prices(ticker, files)
+    if prices.empty:
+        return {"available": False, "reason": f"{ticker} não encontrado nos preços da B3."}
+    return _nan_to_none(compute_technical_snapshot(prices, events))
+
+
 def _load_json(path: Path | None) -> dict:
     if path is None:
         return {}
@@ -126,6 +211,17 @@ def _load_json(path: Path | None) -> dict:
 
 
 def run_pipeline(config: dict) -> dict:
+    bt_cfg = config.get("backtest")
+    if bt_cfg and not bt_cfg.get("available_date"):
+        raise ValueError(
+            "backtest.available_date é obrigatório: use a data de entrega do DFP/10-K, não period_end."
+        )
+
+    for record in (bt_cfg or {}).get("universe_records", []):
+        missing = [k for k in ("ticker", "available_date", "eligible", "fair_value_per_share") if record.get(k) is None]
+        if missing:
+            raise ValueError(f"backtest.universe_records sem campos obrigatórios: {missing} em {record}")
+
     source = config["source"].upper()
     ticker = config["ticker"]
     entity_id = str(config["entity_id"])
@@ -138,16 +234,19 @@ def run_pipeline(config: dict) -> dict:
 
     if source == "CVM":
         year = int(config["year"])
-        parquet_path = processed_dir / f"cvm_dfp_{year}_{entity_id}_normalized.parquet"
+        scope = config.get("statement_scope", "con")
+        suffix = "" if scope == "con" else f"_{scope}"
+        parquet_path = processed_dir / f"cvm_dfp_{year}_{entity_id}{suffix}_normalized.parquet"
         if force_download or not parquet_path.exists():
             fetch_cvm_dfp_normalized(
                 year=year,
                 cvm_codes=[int(entity_id)],
                 out_dir=processed_dir,
                 out_path=parquet_path,
+                scope=scope,
             )
     elif source == "SEC":
-        cik10 = entity_id.zfill(10)
+        entity_id = cik10 = entity_id.zfill(10)
         parquet_path = processed_dir / f"sec_cik_{cik10}_normalized.parquet"
         if force_download or not parquet_path.exists():
             user_agent = config.get("sec_user_agent", "ResearchBot research@example.com")
@@ -158,6 +257,13 @@ def run_pipeline(config: dict) -> dict:
             )
     else:
         raise ValueError(f"Fonte não suportada: {source}. Use 'CVM' ou 'SEC'.")
+
+    b3_files = price_files(processed_dir) if source == "CVM" else []
+    technical = _build_technical(ticker, b3_files)
+    input_hashes = {
+        "data_sha256": _sha256_files([parquet_path] + b3_files + ([Path(bt_cfg["ohlcv_path"])] if bt_cfg else [])),
+        "code_sha256": _sha256_files(_code_files()),
+    }
 
     # 2. Verificação de citações e reconciliação (opcional, quando há extração do LLM)
     reconciliation_report: dict[str, Any] = {
@@ -190,7 +296,7 @@ def run_pipeline(config: dict) -> dict:
         blocking_findings = [f for f in findings if f.severity == "error"]
         reconciliation_report = {
             "enabled": True,
-            "has_blocking_errors": len(blocking_findings) > 0,
+            "has_blocking_errors": len(blocking_findings) > 0 or cit_report["rejected_count"] > 0,
             "citation_check": cit_report,
             "findings": [asdict(f) for f in findings],
         }
@@ -205,12 +311,13 @@ def run_pipeline(config: dict) -> dict:
             float(mkt_cfg["current_price"]) if mkt_cfg.get("current_price") is not None else None
         ),
         ebitda_ttm=mkt_cfg.get("ebitda_ttm"),
+        price_date=mkt_cfg.get("price_date"),
         net_income_ttm=mkt_cfg.get("net_income_ttm"),
         fx_to_statement_ccy=float(mkt_cfg.get("fx_to_statement_ccy", 1.0)),
     )
 
-    assumptions = config["assumptions"]
     model = str(config.get("model", "dcf")).lower()
+    assumptions = config["assumptions"] if model != "holding" else {}
 
     if model == "bank":
         bank_input, audit = build_bank_input_from_parquet(
@@ -218,6 +325,7 @@ def run_pipeline(config: dict) -> dict:
             entity_id=entity_id,
             shares=market.shares,
             assumptions=assumptions,
+            aliases=config.get("aliases"),
         )
         bank_out = run_bank_valuation(
             bank_input,
@@ -241,9 +349,8 @@ def run_pipeline(config: dict) -> dict:
             ddm_tv_share=float(bank_out["ddm_tv_share_of_equity"]) if bank_out["ddm_available"] else None,
             currency=currency_iso,
         )
-        if reconciliation_report["has_blocking_errors"]:
-            guardrails["can_publish_memo"] = False
-            guardrails["requires_explicit_caveats"] = True
+        _apply_reconciliation_blocks(guardrails, reconciliation_report)
+        _flag_unreviewed_assumptions(guardrails, config)
 
         price_comparison = _build_price_comparison(
             fair_value=float(bank_out["fair_value_per_share"]),
@@ -291,9 +398,11 @@ def run_pipeline(config: dict) -> dict:
             multiples_comp=multiples_comp,
             guardrails=guardrails,
             price_comparison=price_comparison,
+            technical=technical,
         )
         snapshot = {
-            "snapshot_hash": _sha256_payload(config),
+            "snapshot_hash": _sha256_payload({"config": config, **input_hashes}),
+            **input_hashes,
             "ticker": ticker,
             "source": source,
             "model": "bank",
@@ -305,6 +414,7 @@ def run_pipeline(config: dict) -> dict:
             "bank_valuation": bank_out,
             "valuation_formatted": bank_formatted,
             "price_comparison": price_comparison,
+            "technical": technical,
             "multiples_comparison": multiples_comp,
             "reconciliation": reconciliation_report,
             "guardrails": guardrails,
@@ -317,6 +427,7 @@ def run_pipeline(config: dict) -> dict:
             entity_id=entity_id,
             market=market,
             assumptions=assumptions,
+            aliases=config.get("aliases"),
         )
 
         # 4. Motor DCF + Múltiplos
@@ -353,6 +464,8 @@ def run_pipeline(config: dict) -> dict:
             }
         )
 
+        multiples_comp = _nan_to_none(multiples_comp)
+
         # 5. Matrizes de sensibilidade
         sens_cfg = config.get("sensitivity", {})
         wacc_grid = sens_cfg.get("wacc_grid", [0.105, 0.115, 0.125, 0.135, 0.145])
@@ -379,9 +492,8 @@ def run_pipeline(config: dict) -> dict:
             implied_ev_ebitda=multiples_comp.get("implied_ev_ebitda"),
             peer_median_ev_ebitda=peer_median_ev_ebitda,
         )
-        if reconciliation_report["has_blocking_errors"]:
-            guardrails["can_publish_memo"] = False
-            guardrails["requires_explicit_caveats"] = True
+        _apply_reconciliation_blocks(guardrails, reconciliation_report)
+        _flag_unreviewed_assumptions(guardrails, config)
 
         # 7. Comparação preço estimado vs. preço mais recente + prompt do memo
         currency_iso = currency.strip().upper().replace("REAL", "BRL")
@@ -396,6 +508,7 @@ def run_pipeline(config: dict) -> dict:
             multiples_comp=multiples_comp,
             guardrails=guardrails,
             price_comparison=price_comparison,
+            technical=technical,
         )
 
         # 8. Persistência de artefatos e snapshot auditável
@@ -407,7 +520,8 @@ def run_pipeline(config: dict) -> dict:
             "tv_share_of_ev": f"{float(dcf_out['tv_share_of_ev']) * 100:.2f}%",
         }
         snapshot = {
-            "snapshot_hash": _sha256_payload(config),
+            "snapshot_hash": _sha256_payload({"config": config, **input_hashes}),
+            **input_hashes,
             "ticker": ticker,
             "source": source,
             "model": "dcf",
@@ -415,25 +529,69 @@ def run_pipeline(config: dict) -> dict:
             "currency": currency_iso,
             "parquet_path": str(parquet_path),
             "audit": audit,
+            "dcf_input": asdict(dcf_input),
             "dcf": dcf_out,
             "dcf_formatted": dcf_formatted,
             "price_comparison": price_comparison,
+            "technical": technical,
+            "multiples_comparison": multiples_comp,
+            "reconciliation": reconciliation_report,
+            "guardrails": guardrails,
+        }
+    elif model == "holding":
+        holding = config["holding"]
+        prices = closing_prices([s["ticker"] for s in holding["listed"]], mkt_cfg["price_date"], b3_files)
+        holding_out = run_sum_of_parts(holding, prices, market.shares)
+        fair_value = float(holding_out["fair_value_per_share"])
+
+        px_matrix = sensitivity_listed_price(holding_out, market.shares, [-0.3, -0.2, -0.1, 0.0, 0.1, 0.2, 0.3])
+        tv_matrix = pd.DataFrame()
+        mult_matrix = pd.DataFrame()
+
+        guardrails = evaluate_holding_guardrails(fair_value)
+        _apply_reconciliation_blocks(guardrails, reconciliation_report)
+        _flag_unreviewed_assumptions(guardrails, config)
+
+        price_comparison = _build_price_comparison(fair_value=fair_value, market=market, currency="BRL")
+        multiples_comp = {"price_to_nav": price_comparison["current_price"] / fair_value if fair_value > 0 else None}
+        multiples_df = pd.DataFrame([{"ticker": ticker, **multiples_comp}])
+
+        memo_prompt = build_memo_prompt(
+            ticker=ticker,
+            dcf_out=holding_out,
+            multiples_comp=multiples_comp,
+            guardrails=guardrails,
+            price_comparison=price_comparison,
+            technical=technical,
+        )
+        snapshot = {
+            "snapshot_hash": _sha256_payload({"config": config, **input_hashes}),
+            **input_hashes,
+            "ticker": ticker,
+            "source": source,
+            "model": "holding",
+            "entity_id": entity_id,
+            "currency": "BRL",
+            "parquet_path": str(parquet_path),
+            "holding_valuation": holding_out,
+            "price_comparison": price_comparison,
+            "technical": technical,
             "multiples_comparison": multiples_comp,
             "reconciliation": reconciliation_report,
             "guardrails": guardrails,
         }
     else:
-        raise ValueError(f"Modelo não suportado: {model}. Use 'dcf' ou 'bank'.")
+        raise ValueError(f"Modelo não suportado: {model}. Use 'dcf', 'bank' ou 'holding'.")
 
     # 9. Backtest walk-forward opcional (quando config["backtest"] estiver presente)
-    bt_cfg = config.get("backtest")
     if bt_cfg:
         ohlcv_df = pd.read_parquet(bt_cfg["ohlcv_path"])
         universe_rows = [
             {
                 "ticker": ticker,
-                "available_date": bt_cfg.get("available_date", config.get("period_end")),
+                "available_date": bt_cfg["available_date"],
                 "eligible": bool(guardrails["can_publish_memo"]),
+                "fair_value_per_share": price_comparison["fair_value_per_share"] / market.fx_to_statement_ccy,
             }
         ]
         # Opcional: incluir pares ou outros snapshots já avaliados no mesmo diretório
@@ -450,8 +608,9 @@ def run_pipeline(config: dict) -> dict:
         bt_res["equity_curve"].to_csv(out_dir / "backtest_equity_curve.csv", header=["equity"])
         bt_res["weights"].to_csv(out_dir / "backtest_weights.csv")
 
+    snapshot = _nan_to_none(snapshot)
     (out_dir / "valuation_snapshot.json").write_text(
-        json.dumps(snapshot, indent=2, ensure_ascii=False, default=str),
+        json.dumps(snapshot, indent=2, ensure_ascii=False, default=str, allow_nan=False),
         encoding="utf-8",
     )
     multiples_df.to_csv(out_dir / "multiples.csv", index=False)
@@ -515,6 +674,17 @@ def main() -> None:
                 else None
             ),
         })
+    technical = snapshot["technical"]
+    summary["technical"] = (
+        {
+            k: round(v, 2) if isinstance(v, float) else v
+            for k, v in technical.items()
+            if k in ("as_of", "close", "trend", "rsi_14", "rsi_zone", "momentum_63d_pct",
+                     "volatility_21d_ann_pct", "drawdown_252d_pct")
+        }
+        if technical["available"]
+        else technical["reason"]
+    )
     summary.update({
         "can_publish_memo": snapshot["guardrails"]["can_publish_memo"],
         "error_count": snapshot["guardrails"]["error_count"],

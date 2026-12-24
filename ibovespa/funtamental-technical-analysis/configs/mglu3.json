@@ -1,0 +1,77 @@
+{
+  "ticker": "MGLU3",
+  "source": "CVM",
+  "model": "dcf",
+  "entity_id": "022470",
+  "year": 2025,
+  "period_end": "2025-12-31",
+  "aliases": {
+    "da": [
+      "6.01.01.03"
+    ]
+  },
+  "reconcile_rel_tol": 0.05,
+  "output_dir": "outputs/MGLU3",
+  "market": {
+    "current_price": 8.68,
+    "market_cap": 6732962969.04,
+    "shares": 775686978.0,
+    "net_income_ttm": 204603000.0,
+    "price_date": "2026-12-22",
+    "shares_date": "2026-09-30"
+  },
+  "assumptions_reviewed": false,
+  "assumptions": {
+    "growth_rates": [
+      0.1688,
+      0.155,
+      0.1413,
+      0.1275,
+      0.1138,
+      0.1,
+      0.0863,
+      0.0725,
+      0.0588,
+      0.045
+    ],
+    "ebit_margin_target": 0.0372,
+    "tax_rate": 0.34,
+    "sales_to_capital": 2.68,
+    "equity_risk_premium": 0.055,
+    "beta": 2.27,
+    "debt_weight": 0.4909,
+    "terminal_growth": 0.045,
+    "credit_spread": 0.0275,
+    "risk_free_curve": [
+      0.1356,
+      0.1354,
+      0.1391,
+      0.1417,
+      0.1435,
+      0.1427,
+      0.1425,
+      0.1433,
+      0.1393,
+      0.1389
+    ],
+    "risk_free_terminal": 0.114,
+    "rates_date": "2026-12-22"
+  },
+  "peers": [],
+  "sensitivity": {
+    "wacc_grid": [
+      0.145,
+      0.155,
+      0.165,
+      0.175,
+      0.185
+    ],
+    "g_grid": [
+      0.03,
+      0.035,
+      0.04,
+      0.045,
+      0.05
+    ]
+  }
+}

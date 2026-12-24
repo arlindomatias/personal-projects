@@ -1,0 +1,205 @@
+{
+  "ticker": "CSAN3",
+  "source": "CVM",
+  "model": "holding",
+  "entity_id": "019836",
+  "year": 2025,
+  "period_end": "2025-12-31",
+  "reconcile_rel_tol": 0.05,
+  "output_dir": "outputs/CSAN3",
+  "market": {
+    "current_price": 3.14,
+    "market_cap": 12387384415.76,
+    "shares": 3945026884.0,
+    "net_income_ttm": -9722125000.0,
+    "price_date": "2026-12-22",
+    "shares_date": "2026-09-30"
+  },
+  "assumptions_reviewed": false,
+  "holding": {
+    "balance_date": "2026-09-30",
+    "documents": {
+      "ITR CSAN3 3T26": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162662",
+      "ITR PASS3 3T26": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162508",
+      "ITR RAIL3 3T26": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162521",
+      "DFP CSAN3 2025": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155203"
+    },
+    "listed": [
+      {
+        "ticker": "PASS3",
+        "shares": 544046000,
+        "sources": [
+          {
+            "doc": "ITR PASS3 3T26",
+            "page": 95,
+            "quote": "Cosan Dez Participações S.A. 485.650 68,00"
+          },
+          {
+            "doc": "ITR PASS3 3T26",
+            "page": 95,
+            "quote": "Cosan S.A. 58.396 8,18"
+          }
+        ]
+      },
+      {
+        "ticker": "RAIL3",
+        "shares": 562529490,
+        "sources": [
+          {
+            "doc": "ITR RAIL3 3T26",
+            "page": 103,
+            "quote": "Cosan S.A. 377.829.490 20,33%"
+          },
+          {
+            "doc": "DFP CSAN3 2025",
+            "page": 54,
+            "quote": "184.700.000 ações da Rumo, o que equivale a 9,94% de sua participação societária"
+          }
+        ],
+        "note": "The 184.7 million shares sold with a total return swap stay in. The matching liability is in book_items."
+      }
+    ],
+    "book_items": [
+      {
+        "name": "Moove (patrimônio dos controladores)",
+        "value": 1969603000.0,
+        "doc": "ITR CSAN3 3T26",
+        "page": 59,
+        "quote": "Acionistas controladores 5.025.166 1.969.603"
+      },
+      {
+        "name": "Radar (patrimônio dos controladores)",
+        "value": 5467208000.0,
+        "doc": "ITR CSAN3 3T26",
+        "page": 59,
+        "quote": "4.509.694 5.467.208 5.168.085"
+      },
+      {
+        "name": "Caixa e equivalentes de caixa",
+        "value": 4552461000.0,
+        "doc": "ITR CSAN3 3T26",
+        "page": 59,
+        "quote": "4.552.461"
+      },
+      {
+        "name": "Títulos e valores mobiliários",
+        "value": 2631485000.0,
+        "doc": "ITR CSAN3 3T26",
+        "page": 59,
+        "quote": "2.631.485"
+      },
+      {
+        "name": "Instrumentos financeiros derivativos",
+        "value": 26659000.0,
+        "doc": "ITR CSAN3 3T26",
+        "page": 59,
+        "quote": "26.659"
+      },
+      {
+        "name": "Outros ativos circulantes",
+        "value": 816734000.0,
+        "doc": "ITR CSAN3 3T26",
+        "page": 59,
+        "quote": "816.734"
+      },
+      {
+        "name": "Outros ativos não circulantes",
+        "value": 1836487000.0,
+        "doc": "ITR CSAN3 3T26",
+        "page": 59,
+        "quote": "1.836.487"
+      },
+      {
+        "name": "Investimentos em controladas em conjunto",
+        "value": 11937000.0,
+        "doc": "ITR CSAN3 3T26",
+        "page": 59,
+        "quote": "11.937"
+      },
+      {
+        "name": "Direito de uso",
+        "value": 7499000.0,
+        "doc": "ITR CSAN3 3T26",
+        "page": 59,
+        "quote": "7.499"
+      },
+      {
+        "name": "Imobilizado",
+        "value": 39252000.0,
+        "doc": "ITR CSAN3 3T26",
+        "page": 59,
+        "quote": "39.252"
+      },
+      {
+        "name": "Intangível",
+        "value": 9733000.0,
+        "doc": "ITR CSAN3 3T26",
+        "page": 59,
+        "quote": "9.733"
+      },
+      {
+        "name": "Empréstimos, financiamentos e debêntures",
+        "value": -12616837000.0,
+        "doc": "ITR CSAN3 3T26",
+        "page": 59,
+        "quote": "(12.616.837)"
+      },
+      {
+        "name": "Passivos financeiros derivativos",
+        "value": -70589000.0,
+        "doc": "ITR CSAN3 3T26",
+        "page": 59,
+        "quote": "(70.589)"
+      },
+      {
+        "name": "Fornecedores",
+        "value": -2187000.0,
+        "doc": "ITR CSAN3 3T26",
+        "page": 59,
+        "quote": "(2.187)"
+      },
+      {
+        "name": "Ordenados e salários a pagar",
+        "value": -38469000.0,
+        "doc": "ITR CSAN3 3T26",
+        "page": 59,
+        "quote": "(38.469)"
+      },
+      {
+        "name": "Outras contas a pagar circulantes",
+        "value": -684573000.0,
+        "doc": "ITR CSAN3 3T26",
+        "page": 59,
+        "quote": "(684.573)"
+      },
+      {
+        "name": "Passivos de arrendamento",
+        "value": -11446000.0,
+        "doc": "ITR CSAN3 3T26",
+        "page": 59,
+        "quote": "(11.446)"
+      },
+      {
+        "name": "Obrigação com recompra de participação em controladas",
+        "value": -4023396000.0,
+        "doc": "ITR CSAN3 3T26",
+        "page": 59,
+        "quote": "(4.023.396)"
+      },
+      {
+        "name": "Passivo decorrente de financiamento com garantia de ações",
+        "value": -3126537000.0,
+        "doc": "ITR CSAN3 3T26",
+        "page": 59,
+        "quote": "(3.126.537)"
+      },
+      {
+        "name": "Outras contas a pagar não circulantes",
+        "value": -1169566000.0,
+        "doc": "ITR CSAN3 3T26",
+        "page": 59,
+        "quote": "(1.169.566)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "ticker": "BRAP4",
+  "source": "CVM",
+  "model": "bank",
+  "primary_method": "justified_pb",
+  "entity_id": "018724",
+  "year": 2025,
+  "period_end": "2025-12-31",
+  "statement_scope": "ind",
+  "aliases": {
+    "book_equity": [
+      "2.03"
+    ],
+    "net_income": [
+      "3.11"
+    ],
+    "dividends_paid": [
+      "6.03.01"
+    ]
+  },
+  "reconcile_rel_tol": 0.05,
+  "output_dir": "outputs/BRAP4",
+  "market": {
+    "current_price": 14.82,
+    "market_cap": 5694607040.0,
+    "shares": 393097000.0,
+    "net_income_ttm": 546993000.0,
+    "price_date": "2026-12-22",
+    "shares_date": "2026-09-30"
+  },
+  "assumptions_reviewed": false,
+  "assumptions": {
+    "risk_free_rate": 0.125,
+    "equity_risk_premium": 0.055,
+    "beta": 1.0,
+    "sustainable_roe": 0.0715,
+    "terminal_growth": 0.05,
+    "growth_rates": [
+      0.06,
+      0.06,
+      0.05,
+      0.05,
+      0.04
+    ]
+  },
+  "sensitivity": {
+    "ke_grid": [
+      0.15,
+      0.16,
+      0.17,
+      0.18,
+      0.19
+    ],
+    "roe_grid": [
+      0.08,
+      0.1,
+      0.12,
+      0.14,
+      0.16
+    ]
+  }
+}

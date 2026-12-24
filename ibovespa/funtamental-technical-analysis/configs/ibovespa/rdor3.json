@@ -1,0 +1,10 @@
+{
+  "ticker": "RDOR3",
+  "name": "REDE D OR",
+  "type": "ON EJ NM",
+  "weight_pct": 1.63,
+  "theoretical_qty": 1030028001,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

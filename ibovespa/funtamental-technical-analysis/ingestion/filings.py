@@ -16,8 +16,17 @@ DEFAULT_TAGS = {
     "OperatingIncomeLoss": "DRE",
     "NetIncomeLoss": "DRE",
     "CashAndCashEquivalentsAtCarryingValue": "BPA",
+    "DebtCurrent": "BPP",
+    "ShortTermBorrowings": "BPP",
+    "CommercialPaper": "BPP",
+    "LongTermDebtCurrent": "BPP",
     "LongTermDebtNoncurrent": "BPP",
-    "OperatingCashFlow": "DFC",
+    "LongTermDebt": "BPP",
+    "MinorityInterest": "BPP",
+    "DepreciationDepletionAndAmortization": "DFC",
+    "DepreciationAmortizationAndAccretionNet": "DFC",
+    "DepreciationAndAmortization": "DFC",
+    "NetCashProvidedByUsedInOperatingActivities": "DFC",
     "PaymentsToAcquirePropertyPlantAndEquipment": "DFC",
 }
 
@@ -27,17 +36,21 @@ def fetch_cvm_dfp_normalized(
     cvm_codes: list[int] | None = None,
     out_dir: Path = Path("data/processed"),
     out_path: Path | None = None,
+    scope: str = "con",
 ) -> pd.DataFrame:
-    """Baixa o ZIP anual da CVM (DFP) e normaliza DRE, BPA, BPP e DFC consolidados."""
+    """Baixa o ZIP anual da CVM (DFP) e normaliza DRE, BPA, BPP e DFC.
+
+    scope: "con" (consolidado) ou "ind" (individual, para quem não publica consolidado).
+    """
     url = CVM_DFP_ZIP_URL.format(year=year)
     resp = requests.get(url, timeout=60)
     resp.raise_for_status()
 
     targets = {
-        "DRE_con": "DRE",
-        "BPA_con": "BPA",
-        "BPP_con": "BPP",
-        "DFC_MI_con": "DFC_MI",
+        f"DRE_{scope}": "DRE",
+        f"BPA_{scope}": "BPA",
+        f"BPP_{scope}": "BPP",
+        f"DFC_MI_{scope}": "DFC_MI",
     }
     frames: list[pd.DataFrame] = []
 
@@ -63,9 +76,12 @@ def fetch_cvm_dfp_normalized(
                 if df.empty:
                     continue
 
+            # Uma empresa pode ter duas DFPs no mesmo ano (ex.: TEND3 em 2023, março e dezembro)
+            df = df[df["DT_REFER"] == df.groupby("CD_CVM")["DT_REFER"].transform("max")]
+
             # Mantém apenas a última versão reapresentada do período
             if "VERSAO" in df.columns:
-                df = df.sort_values("VERSAO").drop_duplicates(
+                df = df.sort_values("VERSAO", kind="stable").drop_duplicates(
                     subset=["CD_CVM", "DT_REFER", "CD_CONTA"], keep="last"
                 )
 
@@ -151,7 +167,7 @@ def fetch_sec_companyfacts_normalized(
         return df
 
     df = df.sort_values("filed").drop_duplicates(
-        subset=["account_code", "period_end", "form"], keep="last"
+        subset=["account_code", "period_start", "period_end", "form"], keep="last"
     )
 
     out_dir.mkdir(parents=True, exist_ok=True)

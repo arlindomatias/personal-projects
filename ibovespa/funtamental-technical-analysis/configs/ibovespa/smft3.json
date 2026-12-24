@@ -1,0 +1,10 @@
+{
+  "ticker": "SMFT3",
+  "name": "SMART FIT",
+  "type": "ON NM",
+  "weight_pct": 0.496,
+  "theoretical_qty": 579864144,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}

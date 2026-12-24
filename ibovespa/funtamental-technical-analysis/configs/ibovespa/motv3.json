@@ -1,0 +1,10 @@
+{
+  "ticker": "MOTV3",
+  "name": "MOTIVA SA",
+  "type": "ON EJ NM",
+  "weight_pct": 0.677,
+  "theoretical_qty": 1002045228,
+  "index": "IBOV",
+  "source": "B3 (GetPortfolioDay)",
+  "reference_date": "23/12/26"
+}
