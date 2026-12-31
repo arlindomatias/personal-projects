@@ -27,14 +27,14 @@ Leitura dinâmica
 ### Automate the Boring Stuff With Python
 
 ### Fundamentals of Data Engineering
+### Data Analysis for the Life Sciences
 ---
 
 # Em andamento
-
-## Programação e dados
 
 ### C++ Para Leigos
 
 pg 129/452
 
-
+### AI and Machine Learning for Coders
+pg 130/390
